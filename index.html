@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Effori Shop — Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#ffffff;color:#0a0a0a;font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#133a53;text-decoration:none}
+a:hover{color:#0a0a0a}
+image-slot[id^="hot-"]:not([data-filled]),image-slot[id^="client-"]:not([data-filled]),image-slot[id^="courier-"]:not([data-filled]){opacity:0}
+image-slot[id^="client-"][data-filled]{background:#ffffff}
+@keyframes effProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
+</style>
+</helmet>
+<div data-screen-label="Homepage" style="min-height:100vh;background:var(--stage-bg,#ffffff);padding:var(--stage-pad,0)">
+<sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 0 12px;text-align:center;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:#4a5661">Mobile preview · 390 px</div>
+</sc-if>
+<div style="position:relative;width:var(--f-w,auto);height:var(--f-h,auto);margin:var(--f-m,0);border:var(--f-b,0);border-radius:var(--f-r,0);overflow:var(--f-o,visible);transform:var(--f-t,none);box-shadow:var(--f-s,none);background:#ffffff">
+<div data-scroll="1" style="height:var(--s-h,auto);overflow-x:var(--s-ox,visible);overflow-y:var(--s-oy,visible);scrollbar-width:var(--s-sb,auto)">
+
+<header style="position:sticky;top:0;z-index:30;background:var(--hdr-bg,#000000);color:var(--hdr-fg,#ffffff);border-bottom:1px solid var(--hdr-line,rgba(255,255,255,.1))">
+<div style="max-width:1320px;margin:0 auto;padding:12px var(--pad,40px) var(--hdr-pb,12px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px">
+<a href="#" aria-label="Effori Shop" style="order:1;flex:none;display:flex;align-items:center;gap:9px;color:inherit">
+<span style="width:11px;height:11px;border-radius:50%;background:#b8e102"></span>
+<span style="font:800 25px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em">effori</span>
+<span style="font:600 10px/1 Montserrat,sans-serif;letter-spacing:.16em;padding:4px 5px 4px 7px;border:1px solid var(--hdr-tag,rgba(255,255,255,.45));border-radius:5px">SHOP</span>
+</a>
+<nav aria-label="Kategori produk" style="order:var(--nav-order,2);flex:var(--nav-flex,1 1 0);min-width:0;display:var(--nav-display,flex);flex-direction:var(--nav-dir,row);align-items:var(--nav-align,center);justify-content:var(--nav-justify,center);gap:var(--nav-gap,26px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;font:500 14px/1 Montserrat,sans-serif">
+<sc-for list="{{ navs }}" as="n" hint-placeholder-count="5"><a href="#katalog" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="padding:var(--nav-linkpad,12px 0 10px);color:{{ n.color }};font-weight:{{ n.fw }};border-bottom:2px solid {{ n.line }};transition:color .15s ease" style-hover="color:var(--hdr-fg,#ffffff)">{{ n.label }}</a></sc-for>
+</nav>
+<div style="order:var(--search-order,3);flex:var(--search-flex,0 1 270px);margin-left:var(--search-ml,0);min-width:0;position:relative">
+<label style="display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;background:var(--hdr-field,rgba(255,255,255,.1));border:1px solid var(--hdr-fieldline,rgba(255,255,255,.16));box-shadow:{{ searchRing }};transition:box-shadow .15s ease;cursor:text">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+<input ref="{{ searchRef }}" type="text" placeholder="Cari produk Effori..." aria-label="Cari produk Effori" onChange="{{ onQuery }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:inherit;font:500 14px/1 Montserrat,sans-serif">
+</label>
+<sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:calc(100% + 8px);right:0;width:400px;max-width:calc(100vw - 32px);min-width:100%;padding:6px;background:#ffffff;color:#0a0a0a;border:1px solid #e3e8ec;border-radius:12px;box-shadow:0 18px 44px rgba(10,20,30,.18)">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px" style-hover="background:#f3f5f7">
+<button type="button" onMouseDown="{{ r.open }}" style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:#0a0a0a;text-align:left;cursor:pointer;font-family:inherit">
+<img src="{{ r.src }}" alt="" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:6px;object-fit:cover;background:#eef1f4">
+<span style="min-width:0"><span style="display:block;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6772">{{ r.brand }}</span><span style="display:block;margin-top:4px;font:600 13.5px/1.3 'Plus Jakarta Sans',sans-serif">{{ r.name }}</span><span style="display:block;margin-top:3px;font:700 13px/1.2 'Plus Jakarta Sans',sans-serif;color:#133a53">{{ r.price }}</span></span>
+</button>
+<button type="button" onMouseDown="{{ r.add }}" disabled="{{ r.out }}" aria-label="{{ r.addAria }}" style="flex:none;height:44px;padding:0 12px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#133a53;font:600 12.5px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .15s ease" style-hover="border-color:#133a53">{{ r.addLabel }}</button>
+</div>
+</sc-for>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 10px;font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Produk tidak ditemukan.</div></sc-if>
+</div>
+</sc-if>
+</div>
+<div style="order:4;flex:none;position:relative;display:flex;align-items:center;gap:2px;margin-left:var(--icons-ml,0)">
+<button type="button" onClick="{{ openCart }}" aria-label="Keranjang" style="position:relative;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer" style-hover="background:var(--hdr-hover,rgba(255,255,255,.12))">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 4h2.4l2.2 10.5h10.2L20 7H6.4"></path><circle cx="9.5" cy="19" r="1.3"></circle><circle cx="17" cy="19" r="1.3"></circle></svg>
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--badge-bg,#b8e102);color:var(--badge-fg,#0a0a0a);font:700 11px/18px Montserrat,sans-serif;text-align:center;transform:scale({{ badgeScale }});transition:transform .15s ease">{{ cartCount }}</span></sc-if>
+</button>
+<button type="button" onClick="{{ toggleAcct }}" aria-haspopup="dialog" aria-label="Akun saya" style="width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer" style-hover="background:var(--hdr-hover,rgba(255,255,255,.12))">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c1.3-3.6 4.1-5.4 7.5-5.4s6.2 1.8 7.5 5.4"></path></svg>
+</button>
+<button type="button" onClick="{{ toggleMenu }}" aria-label="Menu kategori" style="width:44px;height:44px;display:var(--burger-display,none);place-items:center;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+<sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeAcct }}" style="position:fixed;inset:0;z-index:1"></div>
+<div role="dialog" aria-label="Akun" style="position:absolute;top:calc(100% + 10px);right:0;z-index:2;width:320px;max-width:calc(100vw - 32px);padding:20px;background:#ffffff;color:#0a0a0a;border:1px solid #e3e8ec;border-radius:12px;box-shadow:0 18px 44px rgba(10,20,30,.2)">
+<sc-if value="{{ acLogin }}" hint-placeholder-val="{{ true }}">
+<h3 style="margin:0;font:700 18px/1.2 'Plus Jakarta Sans',sans-serif">Masuk ke akun Anda</h3>
+<label style="display:block;margin-top:12px;font:600 12.5px/1.3 Montserrat,sans-serif;color:#3d4852">Email<input type="email" value="{{ acEmail }}" onChange="{{ onAcEmail }}" autocomplete="email" style="width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#0a0a0a;font:500 14px/1 Montserrat,sans-serif;outline:0" style-focus="border-color:#133a53"></label>
+<label style="display:block;margin-top:12px;font:600 12.5px/1.3 Montserrat,sans-serif;color:#3d4852">Password<input type="password" value="{{ acPw }}" onChange="{{ onAcPw }}" autocomplete="current-password" style="width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#0a0a0a;font:500 14px/1 Montserrat,sans-serif;outline:0" style-focus="border-color:#133a53"></label>
+<sc-if value="{{ hasAcErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:10px;font:500 12.5px/1.4 Montserrat,sans-serif;color:oklch(0.5 0.17 25)">{{ acErr }}</div></sc-if>
+<button type="button" onClick="{{ signIn }}" style="width:100%;height:46px;margin-top:16px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Sign In</button>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #e9edf0;font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Pengadaan untuk perusahaan?</div>
+<button type="button" onClick="{{ toB2b }}" style="width:100%;height:44px;margin-top:8px;border:1px solid #133a53;border-radius:8px;background:#ffffff;color:#133a53;font:600 13.5px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#f3f5f7">Daftar Akun Korporat (B2B)</button>
+</sc-if>
+<sc-if value="{{ acB2b }}" hint-placeholder-val="{{ false }}">
+<h3 style="margin:0;font:700 18px/1.2 'Plus Jakarta Sans',sans-serif">Registrasi Korporat B2B</h3>
+<label style="display:block;margin-top:12px;font:600 12.5px/1.3 Montserrat,sans-serif;color:#3d4852">Nama perusahaan<input type="text" value="{{ acCo }}" onChange="{{ onAcCo }}" style="width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#0a0a0a;font:500 14px/1 Montserrat,sans-serif;outline:0" style-focus="border-color:#133a53"></label>
+<label style="display:block;margin-top:12px;font:600 12.5px/1.3 Montserrat,sans-serif;color:#3d4852">NPWP perusahaan<input type="text" value="{{ acNpwp }}" onChange="{{ onAcNpwp }}" style="width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#0a0a0a;font:500 14px/1 Montserrat,sans-serif;outline:0" style-focus="border-color:#133a53"></label>
+<label style="display:block;margin-top:12px;font:600 12.5px/1.3 Montserrat,sans-serif;color:#3d4852">Email PIC<input type="email" value="{{ acEmail }}" onChange="{{ onAcEmail }}" style="width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#0a0a0a;font:500 14px/1 Montserrat,sans-serif;outline:0" style-focus="border-color:#133a53"></label>
+<sc-if value="{{ hasAcErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="margin-top:10px;font:500 12.5px/1.4 Montserrat,sans-serif;color:oklch(0.5 0.17 25)">{{ acErr }}</div></sc-if>
+<button type="button" onClick="{{ sendB2b }}" style="width:100%;height:46px;margin-top:16px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Kirim Pendaftaran</button>
+<button type="button" onClick="{{ toLogin }}" style="width:100%;height:44px;margin-top:4px;border:0;background:transparent;color:#133a53;font:600 13px/1 Montserrat,sans-serif;cursor:pointer">Kembali ke Sign In</button>
+</sc-if>
+<sc-if value="{{ acB2bDone }}" hint-placeholder-val="{{ false }}">
+<h3 style="margin:0;font:700 18px/1.2 'Plus Jakarta Sans',sans-serif">Pendaftaran terkirim</h3>
+<p style="margin:10px 0 0;font:400 13.5px/1.6 Montserrat,sans-serif;color:#3d4852">Tim Effori akan memverifikasi data perusahaan dan menghubungi {{ acEmail }}.</p>
+<button type="button" onClick="{{ closeAcct }}" style="width:100%;height:46px;margin-top:16px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Tutup</button>
+</sc-if>
+<sc-if value="{{ acUser }}" hint-placeholder-val="{{ false }}">
+<div style="font:500 12.5px/1.3 Montserrat,sans-serif;color:#5b6772">Masuk sebagai</div>
+<div style="margin-top:4px;font:700 16px/1.3 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere">{{ user }}</div>
+<button type="button" onClick="{{ signOut }}" style="width:100%;height:44px;margin-top:16px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#133a53;font:600 13.5px/1 Montserrat,sans-serif;cursor:pointer;transition:border-color .15s ease" style-hover="border-color:#133a53">Keluar</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+
+<main>
+<section style="max-width:1320px;margin:0 auto;padding:var(--hero-top,24px) var(--pad,40px) var(--sec-y,64px)">
+<div role="region" aria-roledescription="carousel" aria-label="Hot Products" onMouseEnter="{{ hold }}" onMouseLeave="{{ release }}" style="position:relative;overflow:hidden;border-radius:12px;background:var(--bn-bg,#0a0a0a);color:var(--bn-fg,#ffffff);box-shadow:0 1px 2px rgba(10,20,30,.08),0 18px 44px rgba(10,20,30,.14)">
+<div style="position:absolute;top:0;left:0;right:0;height:3px;z-index:3;pointer-events:none;background:rgba(127,127,127,.32)">{{ progress }}</div>
+<div style="display:flex;transform:translateX({{ trackX }}%);transition:transform .35s ease">
+<sc-for list="{{ hot }}" as="h" hint-placeholder-count="1">
+<article aria-label="{{ h.aria }}" style="flex:0 0 100%;min-width:0;display:flex;flex-direction:{{ h.dir }};min-height:{{ h.minH }}px">
+<div style="position:relative;flex:{{ h.imgFlex }};overflow:hidden;background:#eef1f4;color:#5b6772">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#eef1f4"><span style="font:700 52px/1 'Plus Jakarta Sans',sans-serif;font-size:{{ h.wm }}px;letter-spacing:-.03em;color:#133a53">{{ h.brand }}</span><span style="font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Letakkan foto produk di sini</span></div>
+<div style="position:absolute;inset:0;transform:scale({{ h.zoom }});transition:transform {{ h.zt }}s ease-out"><image-slot id="hot-{{ h.id }}" shape="rect" fit="cover" src="{{ h.src }}" credit="{{ h.credit }}" credit-href="{{ h.creditHref }}" placeholder="{{ h.shot }}"></image-slot></div>
+</div>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:{{ h.pad }};opacity:{{ h.on }};transform:translateY({{ h.dy }}px);transition:opacity .15s ease,transform .15s ease">
+<span style="display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:8px;background:var(--bn-chip,rgba(255,255,255,.1));border:1px solid var(--bn-chipline,rgba(255,255,255,.2));font:600 12px/1 Montserrat,sans-serif;letter-spacing:.02em;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#b8e102"></span>{{ h.tag }}</span>
+<div style="margin-top:22px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bn-dim,rgba(255,255,255,.8))">{{ h.brand }}</div>
+<h2 style="margin:10px 0 0;font:600 40px/1.08 'Plus Jakarta Sans',sans-serif;font-size:{{ h.ts }}px;letter-spacing:-.03em;text-wrap:balance">{{ h.model }}</h2>
+<div style="display:flex;align-items:center;gap:6px;margin-top:14px;font:600 13.5px/1 Montserrat,sans-serif;white-space:nowrap"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;flex:none;fill:var(--bn-accent,#b8e102)"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg>{{ h.rating }}<span style="font-weight:500;color:var(--bn-dim,rgba(255,255,255,.8))">({{ h.reviews }} ulasan)</span></div>
+<p style="margin:16px 0 0;max-width:440px;font:400 15px/1.6 Montserrat,sans-serif;font-size:{{ h.ds }}px;color:var(--bn-dim,rgba(255,255,255,.8));text-wrap:pretty">{{ h.desc }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
+<sc-for list="{{ h.specs }}" as="sp" hint-placeholder-count="3"><span style="height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--bn-chipline,rgba(255,255,255,.2));font:500 12px/26px Montserrat,sans-serif;white-space:nowrap">{{ sp.t }}</span></sc-for>
+</div>
+<div style="margin-top:22px;font:700 32px/1 'Plus Jakarta Sans',sans-serif;font-size:{{ h.ps }}px;letter-spacing:-.02em;white-space:nowrap">{{ h.price }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-self:stretch;max-width:440px">
+<button type="button" onClick="{{ h.order }}" disabled="{{ h.off }}" style="flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 20px;border:0;border-radius:8px;background:var(--bn-cta-bg,#ffffff);color:var(--bn-cta-fg,#0a0a0a);font:600 15px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s ease" style-hover="background:var(--bn-cta-hover,#b8e102)">{{ h.cta }}<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<button type="button" onClick="{{ h.view }}" disabled="{{ h.off }}" style="flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 14px;border:1px solid var(--bn-ghost,rgba(255,255,255,.45));border-radius:8px;background:transparent;color:inherit;font:600 14px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .15s ease" style-hover="border-color:currentColor"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>Quick View</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<button type="button" onClick="{{ prev }}" aria-label="Slide sebelumnya" style="position:absolute;top:{{ arrowTop }};left:14px;z-index:2;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(10,10,10,.62);color:#ffffff;backdrop-filter:blur(6px);cursor:pointer;transition:background .15s ease" style-hover="background:rgba(10,10,10,.9)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m14.5 6-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{ next }}" aria-label="Slide berikutnya" style="position:absolute;top:{{ arrowTop }};right:14px;z-index:2;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(10,10,10,.62);color:#ffffff;backdrop-filter:blur(6px);cursor:pointer;transition:background .15s ease" style-hover="background:rgba(10,10,10,.9)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m9.5 6 6 6-6 6"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px">
+<div style="width:56px;height:44px">
+<sc-if value="{{ autoOn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ togglePlay }}" aria-label="{{ playLabel }}" style="width:44px;height:44px;display:grid;place-items:center;border:1px solid #d5dde3;border-radius:10px;background:#ffffff;color:#133a53;cursor:pointer;transition:border-color .15s ease" style-hover="border-color:#133a53">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;stroke-width:2.2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M9 6v12M15 6v12"></path></svg></sc-if>
+<sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></sc-if>
+</button></sc-if>
+</div>
+<div role="tablist" aria-label="Pilih slide" style="display:flex;align-items:center;justify-content:center">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><button type="button" role="tab" onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-selected="{{ d.sel }}" style="width:{{ d.hit }}px;height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;cursor:pointer"><span style="display:block;height:6px;width:{{ d.w }}px;border-radius:3px;background:{{ d.bg }};transition:width .15s ease,background .15s ease"></span></button></sc-for>
+</div>
+<div style="width:56px;text-align:right;font:600 13px/1 Montserrat,sans-serif;color:#5b6772;white-space:nowrap"><span style="color:#0a0a0a">{{ slideNo }}</span> / 5</div>
+</div>
+</section>
+
+<section ref="{{ catRef }}" id="katalog" style="background:#ffffff;border-top:1px solid #e9edf0">
+<div style="max-width:1320px;margin:0 auto;padding:var(--sec-y,64px) var(--pad,40px)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px">
+<h2 style="margin:0;font:600 38px/1.12 'Plus Jakarta Sans',sans-serif;font-size:var(--h2,38px);letter-spacing:-.025em">{{ catTitle }}</h2>
+<span style="font:500 14px/1.4 Montserrat,sans-serif;color:#4a5661">{{ catCount }} produk</span>
+</div>
+<div role="tablist" aria-label="Filter kategori" style="display:flex;gap:8px;margin:18px 0 22px;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{ navs }}" as="n" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ n.cur }}" onClick="{{ n.pick }}" style="flex:none;height:44px;padding:0 16px;border:1px solid {{ n.chipLine }};border-radius:8px;background:{{ n.chipBg }};color:{{ n.chipFg }};font:600 13.5px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease">{{ n.label }}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pmin,230px),1fr));gap:var(--pgap,16px)">
+<sc-for list="{{ catItems }}" as="p" hint-placeholder-count="8">
+<article style="display:flex;flex-direction:column;min-width:0;padding:var(--ppad,12px);background:#ffffff;border:1px solid #e3e8ec;border-radius:12px;transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 34px rgba(10,20,30,.1);border-color:#cfd8de">
+<button type="button" onClick="{{ p.view }}" aria-label="{{ p.viewAria }}" style="display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;border-radius:8px;overflow:hidden;background:#eef1f4;cursor:pointer"><img src="{{ p.src }}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></button>
+<div style="margin:12px 2px 0;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6772">{{ p.brand }} · {{ p.cat }}</div>
+<h3 style="margin:6px 2px 0;font:600 15px/1.35 'Plus Jakarta Sans',sans-serif;color:#0a0a0a;text-wrap:pretty">{{ p.model }}</h3>
+<div style="display:flex;align-items:center;gap:6px;margin:8px 2px 0;font:500 12px/1.3 Montserrat,sans-serif;color:{{ p.stockColor }}"><span style="width:7px;height:7px;flex:none;border-radius:50%;background:currentColor"></span>{{ p.stockText }}</div>
+<div style="margin:10px 2px 12px;font:700 17px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;white-space:nowrap">{{ p.price }}</div>
+<div style="display:flex;gap:8px;margin-top:auto">
+<sc-if value="{{ p.avail }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ p.add }}" style="flex:1 1 0;min-width:0;height:44px;padding:0 6px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 13px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">{{ p.cartLabel }}</button></sc-if>
+<sc-if value="{{ p.out }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ true }}" style="flex:1 1 0;min-width:0;height:44px;border:1px solid #e3e8ec;border-radius:8px;background:#f3f5f7;color:#5b6772;font:600 13px/1 Montserrat,sans-serif;cursor:not-allowed">Stok Habis</button></sc-if>
+<button type="button" onClick="{{ p.view }}" aria-label="{{ p.viewAria }}" style="flex:none;width:44px;height:44px;display:var(--addbtn,grid);place-items:center;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#133a53;cursor:pointer;transition:border-color .15s ease" style-hover="border-color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></button>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ catMore }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:center;margin-top:24px"><button type="button" onClick="{{ showMore }}" style="height:48px;padding:0 24px;border:1px solid #133a53;border-radius:8px;background:#ffffff;color:#133a53;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#f3f5f7">Tampilkan lebih banyak</button></div></sc-if>
+</div>
+</section>
+
+<section style="background:#f5f7f9;border-top:1px solid #e9edf0">
+<div style="max-width:1320px;margin:0 auto;padding:var(--sec-y,64px) var(--pad,40px)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:var(--intro-mb,26px)">
+<div>
+<div style="font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:#133a53;margin-bottom:12px">5 Brand Unggulan</div>
+<h2 style="margin:0;font:600 38px/1.12 'Plus Jakarta Sans',sans-serif;font-size:var(--h2,38px);letter-spacing:-.025em;text-wrap:balance">Pilih Berdasarkan Brand</h2>
+</div>
+<p style="margin:0;max-width:340px;font:400 14px/1.6 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty">Klik salah satu brand untuk melihat produk pilihannya.</p>
+</div>
+<div style="display:grid;grid-auto-flow:column;grid-auto-columns:var(--bcol,minmax(0,1fr));gap:var(--bgap,16px);overflow-x:var(--b-ox,visible);scrollbar-width:none;padding:var(--b-pad,0);margin:var(--b-m,0)">
+<sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
+<div data-brand="{{ b.id }}" style="padding:6px;border-radius:12px;background:#ffffff;border:1px solid #e3e8ec;box-shadow:0 1px 2px rgba(10,20,30,.04);cursor:pointer;transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease" style-hover="transform:translateY(-2px);border-color:#133a53;box-shadow:0 14px 30px rgba(19,58,83,.14)">
+<div style="position:relative;height:var(--bimg,112px);border-radius:7px;overflow:hidden;background:#ffffff;color:#5b6772">
+<div style="position:absolute;inset:0"><image-slot id="brand-{{ b.id }}" shape="rect" fit="cover" src="{{ b.src }}" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Logo {{ b.name }}"></image-slot></div>
+<div style="position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;padding:12px;background:rgba(8,16,24,.58);font:700 22px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#ffffff">{{ b.name }}</div>
+</div>
+<button type="button" aria-haspopup="dialog" aria-label="{{ b.aria }}" style="display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 8px 8px;border:0;background:transparent;color:#0a0a0a;font-family:inherit;text-align:left;cursor:pointer">
+<span style="min-width:0"><span style="display:block;font:500 12px/1.4 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty;overflow-wrap:anywhere">{{ b.desc }}</span><span style="display:block;margin-top:6px;font:600 12px/1.3 Montserrat,sans-serif;color:#133a53">{{ b.count }} produk</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;color:#133a53;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+</button>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background:#ffffff;border-top:1px solid #e9edf0">
+<div style="max-width:1320px;margin:0 auto;padding:32px var(--pad,40px);display:grid;grid-template-columns:var(--cv,repeat(4,minmax(0,1fr)));gap:20px 28px">
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<span style="flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:#eef3f6;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.500V6z"></path><path d="m9 12 2.2 2.200L15.2 10"></path></svg></span>
+<div style="min-width:0"><div style="font:700 15px/1.25 'Plus Jakarta Sans',sans-serif;color:#0a0a0a">Official Warranty</div><div style="margin-top:3px;font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Garansi Resmi Distributor</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<span style="flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:#eef3f6;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M14.5 6.500a4 4 0 0 0-5.3 5.300L4 17v3h3l5.2-5.200a4 4 0 0 0 5.3-5.300l-2.7 2.7-2.3-.700-.700-2.300z"></path></svg></span>
+<div style="min-width:0"><div style="font:700 15px/1.25 'Plus Jakarta Sans',sans-serif;color:#0a0a0a">Certified Engineers</div><div style="margin-top:3px;font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Instalasi & Dukungan Teknis</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<span style="flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:#eef3f6;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6.500h11v10H3zM14 10h4l3 3v3.500h-7z"></path><circle cx="7.5" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg></span>
+<div style="min-width:0"><div style="font:700 15px/1.25 'Plus Jakarta Sans',sans-serif;color:#0a0a0a">Express B2B Delivery</div><div style="margin-top:3px;font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Pengiriman Cepat & Aman</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<span style="flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:#eef3f6;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4M10 12h5M10 16h5"></path></svg></span>
+<div style="min-width:0"><div style="font:700 15px/1.25 'Plus Jakarta Sans',sans-serif;color:#0a0a0a">Corporate Invoice / Tax Support</div><div style="margin-top:3px;font:500 13px/1.4 Montserrat,sans-serif;color:#4a5661">Faktur Pajak & Pengadaan PT</div></div>
+</div>
+</div>
+</section>
+
+<section style="background:#f5f7f9;border-top:1px solid #e9edf0">
+<div style="max-width:1320px;margin:0 auto;padding:var(--sec-y,64px) var(--pad,40px)">
+<div style="margin-bottom:var(--intro-mb,26px)">
+<h2 style="margin:0;font:600 38px/1.12 'Plus Jakarta Sans',sans-serif;font-size:var(--h2,38px);letter-spacing:-.025em;text-wrap:balance">Solusi Berdasarkan Ruangan</h2>
+<p style="margin:12px 0 0;max-width:560px;font:400 15px/1.6 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty">Temukan paket perangkat video conference & audio yang tepat untuk ruang kerja Anda.</p>
+</div>
+<div style="display:grid;grid-template-columns:var(--c4,repeat(4,minmax(0,1fr)));gap:16px">
+<article style="position:relative;display:flex;flex-direction:column;height:var(--room-h,360px);overflow:hidden;border-radius:12px;background:#dfe5ea;color:#5b6772;box-shadow:0 1px 2px rgba(10,20,30,.05);transition:box-shadow .15s ease,transform .15s ease" style-hover="transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,20,30,.18)">
+<div style="position:relative;flex:1 1 0;min-height:0"><div style="position:absolute;inset:0"><image-slot id="room-1" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=75" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Foto Huddle & Small Room"></image-slot></div></div>
+<a href="#" style="flex:none;display:block;padding:16px 20px 18px;color:#ffffff;background:#0a0a0a;transition:background .15s ease" style-hover="color:#ffffff;background:#133a53">
+<span style="display:inline-block;height:26px;padding:0 10px;border-radius:6px;background:#b8e102;color:#0a0a0a;font:600 12px/26px Montserrat,sans-serif;white-space:nowrap">1–4 Orang</span>
+<span style="display:block;margin-top:10px;font:600 20px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em;text-wrap:balance">Huddle & Small Room</span>
+<span style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 13.500px/1 Montserrat,sans-serif">Lihat paket<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</article>
+<article style="position:relative;display:flex;flex-direction:column;height:var(--room-h,360px);overflow:hidden;border-radius:12px;background:#dfe5ea;color:#5b6772;box-shadow:0 1px 2px rgba(10,20,30,.05);transition:box-shadow .15s ease,transform .15s ease" style-hover="transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,20,30,.18)">
+<div style="position:relative;flex:1 1 0;min-height:0"><div style="position:absolute;inset:0"><image-slot id="room-2" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1000&q=75" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Foto Medium Meeting Room"></image-slot></div></div>
+<a href="#" style="flex:none;display:block;padding:16px 20px 18px;color:#ffffff;background:#0a0a0a;transition:background .15s ease" style-hover="color:#ffffff;background:#133a53">
+<span style="display:inline-block;height:26px;padding:0 10px;border-radius:6px;background:#b8e102;color:#0a0a0a;font:600 12px/26px Montserrat,sans-serif;white-space:nowrap">5–12 Orang</span>
+<span style="display:block;margin-top:10px;font:600 20px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em;text-wrap:balance">Medium Meeting Room</span>
+<span style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 13.500px/1 Montserrat,sans-serif">Lihat paket<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</article>
+<article style="position:relative;display:flex;flex-direction:column;height:var(--room-h,360px);overflow:hidden;border-radius:12px;background:#dfe5ea;color:#5b6772;box-shadow:0 1px 2px rgba(10,20,30,.05);transition:box-shadow .15s ease,transform .15s ease" style-hover="transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,20,30,.18)">
+<div style="position:relative;flex:1 1 0;min-height:0"><div style="position:absolute;inset:0"><image-slot id="room-3" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1000&q=75" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Foto Large Boardroom & Hall"></image-slot></div></div>
+<a href="#" style="flex:none;display:block;padding:16px 20px 18px;color:#ffffff;background:#0a0a0a;transition:background .15s ease" style-hover="color:#ffffff;background:#133a53">
+<span style="display:inline-block;height:26px;padding:0 10px;border-radius:6px;background:#b8e102;color:#0a0a0a;font:600 12px/26px Montserrat,sans-serif;white-space:nowrap">12+ Orang</span>
+<span style="display:block;margin-top:10px;font:600 20px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em;text-wrap:balance">Large Boardroom & Hall</span>
+<span style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 13.500px/1 Montserrat,sans-serif">Lihat paket<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</article>
+<article style="position:relative;display:flex;flex-direction:column;height:var(--room-h,360px);overflow:hidden;border-radius:12px;background:#dfe5ea;color:#5b6772;box-shadow:0 1px 2px rgba(10,20,30,.05);transition:box-shadow .15s ease,transform .15s ease" style-hover="transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,20,30,.18)">
+<div style="position:relative;flex:1 1 0;min-height:0"><div style="position:absolute;inset:0"><image-slot id="room-4" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=1000&q=75" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Foto Personal Workstation / Remote Setup"></image-slot></div></div>
+<a href="#" style="flex:none;display:block;padding:16px 20px 18px;color:#ffffff;background:#0a0a0a;transition:background .15s ease" style-hover="color:#ffffff;background:#133a53">
+
+<span style="display:block;margin-top:10px;font:600 20px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.015em;text-wrap:balance">Personal Workstation / Remote Setup</span>
+<span style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 13.500px/1 Montserrat,sans-serif">Lihat paket<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+</article>
+</div>
+</div>
+</section>
+
+<section style="background:#133a53;color:#ffffff">
+<div style="max-width:1320px;margin:0 auto;padding:var(--sec-y,64px) var(--pad,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0;font:600 38px/1.12 'Plus Jakarta Sans',sans-serif;font-size:var(--h2,38px);letter-spacing:-.025em;text-wrap:balance;max-width:640px">Kebutuhan Pengadaan Perusahaan atau Project B2B?</h2>
+<p style="margin:16px 0 0;max-width:600px;font:400 16px/1.6 Montserrat,sans-serif;color:rgba(255,255,255,.88);text-wrap:pretty">Dapatkan penawaran harga khusus (Quotation), Faktur Pajak resmi, dan konsultasi gratis dari tim spesialis Effori.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;background:#ffffff;color:#0a0a0a;font:600 15px/1 Montserrat,sans-serif;white-space:nowrap;transition:background .15s ease" style-hover="background:#b8e102;color:#0a0a0a">Minta Penawaran (RFQ)<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="{{ waGeneral }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:1px solid rgba(255,255,255,.5);border-radius:8px;color:#ffffff;font:600 15px/1 Montserrat,sans-serif;white-space:nowrap;transition:border-color .15s ease" style-hover="border-color:#ffffff;color:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;flex:none;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M4 19.5 5.3 15.600A7.8 7.8 0 1 1 8.4 18.700z"></path></svg>Chat WhatsApp Sales</a>
+</div>
+</div>
+</section>
+
+<section style="background:#0a0a0a;color:#ffffff;border-bottom:1px solid rgba(255,255,255,.14)">
+<div style="max-width:1320px;margin:0 auto;padding:60px var(--pad,40px) 0">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:var(--intro-mb,26px)">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0;font:600 38px/1.12 'Plus Jakarta Sans',sans-serif;font-size:var(--h2,38px);letter-spacing:-.025em;text-wrap:balance">Dipercaya oleh Klien &amp; Mitra Teknologi Terkemuka</h2>
+<p style="margin:12px 0 0;max-width:640px;font:400 15px/1.6 Montserrat,sans-serif;color:rgba(255,255,255,.85);text-wrap:pretty">Effori Prospero Solusi — System Integrator resmi Audio Visual, Smart Meeting Room, dan Keamanan Sistem.</p>
+</div>
+<a href="#" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 14px/1.3 Montserrat,sans-serif;color:#ffffff" style-hover="color:#b8e102">Lihat Portfolio Project Effori<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<div style="max-width:1320px;margin:0 auto;padding:0 var(--pad,40px);font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)">Mitra Teknologi · Audio Visual &amp; Hostile Mitigation</div>
+<div style="overflow:hidden;padding:20px 0 6px;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%)">
+<div data-marquee="ltr" data-dur="170" style="display:flex;width:max-content;will-change:transform">
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Zoom.png" alt="Zoom" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Crestron.png" alt="Crestron" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Microsoft.png" alt="Microsoft" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Samsung.png" alt="Samsung" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/LG.png" alt="LG" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Barco.png" alt="Barco" width="66" height="44" decoding="async" style="display:block;width:66px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Poly.png" alt="Poly" width="101" height="44" decoding="async" style="display:block;width:101px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Elmo.png" alt="ELMO" width="158" height="44" decoding="async" style="display:block;width:158px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Logitech.png" alt="Logitech" width="144" height="44" decoding="async" style="display:block;width:144px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Neat.svg" alt="Neat" width="91" height="44" decoding="async" style="display:block;width:91px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Shure.png" alt="Shure" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Jabra_GN.png" alt="Jabra" width="94" height="44" decoding="async" style="display:block;width:94px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Biamp.png" alt="Biamp" width="130" height="44" decoding="async" style="display:block;width:130px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Bose.png" alt="Bose" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Sennheiser.png" alt="Sennheiser" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/QSC_QSYS.png" alt="QSC / Q-SYS" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Cisco.png" alt="Cisco" width="83" height="44" decoding="async" style="display:block;width:83px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/DTEN.svg" alt="DTEN" width="143" height="44" decoding="async" style="display:block;width:143px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Kramer.png" alt="Kramer" width="131" height="44" decoding="async" style="display:block;width:131px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Extron.svg" alt="Extron" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/WyreStorm.png" alt="WyreStorm" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Absen.svg" alt="Absen" width="133" height="44" decoding="async" style="display:block;width:133px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Lenovo.png" alt="Lenovo" width="131" height="44" decoding="async" style="display:block;width:131px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Yealink.png" alt="Yealink" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Heald.png" alt="Heald" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/ATG_Access.svg" alt="ATG Access" width="110" height="44" decoding="async" style="display:block;width:110px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Hill_and_Smith.png" alt="Hill &amp; Smith" width="140" height="44" decoding="async" style="display:block;width:140px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/HySecurity.svg" alt="HySecurity" width="91" height="44" decoding="async" style="display:block;width:91px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Marshalls.svg" alt="Marshalls" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Betafence.png" alt="Betafence" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Barkers.svg" alt="Barkers" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Hikvision.png" alt="Hikvision" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Zoom.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Crestron.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Microsoft.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Samsung.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/LG.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Barco.png" alt="" width="66" height="44" decoding="async" style="display:block;width:66px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Poly.png" alt="" width="101" height="44" decoding="async" style="display:block;width:101px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Elmo.png" alt="" width="158" height="44" decoding="async" style="display:block;width:158px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Logitech.png" alt="" width="144" height="44" decoding="async" style="display:block;width:144px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Neat.svg" alt="" width="91" height="44" decoding="async" style="display:block;width:91px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Shure.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Jabra_GN.png" alt="" width="94" height="44" decoding="async" style="display:block;width:94px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Biamp.png" alt="" width="130" height="44" decoding="async" style="display:block;width:130px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Bose.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Sennheiser.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/QSC_QSYS.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Cisco.png" alt="" width="83" height="44" decoding="async" style="display:block;width:83px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/DTEN.svg" alt="" width="143" height="44" decoding="async" style="display:block;width:143px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Kramer.png" alt="" width="131" height="44" decoding="async" style="display:block;width:131px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Extron.svg" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/WyreStorm.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Absen.svg" alt="" width="133" height="44" decoding="async" style="display:block;width:133px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Lenovo.png" alt="" width="131" height="44" decoding="async" style="display:block;width:131px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Yealink.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Heald.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/ATG_Access.svg" alt="" width="110" height="44" decoding="async" style="display:block;width:110px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Hill_and_Smith.png" alt="" width="140" height="44" decoding="async" style="display:block;width:140px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/HySecurity.svg" alt="" width="91" height="44" decoding="async" style="display:block;width:91px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Marshalls.svg" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Betafence.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Barkers.svg" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Hikvision.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+</div>
+</div>
+<div style="height:28px"></div>
+<div style="max-width:1320px;margin:0 auto;padding:0 var(--pad,40px);font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)">Klien Enterprise</div>
+<div style="overflow:hidden;padding:20px 0 6px;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%)">
+<div data-marquee="rtl" data-dur="130" style="display:flex;width:max-content;will-change:transform">
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Citibank.png" alt="Citibank" width="162" height="44" decoding="async" style="display:block;width:162px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Grab.png" alt="Grab" width="124" height="44" decoding="async" style="display:block;width:124px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Dell.png" alt="Dell" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Bayer.png" alt="Bayer" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Danantara.png" alt="Danantara Indonesia" width="39" height="44" decoding="async" style="display:block;width:39px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/EY.png" alt="EY" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/AXA.png" alt="AXA" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Coca-Cola.png" alt="Coca-Cola" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Deloitte.png" alt="Deloitte" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Cotecna.svg" alt="Cotecna" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Husky_Energy.png" alt="Husky Energy" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Visa.png" alt="Visa" width="135" height="44" decoding="async" style="display:block;width:135px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Mastercard.png" alt="Mastercard" width="71" height="44" decoding="async" style="display:block;width:71px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Sampoerna.png" alt="PT HM Sampoerna Tbk." width="61" height="44" decoding="async" style="display:block;width:61px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Jhonlin_Group.png" alt="Jhonlin Group" width="35" height="44" decoding="async" style="display:block;width:35px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Traveloka.png" alt="Traveloka" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Air_Liquide.png" alt="Air Liquide" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Eurofragance.svg" alt="Eurofragance" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Unilever.png" alt="Unilever" width="40" height="44" decoding="async" style="display:block;width:40px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Amazon.png" alt="Amazon" width="131" height="44" decoding="async" style="display:block;width:131px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/SC_Johnson.png" alt="SC Johnson Professional" width="109" height="44" decoding="async" style="display:block;width:109px;height:44px;object-fit:contain"></div>
+<div style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Galderma.png" alt="Galderma" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Citibank.png" alt="" width="162" height="44" decoding="async" style="display:block;width:162px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Grab.png" alt="" width="124" height="44" decoding="async" style="display:block;width:124px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Dell.png" alt="" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Bayer.png" alt="" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Danantara.png" alt="" width="39" height="44" decoding="async" style="display:block;width:39px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/EY.png" alt="" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/AXA.png" alt="" width="44" height="44" decoding="async" style="display:block;width:44px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Coca-Cola.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Deloitte.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Cotecna.svg" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Husky_Energy.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Visa.png" alt="" width="135" height="44" decoding="async" style="display:block;width:135px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Mastercard.png" alt="" width="71" height="44" decoding="async" style="display:block;width:71px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Sampoerna.png" alt="" width="61" height="44" decoding="async" style="display:block;width:61px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Jhonlin_Group.png" alt="" width="35" height="44" decoding="async" style="display:block;width:35px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Traveloka.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Air_Liquide.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Eurofragance.svg" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Unilever.png" alt="" width="40" height="44" decoding="async" style="display:block;width:40px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Amazon.png" alt="" width="131" height="44" decoding="async" style="display:block;width:131px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/SC_Johnson.png" alt="" width="109" height="44" decoding="async" style="display:block;width:109px;height:44px;object-fit:contain"></div>
+<div aria-hidden="true" style="flex:none;box-sizing:border-box;height:68px;margin-right:56px;padding:12px 24px;display:grid;place-items:center;transition:transform .15s ease" style-hover="transform:translateY(-3px)"><img src="logos/dark/Galderma.png" alt="" width="170" height="44" decoding="async" style="display:block;width:170px;height:44px;object-fit:contain"></div>
+</div>
+</div>
+<div style="height:60px"></div>
+</section>
+</main>
+
+<footer style="background:#0a0a0a;color:#ffffff">
+<div style="max-width:1320px;margin:0 auto;padding:0 var(--pad,40px)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding:40px 0;border-bottom:1px solid rgba(255,255,255,.14)">
+<div style="flex:1 1 320px;min-width:0;font:600 24px/1.25 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;text-wrap:balance">Dapatkan update promo & rilis produk terbaru</div>
+<div style="flex:1 1 360px;max-width:480px;display:flex;gap:8px;padding:6px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)">
+<input type="email" aria-label="Alamat email" placeholder="Alamat email Anda" style="flex:1 1 0;min-width:0;height:44px;padding:0 12px;border:0;outline:0;background:transparent;color:#ffffff;font:500 14px/1 Montserrat,sans-serif">
+<button type="button" style="flex:none;height:44px;padding:0 18px;border:0;border-radius:8px;background:#b8e102;color:#0a0a0a;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#ffffff">Langganan</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:var(--c4,repeat(4,minmax(0,1fr)));gap:36px 40px;padding:44px 0">
+<div>
+<div style="display:flex;align-items:center;gap:10px;color:#ffffff">
+<span style="width:11px;height:11px;border-radius:50%;background:#b8e102"></span>
+<span style="font:800 25px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em">effori</span>
+<span style="font:600 10px/1 Montserrat,sans-serif;letter-spacing:.16em;padding:4px 5px 4px 7px;border:1px solid var(--hdr-tag,rgba(255,255,255,.45));border-radius:5px">SHOP</span>
+</div>
+<p style="margin:16px 0 0;max-width:300px;font:400 14px/1.6 Montserrat,sans-serif;color:rgba(255,255,255,.82);text-wrap:pretty">Toko online resmi Effori untuk perangkat video conference dan audio profesional.</p>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font:500 14px/1.5 Montserrat,sans-serif;color:rgba(255,255,255,.82)"><span>[Alamat kantor]</span><span>[Email]</span><span>[Telepon]</span></div>
+</div>
+<div><div style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#ffffff;margin-bottom:12px">Kategori Produk</div><div style="display:flex;flex-direction:column;align-items:flex-start"><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Video Conference</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Audio System</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Interactive Display</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Accessories</a></div></div>
+<div><div style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#ffffff;margin-bottom:12px">Layanan & Bantuan</div><div style="display:flex;flex-direction:column;align-items:flex-start"><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Cara Pemesanan</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Garansi & Retur</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Lacak Pesanan</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">FAQ</a></div></div>
+<div><div style="font:700 14px/1 'Plus Jakarta Sans',sans-serif;color:#ffffff;margin-bottom:12px">Informasi Perusahaan</div><div style="display:flex;flex-direction:column;align-items:flex-start"><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Tentang Effori</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Portfolio Project</a><a href="#" style="display:inline-flex;align-items:center;min-height:36px;font:500 14px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.82)" style-hover="color:#b8e102">Kebijakan Privasi</a></div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.14);font:500 13px/1.5 Montserrat,sans-serif">
+<span style="color:rgba(255,255,255,.8)">© 2026 Effori Prospero Solusi</span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="color:rgba(255,255,255,.8);margin-right:4px">Pembayaran</span><span style="height:30px;padding:0 10px;border-radius:6px;background:#ffffff;color:#0a0a0a;font:700 12px/30px 'Plus Jakarta Sans',sans-serif;white-space:nowrap">BCA</span><span style="height:30px;padding:0 10px;border-radius:6px;background:#ffffff;color:#0a0a0a;font:700 12px/30px 'Plus Jakarta Sans',sans-serif;white-space:nowrap">Mandiri</span><span style="height:30px;padding:0 10px;border-radius:6px;background:#ffffff;color:#0a0a0a;font:700 12px/30px 'Plus Jakarta Sans',sans-serif;white-space:nowrap">Credit Card</span><span style="height:30px;padding:0 10px;border-radius:6px;background:#ffffff;color:#0a0a0a;font:700 12px/30px 'Plus Jakarta Sans',sans-serif;white-space:nowrap">QRIS</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="color:rgba(255,255,255,.8);margin-right:4px">Pengiriman</span><div style="position:relative;width:108px;height:56px;border-radius:6px;overflow:hidden;background:#ffffff;color:#5b6772"><div style="position:absolute;inset:0;display:grid;place-items:center;font:600 11px/1 Montserrat,sans-serif;color:#5b6772">Logo kurir</div><div style="position:absolute;inset:0"><image-slot id="courier-1" shape="rect" fit="contain" placeholder="Logo"></image-slot></div></div><div style="position:relative;width:108px;height:56px;border-radius:6px;overflow:hidden;background:#ffffff;color:#5b6772"><div style="position:absolute;inset:0;display:grid;place-items:center;font:600 11px/1 Montserrat,sans-serif;color:#5b6772">Logo kurir</div><div style="position:absolute;inset:0"><image-slot id="courier-2" shape="rect" fit="contain" placeholder="Logo"></image-slot></div></div><div style="position:relative;width:108px;height:56px;border-radius:6px;overflow:hidden;background:#ffffff;color:#5b6772"><div style="position:absolute;inset:0;display:grid;place-items:center;font:600 11px/1 Montserrat,sans-serif;color:#5b6772">Logo kurir</div><div style="position:absolute;inset:0"><image-slot id="courier-3" shape="rect" fit="contain" placeholder="Logo"></image-slot></div></div></div></div>
+</div>
+</div>
+</footer>
+</div>
+
+<sc-if value="{{ promoOpen }}" hint-placeholder-val="{{ true }}">
+<div style="position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:{{ mPad }}px">
+<div onClick="{{ closePromo }}" style="position:absolute;inset:0;background:rgba(10,14,18,.55);backdrop-filter:blur(12px)"></div>
+<div role="dialog" aria-modal="true" aria-label="Effori Maintenance Offer" style="position:relative;width:100%;max-width:{{ prMax }}px;max-height:100%;overflow:auto;background:#f5f7f9;border-radius:12px;box-shadow:0 30px 90px rgba(10,20,30,.38)">
+<button type="button" onClick="{{ closePromo }}" aria-label="Tutup" style="position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d5dde3;border-radius:10px;background:#ffffff;color:#0a0a0a;cursor:pointer;transition:background .15s ease,color .15s ease" style-hover="background:#b8e102;color:#0a0a0a"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:2.2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<div style="display:flex;flex-direction:{{ prDir }}">
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:{{ prPad }};color:#0a0a0a">
+<div style="padding-right:{{ prHeadR }}px;font:600 14px/1.4 'Plus Jakarta Sans',sans-serif;color:#133a53">Effori's System Integrator Exclusive Offer:</div>
+<h2 style="margin:12px 0 0;font:700 40px/1.08 'Plus Jakarta Sans',sans-serif;font-size:{{ prTs }}px;letter-spacing:-.03em;text-wrap:balance">FREE 3 Months Maintenance</h2>
+<p style="margin:16px 0 0;font:400 15px/1.65 Montserrat,sans-serif;color:#3d4852;text-wrap:pretty">With the belief in providing exceptional value and support to our clients, as your system integrator in Indonesia, we are offering 3 months of free maintenance to help you get started on the right foot.</p>
+<button type="button" onClick="{{ shopNow }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;height:52px;padding:0 28px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 15px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Claim now!<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<label style="display:flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;font:500 13.5px/1.3 Montserrat,sans-serif;color:#4a5661;cursor:pointer"><input type="checkbox" checked="{{ promoSkip }}" onChange="{{ toggleSkip }}" style="width:18px;height:18px;flex:none;margin:0;accent-color:#133a53;cursor:pointer">Jangan tampilkan lagi hari ini</label>
+</div>
+<div style="flex:{{ prArtFlex }};min-width:0;display:flex;flex-direction:column;gap:12px;padding:{{ prArtPad }};background:#0a0a0a;color:#ffffff">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:{{ prPosterR }}px">
+<span style="font:700 12px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em">EFFORI PROSPERO SOLUSI</span>
+<span style="font:700 15px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;padding:6px 10px;border:1px solid rgba(255,255,255,.4);border-radius:6px">ESCO</span>
+</div>
+<div>
+<div style="font:600 22px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;text-wrap:balance">Effori's Exclusive Offer: <span style="color:#b8e102">3 Months FREE</span> AV Maintenance</div>
+<div style="margin-top:6px;font:500 13px/1.4 Montserrat,sans-serif;color:rgba(255,255,255,.85)">Limited offer. Claim now!</div>
+</div>
+<div style="position:relative;flex:1 1 auto;min-height:110px;border-radius:10px;overflow:hidden;background:#1b2630;color:#c9d3da"><div style="position:absolute;inset:0"><image-slot id="promo-visual" shape="rect" fit="cover" src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1000&q=75" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Visual AV setup"></image-slot></div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px">
+<div style="display:flex;align-items:flex-start;gap:7px;font:500 11.5px/1.3 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:1px;color:#b8e102;stroke-width:2.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Free AV equipment check</span></div>
+<div style="display:flex;align-items:flex-start;gap:7px;font:500 11.5px/1.3 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:1px;color:#b8e102;stroke-width:2.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Comprehensive service report with recommendation</span></div>
+<div style="display:flex;align-items:flex-start;gap:7px;font:500 11.5px/1.3 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:1px;color:#b8e102;stroke-width:2.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Connection and signal quality check</span></div>
+<div style="display:flex;align-items:flex-start;gap:7px;font:500 11.5px/1.3 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:1px;color:#b8e102;stroke-width:2.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Detailed system diagnostics and calibration</span></div>
+<div style="display:flex;align-items:flex-start;gap:7px;font:500 11.5px/1.3 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:1px;color:#b8e102;stroke-width:2.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Preventative maintenance</span></div>
+<div style="display:flex;align-items:flex-start;gap:7px;font:500 11.5px/1.3 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:1px;color:#b8e102;stroke-width:2.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>User training &amp; support</span></div>
+</div>
+<div style="font:500 11.5px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.8)">*terms &amp; condition applied</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ brandOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:{{ mPad }}px">
+<div onClick="{{ closeBrand }}" style="position:absolute;inset:0;background:rgba(10,14,18,.55);backdrop-filter:blur(12px)"></div>
+<div role="dialog" aria-modal="true" aria-label="{{ mAria }}" style="position:relative;display:flex;flex-direction:column;width:{{ mWidth }};max-width:100%;max-height:100%;overflow:hidden;background:#ffffff;border-radius:12px;box-shadow:0 30px 90px rgba(10,20,30,.38)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px {{ mSide }}px;border-bottom:1px solid #e9edf0">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-width:0">
+<h3 style="margin:0;font:700 22px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em">{{ mName }}</h3>
+<span style="font:500 13px/1.3 Montserrat,sans-serif;color:#5b6772;white-space:nowrap">{{ mSub }}</span>
+</div>
+<button type="button" onClick="{{ closeBrand }}" aria-label="Tutup" style="width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:#133a53;color:#ffffff;box-shadow:0 0 0 4px rgba(19,58,83,.18);cursor:pointer;transition:background .15s ease" style-hover="background:#0a0a0a"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:2.2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div role="tablist" aria-label="Filter kategori brand" style="display:flex;gap:6px;width:0;min-width:100%;overflow-x:auto;scrollbar-width:none;padding:12px {{ mSide }}px 0">
+<sc-for list="{{ mCats }}" as="c" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="flex:none;height:40px;padding:0 14px;border:1px solid {{ c.line }};border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};font:600 12.5px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease">{{ c.label }}</button></sc-for>
+</div>
+<div style="overflow-y:auto;padding:{{ mBody }}">
+<div style="display:grid;grid-template-columns:{{ mCols }};gap:{{ mGap }}px">
+<sc-for list="{{ mProducts }}" as="p" hint-placeholder-count="4">
+<article style="display:flex;flex-direction:column;min-width:0;padding:{{ p.pad }}px;background:#ffffff;border:1px solid #e3e8ec;border-radius:12px;transition:box-shadow .15s ease,border-color .15s ease" style-hover="box-shadow:0 14px 34px rgba(10,20,30,.1);border-color:#cfd8de">
+<div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#f3f5f7;color:#5b6772"><div style="position:absolute;inset:0"><image-slot id="p-{{ p.id }}" shape="rect" fit="cover" src="{{ p.src }}" credit="{{ p.credit }}" credit-href="{{ p.creditHref }}" placeholder="Foto produk"></image-slot></div></div>
+<h4 style="margin:12px 2px 0;font:600 15px/1.35 'Plus Jakarta Sans',sans-serif;color:#0a0a0a;text-wrap:pretty">{{ p.name }}</h4>
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin:8px 2px 0">
+<sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2"><span style="height:24px;padding:0 8px;border-radius:6px;background:#f3f5f7;font:500 11.5px/24px Montserrat,sans-serif;color:#3d4852;white-space:nowrap">{{ t.t }}</span></sc-for>
+</div>
+<div style="margin:10px 2px 12px;font:700 18px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;white-space:nowrap">{{ p.price }}</div>
+<button type="button" onClick="{{ p.order }}" style="margin-top:auto;width:100%;height:44px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 13.5px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">{{ p.cta }}</button>
+<button type="button" onClick="{{ p.rfq }}" style="margin-top:8px;width:100%;min-height:44px;padding:6px 8px;border:1px solid #c3ced6;border-radius:8px;background:#ffffff;color:#133a53;font:600 13px/1.25 Montserrat,sans-serif;cursor:pointer;transition:border-color .15s ease" style-hover="border-color:#133a53">{{ p.rfqLabel }}</button>
+</article>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:8px {{ mSide }}px;border-top:1px solid #e9edf0;font:500 13px/1.4 Montserrat,sans-serif">
+<span style="color:#4a5661">{{ mFoot }}</span>
+<a href="#katalog" onClick="{{ mMoreGo }}" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:#133a53" style-hover="color:#0a0a0a">{{ mMore }}<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end">
+<div onClick="{{ closeCart }}" style="position:absolute;inset:0;background:rgba(10,10,10,.5)"></div>
+<aside role="dialog" aria-label="Keranjang" style="position:relative;width:min(420px,100%);height:100%;display:flex;flex-direction:column;background:#ffffff;box-shadow:-20px 0 60px rgba(10,20,30,.2)">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px 14px 22px;border-bottom:1px solid #e9edf0">
+<h3 style="margin:0;font:700 19px/1.2 'Plus Jakarta Sans',sans-serif">Keranjang <span style="font-weight:500;color:#5b6772">({{ cartCount }})</span></h3>
+<button type="button" onClick="{{ closeCart }}" aria-label="Tutup" style="width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#0a0a0a;cursor:pointer" style-hover="background:#f3f5f7"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<sc-if value="{{ cartShop }}" hint-placeholder-val="{{ true }}">
+<div style="padding:12px 22px 14px;background:#f5f7f9;border-bottom:1px solid #e9edf0">
+<div style="display:flex;align-items:center;gap:8px;font:600 12.5px/1.4 Montserrat,sans-serif;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6.5h11v10H3zM14 10h4l3 3v3.5h-7z"></path><circle cx="7.5" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg>{{ shipText }}</div>
+<div style="height:4px;margin-top:8px;border-radius:2px;background:#dfe5ea;overflow:hidden"><div style="height:100%;width:{{ shipPct }}%;background:#133a53;transition:width .15s ease"></div></div>
+</div>
+</sc-if>
+<div style="flex:1;overflow-y:auto;padding:4px 22px">
+<sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+<div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #eef1f3">
+<img src="{{ c.src }}" alt="" width="60" height="60" style="flex:none;width:60px;height:60px;border-radius:8px;object-fit:cover;background:#eef1f4">
+<div style="flex:1;min-width:0">
+<div style="font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6772">{{ c.cat }}</div>
+<div style="margin-top:6px;font:600 14.5px/1.35 'Plus Jakarta Sans',sans-serif">{{ c.name }}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px">
+<div style="display:inline-flex;align-items:center;border:1px solid #d5dde3;border-radius:8px">
+<button type="button" onClick="{{ c.dec }}" aria-label="Kurangi jumlah" style="width:44px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#0a0a0a;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path></svg></button>
+<span style="min-width:22px;text-align:center;font:600 14px/1 Montserrat,sans-serif">{{ c.qty }}</span>
+<button type="button" onClick="{{ c.inc }}" aria-label="Tambah jumlah" style="width:44px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#0a0a0a;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<div style="font:700 15px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap">{{ c.total }}</div>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:56px 0;text-align:center;font:500 14px/1.5 Montserrat,sans-serif;color:#4a5661">Keranjang masih kosong.</div></sc-if>
+<sc-if value="{{ cartDone }}" hint-placeholder-val="{{ false }}">
+<div style="padding:48px 0;text-align:center">
+<span style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#b8e102;color:#0a0a0a"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;stroke-width:2.4;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<h4 style="margin:16px 0 0;font:700 20px/1.2 'Plus Jakarta Sans',sans-serif">Pesanan diterima</h4>
+<p style="margin:10px 0 0;font:400 14px/1.6 Montserrat,sans-serif;color:#3d4852">Nomor pesanan {{ orderNo }} · Total {{ orderTotal }}. Tim sales Effori akan mengirim konfirmasi dan faktur.</p>
+<button type="button" onClick="{{ closeCart }}" style="height:46px;margin-top:20px;padding:0 24px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Lanjut belanja</button>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ cartShop }}" hint-placeholder-val="{{ true }}">
+<div style="padding:18px 22px 20px;border-top:1px solid #e9edf0">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px"><span style="font:500 14px/1 Montserrat,sans-serif;color:#4a5661">Subtotal</span><span style="font:700 21px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em">{{ cartTotal }}</span></div>
+<button type="button" onClick="{{ checkout }}" style="width:100%;height:50px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 15px/1 Montserrat,sans-serif;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Lanjut ke Checkout</button>
+<button type="button" onClick="{{ closeCart }}" style="width:100%;height:44px;margin-top:6px;border:0;background:transparent;color:#133a53;font:600 13.5px/1 Montserrat,sans-serif;cursor:pointer">Lanjut belanja</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ qvOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px">
+<div onClick="{{ closeQv }}" style="position:absolute;inset:0;background:rgba(10,10,10,.5)"></div>
+<div role="dialog" aria-modal="true" aria-label="Detail produk" style="position:relative;width:min(940px,100%);max-height:100%;overflow:auto;display:flex;flex-wrap:wrap;background:#ffffff;border-radius:12px;box-shadow:0 30px 80px rgba(10,20,30,.3)">
+<div style="flex:1 1 340px;min-width:0;padding:16px">
+<button type="button" onClick="{{ qv.toggleZoom }}" aria-label="{{ qv.zoomAria }}" style="display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:8px;overflow:hidden;background:#eef1f4;cursor:{{ qv.cursor }}"><img src="{{ qv.img }}" alt="{{ qv.name }}" style="display:block;width:100%;height:100%;object-fit:cover;transform:scale({{ qv.scale }});transition:transform .15s ease"></button>
+<div style="display:flex;gap:8px;margin-top:10px">
+<sc-for list="{{ qv.thumbs }}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{ g.pick }}" aria-label="{{ g.aria }}" style="flex:none;width:72px;height:54px;padding:0;border:2px solid {{ g.line }};border-radius:8px;overflow:hidden;background:#eef1f4;cursor:pointer"><img src="{{ g.src }}" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></button></sc-for>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;padding:24px 26px 24px 10px">
+<div style="font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6772;padding:0 44px 0 16px">{{ qv.cat }}</div>
+<div style="padding-left:16px">
+<h3 style="margin:10px 0 0;font:600 26px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em">{{ qv.name }}</h3>
+<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font:600 13px/1 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;fill:#133a53"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg>{{ qv.rating }}<span style="font-weight:500;color:#5b6772">({{ qv.reviews }} ulasan)</span></div>
+<p style="margin:14px 0 0;font:400 14px/1.6 Montserrat,sans-serif;color:#2b3640;text-wrap:pretty">{{ qv.desc }}</p>
+<div style="margin-top:14px;border-top:1px solid #e9edf0">
+<sc-for list="{{ qv.specs }}" as="sp" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #e9edf0;font:500 13px/1.4 Montserrat,sans-serif"><span style="flex:none;color:#5b6772">{{ sp.k }}</span><span style="text-align:right;font-weight:600;color:#0a0a0a">{{ sp.v }}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:16px">
+<div style="font:700 26px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;white-space:nowrap">{{ qv.price }}</div>
+<div style="display:flex;align-items:center;gap:6px;font:500 12.5px/1.3 Montserrat,sans-serif;color:{{ qv.stockColor }}"><span style="width:7px;height:7px;flex:none;border-radius:50%;background:currentColor"></span>{{ qv.stockText }}</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+<sc-if value="{{ qv.avail }}" hint-placeholder-val="{{ true }}"><div style="display:inline-flex;align-items:center;border:1px solid #d5dde3;border-radius:8px">
+<button type="button" onClick="{{ qv.dec }}" aria-label="Kurangi jumlah" style="width:44px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#0a0a0a;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14"></path></svg></button>
+<span style="min-width:22px;text-align:center;font:600 14px/1 Montserrat,sans-serif">{{ qv.qty }}</span>
+<button type="button" onClick="{{ qv.inc }}" aria-label="Tambah jumlah" style="width:44px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#0a0a0a;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div></sc-if>
+<sc-if value="{{ qv.avail }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ qv.addQ }}" style="flex:1 1 170px;height:44px;border:0;border-radius:8px;background:#133a53;color:#ffffff;font:600 14px/1 Montserrat,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s ease" style-hover="background:#0c2a3e">Tambah ke Keranjang</button></sc-if>
+<sc-if value="{{ qv.out }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ true }}" style="flex:1 1 100%;height:44px;border:1px solid #e3e8ec;border-radius:8px;background:#f3f5f7;color:#5b6772;font:600 14px/1 Montserrat,sans-serif;cursor:not-allowed">Stok Habis</button></sc-if>
+<a href="{{ qv.wa }}" target="_blank" rel="noopener" style="flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;border:1px solid #133a53;border-radius:8px;background:#ffffff;color:#133a53;font:600 14px/1 Montserrat,sans-serif;transition:background .15s ease" style-hover="background:#f3f5f7;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M4 19.5 5.3 15.6A7.8 7.8 0 1 1 8.4 18.7z"></path></svg>Chat Sales WhatsApp</a>
+</div>
+</div>
+</div>
+<button type="button" onClick="{{ closeQv }}" aria-label="Tutup" style="position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #e3e8ec;border-radius:10px;background:#ffffff;color:#0a0a0a;cursor:pointer" style-hover="background:#f3f5f7"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position:fixed;top:84px;right:16px;z-index:90;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:10px 10px 10px 14px;background:#0a0a0a;color:#ffffff;border-radius:10px;box-shadow:0 14px 40px rgba(10,20,30,.3)">
+<span style="flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b8e102;color:#0a0a0a"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;stroke-width:2.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span style="min-width:0"><span style="display:block;font:600 13.5px/1.3 Montserrat,sans-serif">Item ditambahkan ke keranjang</span><span style="display:block;margin-top:2px;font:500 12px/1.3 Montserrat,sans-serif;color:rgba(255,255,255,.85)">{{ toastName }}</span></span>
+<button type="button" onClick="{{ openCart }}" style="flex:none;height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.4);border-radius:8px;background:transparent;color:#ffffff;font:600 12.5px/1 Montserrat,sans-serif;cursor:pointer">Lihat</button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;'Desktop' | 'Mobile'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;promoPopup&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;bannerTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;'Dark' | 'Light'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;headerTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;'Dark' | 'Light'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Carousel&quot;},&quot;slideSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:6,&quot;min&quot;:3,&quot;max&quot;:12,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Carousel&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Pesan Sekarang&quot;,&quot;Quick Buy&quot;],&quot;default&quot;:&quot;Pesan Sekarang&quot;,&quot;tsType&quot;:&quot;'Pesan Sekarang' | 'Quick Buy'&quot;,&quot;section&quot;:&quot;Copy&quot;}}">
+class Component extends DCLogic {
+  BR = { logitech: 'Logitech', jabra: 'Jabra', yealink: 'Yealink', poly: 'Poly', shure: 'Shure', crestron: 'Crestron', extron: 'Extron', wyrestorm: 'WyreStorm', elmo: 'ELMO' };
+  FB = ['crestron', 'extron', 'wyrestorm', 'elmo', 'shure'];
+  BD = {
+    crestron: 'AV Control & Enterprise Automation Systems',
+    extron: 'Professional AV System Integration & Signal Processing',
+    wyrestorm: 'AV over IP, Matrix Switchers & Pro AV Distribution',
+    elmo: 'Document Cameras, Visualizers & Educational/Interactive Tech',
+    shure: 'Professional Microphones, Wireless Systems & Audio Ecosystems',
+  };
+  // Sample catalogue: id, brand, model, category, price (IDR), stock (number | 'pre'), rating, reviews
+  P = [
+    ['rally-bar', 'logitech', 'Rally Bar', 'Video Bar', 62900000, 12, 4.9, 128],
+    ['rally-bar-mini', 'logitech', 'Rally Bar Mini', 'Video Bar', 49500000, 7, 4.8, 96],
+    ['rally-bar-huddle', 'logitech', 'Rally Bar Huddle', 'Video Bar', 31900000, 3, 4.8, 41],
+    ['meetup-2', 'logitech', 'MeetUp 2', 'Video Bar', 16900000, 18, 4.7, 73],
+    ['sight', 'logitech', 'Sight', 'Kamera', 38900000, 'pre', 4.6, 12],
+    ['scribe', 'logitech', 'Scribe', 'Kamera', 21900000, 5, 4.6, 29],
+    ['tap-ip', 'logitech', 'Tap IP', 'Touch Controller', 13500000, 22, 4.8, 64],
+    ['zone-wireless-2', 'logitech', 'Zone Wireless 2', 'Headset', 5490000, 0, 4.7, 152],
+    ['panacast-50', 'jabra', 'PanaCast 50', 'Video Bar', 23900000, 9, 4.8, 87],
+    ['panacast-20', 'jabra', 'PanaCast 20', 'Kamera', 5290000, 14, 4.6, 58],
+    ['speak2-75', 'jabra', 'Speak2 75', 'Speakerphone', 5990000, 31, 4.9, 203],
+    ['evolve2-85', 'jabra', 'Evolve2 85', 'Headset', 7490000, 2, 4.8, 176],
+    ['evolve2-65-flex', 'jabra', 'Evolve2 65 Flex', 'Headset', 5790000, 16, 4.7, 91],
+    ['engage-75', 'jabra', 'Engage 75', 'Headset', 6990000, 0, 4.6, 37],
+    ['meetingbar-a30', 'yealink', 'MeetingBar A30', 'Video Bar', 32500000, 6, 4.8, 54],
+    ['meetingbar-a20', 'yealink', 'MeetingBar A20', 'Video Bar', 17900000, 11, 4.7, 48],
+    ['meetingboard-65', 'yealink', 'MeetingBoard 65', 'Display', 78000000, 'pre', 4.7, 9],
+    ['uvc86', 'yealink', 'UVC86', 'Kamera', 24900000, 4, 4.6, 22],
+    ['cp965', 'yealink', 'CP965', 'Speakerphone', 11900000, 13, 4.7, 35],
+    ['mp56', 'yealink', 'MP56', 'Desk Phone', 3290000, 40, 4.5, 66],
+    ['studio-x52', 'poly', 'Studio X52', 'Video Bar', 54900000, 5, 4.8, 44],
+    ['studio-x30', 'poly', 'Studio X30', 'Video Bar', 28900000, 8, 4.7, 71],
+    ['studio-e70', 'poly', 'Studio E70', 'Kamera', 49900000, 'pre', 4.7, 15],
+    ['sync-20', 'poly', 'Sync 20', 'Speakerphone', 2690000, 27, 4.6, 118],
+    ['voyager-focus-2', 'poly', 'Voyager Focus 2', 'Headset', 4990000, 3, 4.8, 139],
+    ['mxa920', 'shure', 'MXA920', 'Mikrofon', 89000000, 4, 4.9, 31],
+    ['mxw-next-4', 'shure', 'Microflex Wireless MXW neXt 4', 'Wireless System', 68500000, 5, 4.8, 14],
+    ['stem-ceiling', 'shure', 'Stem Ceiling', 'Ecosystem', 28900000, 8, 4.7, 16],
+    ['mxa310', 'shure', 'MXA310', 'Mikrofon', 19900000, 10, 4.8, 27],
+    ['intellimix-p300', 'shure', 'IntelliMix P300', 'Audio Processor', 34500000, 6, 4.7, 19],
+    ['stem-wall', 'shure', 'Stem Wall', 'Ecosystem', 24900000, 'pre', 4.6, 9],
+    ['cp4n', 'crestron', 'CP4N', 'Control Processor', 58900000, 6, 4.9, 18],
+    ['tsw-1070', 'crestron', 'TSW-1070', 'Touch Panel', 39500000, 9, 4.8, 26],
+    ['ts-770', 'crestron', 'TS-770', 'Touch Panel', 27900000, 12, 4.7, 21],
+    ['am-3200', 'crestron', 'AirMedia AM-3200', 'Wireless Presentation', 31500000, 7, 4.8, 33],
+    ['flex-uc', 'crestron', 'Flex UC Tabletop', 'UC System', 78500000, 5, 4.9, 24],
+    ['am-3100-wf', 'crestron', 'AirMedia AM-3100-WF', 'Wireless Presentation', 24500000, 'pre', 4.7, 11],
+    ['in1808', 'extron', 'IN1808', 'Switcher', 64900000, 4, 4.8, 15],
+    ['dsc-301-hd', 'extron', 'DSC 301 HD', 'Scaler', 18900000, 10, 4.7, 12],
+    ['xpa-2001', 'extron', 'XPA 2001', 'Amplifier', 16500000, 14, 4.7, 19],
+    ['dmp-128-plus', 'extron', 'DMP 128 Plus', 'Matrix Processor', 72000000, 3, 4.9, 13],
+    ['dtp-crosspoint-84', 'extron', 'DTP CrossPoint 84 4K', 'Matrix Scaler', 95000000, 3, 4.9, 16],
+    ['sw4-hd-4k-plus', 'extron', 'SW4 HD 4K PLUS', 'Switcher', 21900000, 0, 4.6, 8],
+    ['nhd-500-tx', 'wyrestorm', 'NetworkHD NHD-500-TX', 'AV over IP', 34200000, 16, 4.7, 22],
+    ['nhd-500-rx', 'wyrestorm', 'NetworkHD NHD-500-RX', 'AV over IP', 16900000, 16, 4.7, 20],
+    ['mxv-0404-h2a', 'wyrestorm', 'MXV-0404-H2A', 'Matrix Switcher', 32500000, 5, 4.6, 14],
+    ['halo-vx10', 'wyrestorm', 'HALO VX10', 'Video Bar', 14900000, 11, 4.6, 17],
+    ['l-12w', 'elmo', 'L-12W', 'Visualizer', 22800000, 13, 4.8, 37],
+    ['mx-p3', 'elmo', 'MX-P3', 'Visualizer', 9900000, 20, 4.8, 42],
+    ['px-10e', 'elmo', 'PX-10E', 'Visualizer', 32900000, 4, 4.7, 10],
+    ['elmo-board-65', 'elmo', 'Board 65', 'Interactive Board', 54900000, 'pre', 4.6, 7],
+  ].map(a => ({ id: a[0], b: a[1], n: a[2], cat: a[3], price: a[4], stock: a[5], rating: a[6], reviews: a[7] }));
+  HOT = ['flex-uc', 'dtp-crosspoint-84', 'nhd-500-tx', 'l-12w', 'mxa920'];
+  // Stand-in Unsplash photos for the hero slides: photo id, photographer, profile handle
+  PH = {
+    'flex-uc': ['1710595638861-a6f9680649b6', 'Li Zhang', 'sunx'],
+    'rally-bar': ['1760348213920-d2a90ed705fd', 'Bedirhan Gül', 'bedirhann'],
+    'panacast-50': ['1715869618915-a7bf6608d4c3', 'Jakub Żerdzicki', 'jakubzerdzicki'],
+    'meetingbar-a30': ['1634664362784-760b62d8e2bb', 'Jocelyn Morales', 'molnj'],
+    'studio-x52': ['1710595638861-a6f9680649b6', 'Li Zhang', 'sunx'],
+    'mxa920': ['1590602846581-7d3eec520d07', 'Jukka Aalho', 'jukkaaalho'],
+  };
+  // Hero copy: short description + three spec chips (sample specs, check against datasheets)
+  PP = {
+    'rally-bar-mini': ['1623949556303-b0d17d198863', 'Emiliano Cicero', 'emilianocicero'],
+    'rally-bar-huddle': ['1715869618915-a7bf6608d4c3', 'Jakub Żerdzicki', 'jakubzerdzicki'],
+    'meetup-2': ['1710595638861-a6f9680649b6', 'Li Zhang', 'sunx'],
+    'mv7-plus': ['1590602846581-7d3eec520d07', 'Jukka Aalho', 'jukkaaalho'],
+  };
+  TAG = { 'UC System': 'Smart Meeting Control', 'Matrix Scaler': 'System Integration', 'Control Processor': 'Smart Meeting Control', 'Touch Panel': 'Smart Meeting Control', 'Wireless Presentation': 'Boardroom', 'Switcher': 'System Integration', 'Scaler': 'System Integration', 'Amplifier': 'B2B Pro AV', 'Matrix Processor': 'System Integration', 'AV over IP': 'B2B Pro AV', 'Matrix Switcher': 'System Integration', 'Visualizer': 'Classroom', 'Interactive Board': 'Classroom & Boardroom', 'Wireless System': 'Boardroom', 'Ecosystem': 'Classroom & Boardroom', 'Video Bar': 'All-in-one', 'Kamera': 'Auto-framing', 'Touch Controller': 'Panel sentuh', 'Headset': 'Peredam bising', 'Speakerphone': 'Beamforming', 'Display': 'All-in-one', 'Desk Phone': 'Meja kerja', 'Mikrofon': 'Boardroom', 'Audio Processor': 'System Integration', 'Loudspeaker': 'Plafon' };
+  CP = { 'Control Processor': '1558494949-ef010cbdcc31', 'Touch Panel': '1545259741-2ea3ebf61fa3', 'Wireless Presentation': '1497366811353-6870744d04b2', 'UC System': '1517502884422-41eaead166d4',
+    'Switcher': '1551703599-6b3e8379aa8c', 'Scaler': '1518770660439-4636190af475', 'Amplifier': '1544197150-b99a580bb7a8', 'Matrix Processor': '1550751827-4bd374c3f58b', 'Matrix Scaler': '1558494949-ef010cbdcc31',
+    'AV over IP': '1551703599-6b3e8379aa8c', 'Matrix Switcher': '1544197150-b99a580bb7a8', 'Video Bar': '1497366811353-6870744d04b2', 'Visualizer': '1580582932707-520aed937b7b', 'Interactive Board': '1509062522246-3755977927d7',
+    'Mikrofon': '1478737270239-2f02b77fc618', 'Wireless System': '1590602847861-f357a9332bbc', 'Ecosystem': '1431540015161-0bf868a2d407', 'Audio Processor': '1518770660439-4636190af475',
+    'Kamera': '1623949556303-b0d17d198863', 'Touch Controller': '1545259741-2ea3ebf61fa3', 'Headset': '1593642632559-0c6d3fc62b89', 'Speakerphone': '1431540015161-0bf868a2d407', 'Display': '1509062522246-3755977927d7', 'Desk Phone': '1593642632559-0c6d3fc62b89' };
+  PX = { 'mxa920': '1431540015161-0bf868a2d407', 'flex-uc': '1517502884422-41eaead166d4', 'ts-770': '1593642632559-0c6d3fc62b89', 'nhd-500-rx': '1606904825846-647eb07f5be2', 'mx-p3': '1509062522246-3755977927d7', 'px-10e': '1497366216548-37526070297c', 'am-3100-wf': '1431540015161-0bf868a2d407', 'stem-wall': '1517502884422-41eaead166d4' };
+  BP = { crestron: '1545259741-2ea3ebf61fa3', extron: '1558494949-ef010cbdcc31', wyrestorm: '1551703599-6b3e8379aa8c', elmo: '1580582932707-520aed937b7b', shure: '1478737270239-2f02b77fc618' };
+  pic(p) { const x = this.PX[p.id] || (!this.PH[p.id] && !this.PP[p.id] && this.CP[p.cat]); return x ? [x] : (this.PH[p.id] || this.PP[p.id]); }
+  picUrl(p) { const ph = this.pic(p); return ph ? 'https://images.unsplash.com/photo-' + ph[0] + '?auto=format&fit=crop&w=1000&q=75' : ''; }
+  HERO = {
+    'flex-uc': ['Smart Boardroom Touch Panel & Video System', 'Smart Control', 'B2B Automation', '4K Audio-Video', 'Crestron Flex UC Tabletop'],
+    'dtp-crosspoint-84': ['Professional Signal Matrix Scaler', 'Seamless Switcher', 'Integrated Amplifier', 'DSP', 'Extron DTP CrossPoint 84 4K'],
+    'nhd-500-tx': ['4K60 AV over IP Encoder', 'Ultra-Low Latency', 'JPEG 2000', 'Dante Audio', 'WyreStorm NetworkHD 500'],
+    'l-12w': ['Interactive 4K Document Camera', '192x Zoom', 'Android OS', '4K UHD Presentation', 'ELMO L-12W Interactive Visualizer'],
+    'mxa920': ['Ceiling Array Microphone Ecosystem', 'Automatic Coverage', 'IntelliMix DSP', 'Dante Enabled', 'Shure MXA920 Ceiling Array'],
+    'rally-bar': ['Video bar all-in-one untuk ruang meeting menengah, dengan kamera, speaker, dan mikrofon dalam satu perangkat.', 'Kamera 4K', 'Zoom optik 5x', 'Ruang menengah'],
+    'panacast-50': ['Video bar dengan pandangan panoramik 180° agar semua peserta di ruangan terlihat jelas.', 'Panoramik 180°', 'Video 4K', '8 mikrofon'],
+    'meetingbar-a30': ['Video bar all-in-one berbasis Android untuk ruang kecil hingga menengah, siap untuk Teams dan Zoom.', 'Dual kamera', '8 mikrofon array', 'Teams & Zoom'],
+    'studio-x52': ['Video bar all-in-one untuk ruang menengah dengan framing otomatis dan peredam bising.', 'Kamera 4K', 'FOV 95°', 'Ruang menengah'],
+  };
+  NAV = [['all', 'All Products', 'Semua Produk'], ['new', 'New Arrivals', 'New Arrivals'], ['best', 'Best Sellers', 'Best Sellers'], ['vc', 'Video Conference', 'Video Conference'], ['audio', 'Audio', 'Audio']];
+  VC = ['Video Bar', 'Kamera', 'UC System', 'Touch Controller', 'Touch Panel', 'Display', 'Wireless Presentation'];
+  AU = ['Mikrofon', 'Wireless System', 'Ecosystem', 'Audio Processor', 'Speakerphone', 'Headset', 'Amplifier', 'Matrix Processor'];
+  FREE_SHIP = 10000000; // sample free-shipping threshold (IDR)
+  catRef = React.createRef();
+  catList(c) {
+    const P = this.P;
+    return c === 'new' ? P.filter(p => p.reviews < 20) : c === 'best' ? P.slice().sort((a, b) => b.reviews - a.reviews).slice(0, 12)
+      : c === 'vc' ? P.filter(p => this.VC.includes(p.cat)) : c === 'audio' ? P.filter(p => this.AU.includes(p.cat)) : P;
+  }
+  goCat = (c, e, scroll) => {
+    if (e && e.preventDefault) e.preventDefault();
+    this.setState({ cat: c, catN: 8, menu: false, brandOpen: null }, () => { if (scroll) this.toCat(); });
+  };
+  toCat() {
+    const el = this.catRef.current; if (!el) return;
+    const hd = document.querySelector('header'), off = (hd ? hd.offsetHeight : 70) + 8;
+    const sc = el.closest('[data-scroll]');
+    if (sc && getComputedStyle(sc).overflowY === 'auto') sc.scrollTo({ top: el.offsetTop - off, behavior: 'smooth' });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+  }
+  wa(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
+  go = (i) => this.setState({ hot: (i + 5) % 5 });
+  // Logo marquee: driven imperatively so it survives re-renders; pauses on hover, mirrors dropped logos into the duplicate set.
+  syncMarquee = () => {
+    this._mq = this._mq || new WeakSet();
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-marquee]').forEach(el => {
+      if (this._mq.has(el)) return;
+      this._mq.add(el);
+      if (still || !el.animate) { el.parentNode.style.overflowX = 'auto'; return; }
+      const ltr = el.getAttribute('data-marquee') === 'ltr', a = 'translateX(0)', b = 'translateX(-50%)';
+      const an = el.animate([{ transform: ltr ? b : a }, { transform: ltr ? a : b }], { duration: (Number(el.getAttribute('data-dur')) || 100) * 1000, iterations: Infinity, easing: 'linear' });
+      el.addEventListener('mouseenter', () => an.pause());
+      el.addEventListener('mouseleave', () => an.play());
+    });
+  };
+  closePromo = () => {
+    if (this.state.promoSkip) { try { localStorage.setItem('effori-promo-hide', new Date().toDateString()); } catch (e) {} }
+    this.setState({ promo: false });
+  };
+  nextSlide = () => this.go(this.state.hot + 1);
+  DESC = {
+    'Video Bar': 'Video bar all-in-one dengan kamera, mikrofon, dan speaker terintegrasi untuk ruang meeting.',
+    'Kamera': 'Kamera konferensi dengan framing otomatis untuk tampilan peserta yang jelas.',
+    'Touch Controller': 'Panel sentuh untuk memulai dan mengontrol meeting dengan satu ketukan.',
+    'Headset': 'Headset profesional dengan peredam bising untuk panggilan yang jernih.',
+    'Speakerphone': 'Speakerphone dengan mikrofon beamforming untuk ruang kecil hingga menengah.',
+    'Display': 'Display kolaborasi all-in-one dengan kamera dan audio terintegrasi.',
+    'Desk Phone': 'Telepon meja untuk panggilan dan meeting harian.',
+    'Mikrofon': 'Mikrofon profesional dengan tangkapan suara yang jernih dan merata.',
+    'Audio Processor': 'Prosesor audio konferensi dengan echo cancellation dan noise reduction.',
+    'Loudspeaker': 'Loudspeaker plafon untuk suara yang merata di seluruh ruang meeting.',
+  };
+  searchRef = React.createRef();
+  state = { w: window.innerWidth, hot: 0, hold: false, paused: false, brandOpen: null, promoSkip: false, promo: (() => { try { return localStorage.getItem('effori-promo-hide') !== new Date().toDateString(); } catch (e) { return true; } })(), cart: { 'flex-uc': 1, 'mxa920': 1 }, cartOpen: false, ordered: null, qv: null, qvImg: 0, qvZoom: false, qvQty: 1, cat: 'all', catN: 8, mCat: 'all', toast: null, acct: false, acMode: 'login', acEmail: '', acPw: '', acCo: '', acNpwp: '', acErr: '', acSent: false, user: null, query: '', focus: false, menu: false, flash: {}, bump: false };
+
+  componentDidMount() {
+    this._resize = () => {
+      const w = window.innerWidth;
+      if (w > 0 && w !== this.state.w && !this._dead) this.setState({ w });
+    };
+    if (window.ResizeObserver) {
+      this._ro = new ResizeObserver(this._resize);
+      this._ro.observe(document.documentElement);
+    }
+    this._poll = setInterval(() => { this._resize(); this.syncSlots(); this.syncMarquee(); }, 400);
+    this.syncSlots();
+    document.addEventListener('visibilitychange', this._resize);
+    this._resize();
+    this._key = (e) => { if (e.key === 'Escape') { if (this.state.promo) this.closePromo(); else this.setState(st => (st.cartOpen || st.qv || st.menu || st.acct) ? { cartOpen: false, qv: null, menu: false, acct: false } : { brandOpen: null }); } };
+    // Brand cards: pick on click anywhere; keep an empty logo slot from opening its file picker.
+    this._click = (e) => {
+      const t = e.target, card = t && t.closest ? t.closest('[data-brand]') : null;
+      if (!card) return;
+      const slot = t.closest('image-slot');
+      if (!slot || !slot.hasAttribute('data-filled')) e.stopPropagation();
+      this.setState({ brandOpen: card.getAttribute('data-brand'), mCat: 'all' });
+    };
+    window.addEventListener('resize', this._resize);
+    document.addEventListener('keydown', this._key);
+    document.addEventListener('click', this._click, true);
+    if ((this.props.promoPopup ?? true) === false) this.setState({ promo: false });
+    this.syncVars();
+  }
+  componentDidUpdate(prev) {
+    const now = this.props.promoPopup ?? true;
+    if ((prev.promoPopup ?? true) !== now) this.setState({ promo: now });
+    this.syncVars(); this.syncSlots();
+  }
+  // image-slot can lose its self-set state flags (filled / credit / editable) when hole-bound attributes sync; re-run its render.
+  syncSlots() {
+    const can = !!(window.omelette && window.omelette.writeFile);
+    this._tries = this._tries || new WeakMap();
+    document.querySelectorAll('image-slot').forEach(el => {
+      const stale = (!!el.getAttribute('src') && !el.hasAttribute('data-filled')) || (can && !el.hasAttribute('data-editable'));
+      if (!stale) { this._tries.delete(el); return; }
+      const n = this._tries.get(el) || 0;
+      if (n > 5) return;
+      this._tries.set(el, n + 1);
+      el.setAttribute('placeholder', el.getAttribute('placeholder') || '');
+    });
+  }
+  componentWillUnmount() {
+    this._dead = true;
+    if (this._ro) this._ro.disconnect();
+    clearInterval(this._poll);
+    document.removeEventListener('visibilitychange', this._resize);
+    window.removeEventListener('resize', this._resize);
+    document.removeEventListener('keydown', this._key);
+    document.removeEventListener('click', this._click, true);
+  }
+  // Responsive tier, header theme and hero layout are expressed as CSS variables on :root.
+  syncVars() {
+    const v = this._vars || {}, sig = JSON.stringify(v);
+    if (sig === this._sig) return;
+    const st = document.documentElement.style;
+    (this._keys || []).forEach(k => { if (!(k in v)) st.removeProperty(k); });
+    Object.keys(v).forEach(k => st.setProperty(k, v[k]));
+    this._keys = Object.keys(v);
+    this._sig = sig;
+  }
+  get map() {
+    if (!this._m) { this._m = {}; this.P.forEach(p => { this._m[p.id] = p; }); }
+    return this._m;
+  }
+  rp(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+  add(id, open, n) {
+    n = n || 1;
+    const p = this.map[id];
+    this.setState(s => ({ cart: Object.assign({}, s.cart, { [id]: (s.cart[id] || 0) + n }), flash: Object.assign({}, s.flash, { [id]: true }), bump: true, ordered: null, cartOpen: open ? true : s.cartOpen, qv: open ? null : s.qv, toast: open ? null : { name: (n > 1 ? n + ' × ' : '') + this.BR[p.b] + ' ' + p.n } }));
+    setTimeout(() => {
+      if (this._dead) return;
+      this.setState(s => { const f = Object.assign({}, s.flash); delete f[id]; return { flash: f, bump: false }; });
+    }, 1300);
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => { if (!this._dead) this.setState({ toast: null }); }, 2600);
+  }
+  order(id) {
+    if (this.state.cart[id]) this.setState({ cartOpen: true, qv: null });
+    else this.add(id, true);
+  }
+  qty(id, d) {
+    this.setState(s => {
+      const c = Object.assign({}, s.cart), q = (c[id] || 0) + d;
+      if (q <= 0) delete c[id]; else c[id] = q;
+      return { cart: c };
+    });
+  }
+  openQv(id) {
+    const el = this.searchRef.current;
+    if (el) { el.value = ''; el.blur(); }
+    this.setState({ qv: id, qvImg: 0, qvZoom: false, qvQty: 1, query: '', focus: false, menu: false, acct: false });
+  }
+  vm(p, cta) {
+    const added = !!this.state.flash[p.id];
+    const out = p.stock === 0, pre = p.stock === 'pre', low = !out && !pre && p.stock <= 5;
+    const brand = this.BR[p.b];
+    return {
+      id: p.id, brand, src: this.picUrl(p), model: p.n, name: brand + ' ' + p.n, cat: p.cat, price: this.rp(p.price),
+      rating: p.rating.toFixed(1), reviews: p.reviews, desc: this.DESC[p.cat] || 'Perangkat Pro AV untuk integrasi sistem ruang rapat dan ruang kelas, bergaransi resmi distributor.', cta,
+      out, avail: !out, added, notAdded: !added, addLabel: added ? 'Ditambahkan' : 'Add to Cart', cartLabel: added ? 'Ditambahkan' : '+ Keranjang', viewAria: 'Lihat detail ' + brand + ' ' + p.n,
+      stockText: out ? 'Stok habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Sisa ' + p.stock + ' unit' : 'Stok tersedia',
+      stockColor: out ? '#5b6772' : pre ? '#133a53' : low ? 'oklch(0.5 0.12 70)' : 'oklch(0.5 0.12 155)',
+      add: () => this.add(p.id), order: () => this.order(p.id), view: () => this.openQv(p.id),
+    };
+  }
+
+  renderVals() {
+    const s = this.state, pr = this.props || {}, BR = this.BR, P = this.P, map = this.map;
+    const layout = pr.heroLayout ?? 'Mosaic', light = (pr.headerTheme ?? 'Dark') === 'Light', cta = pr.ctaLabel ?? 'Pesan Sekarang';
+    const isPreview = (pr.viewport ?? 'Desktop') === 'Mobile' && s.w >= 560;
+    const tier = isPreview || s.w < 760 ? 'm' : s.w < 1260 ? 'c' : 'd';
+
+    const v = {};
+    if (light) Object.assign(v, { '--hdr-bg': '#ffffff', '--hdr-fg': '#0a0a0a', '--hdr-dim': '#3d4852', '--hdr-line': '#e3e8ec', '--hdr-field': '#f3f5f7', '--hdr-fieldline': '#e3e8ec', '--hdr-ph': '#5b6772', '--hdr-tag': '#b3bec6', '--hdr-hover': '#f0f3f5', '--hdr-accent': '#133a53', '--hdr-ring': 'rgba(19,58,83,.4)', '--badge-bg': '#133a53', '--badge-fg': '#ffffff' });
+    if (tier !== 'd') Object.assign(v, { '--nav-order': '6', '--nav-flex': '1 0 100%', '--nav-justify': 'flex-start' });
+    if (tier === 'c') Object.assign(v, { '--pad': '28px', '--hdr-pb': '0px', '--search-ml': 'auto', '--search-flex': '0 1 340px', '--h2': '32px', '--sec-y': '52px', '--bimg': '92px', '--pmin': '190px' });
+    if (tier === 'm') Object.assign(v, {
+      '--pad': '16px', '--sec-y': '40px', '--hero-top': '26px', '--h2': '27px', '--intro-mb': '16px',
+      '--nav-display': s.menu ? 'flex' : 'none', '--nav-dir': 'column', '--nav-align': 'flex-start', '--nav-gap': '0px', '--nav-linkpad': '15px 0 13px',
+      '--burger-display': 'grid', '--search-order': '5', '--search-flex': '1 0 100%', '--icons-ml': 'auto',
+      '--hero-cols': 'repeat(2,minmax(0,1fr))', '--hero-row': '196px', '--hero-gap': '10px',
+      '--bcol': '136px', '--bgap': '10px', '--b-ox': 'auto', '--b-pad': '2px 16px 6px', '--b-m': '0 -16px', '--bimg': '96px',
+      '--panel-mt': '10px', '--panel-pad': '12px', '--notch': 'none', '--pmin': '136px', '--pgap': '10px', '--ppad': '10px', '--addbtn': 'none',
+    });
+    if (isPreview) Object.assign(v, { '--stage-bg': '#e4e9ed', '--stage-pad': '20px 0 28px', '--f-w': '410px', '--f-h': 'min(864px, calc(100vh - 78px))', '--f-m': '0 auto', '--f-b': '10px solid #0a0a0a', '--f-r': '46px', '--f-o': 'hidden', '--f-t': 'translateZ(0)', '--f-s': '0 30px 80px rgba(10,20,30,.22)', '--s-h': '100%', '--s-ox': 'hidden', '--s-oy': 'auto', '--s-sb': 'none' });
+    if ((pr.bannerTheme ?? 'Dark') === 'Light') Object.assign(v, { '--bn-bg': '#f1f4f6', '--bn-fg': '#0a0a0a', '--bn-dim': '#4a5661', '--bn-chip': '#ffffff', '--bn-chipline': '#d5dde3', '--bn-cta-bg': '#133a53', '--bn-cta-fg': '#ffffff', '--bn-cta-hover': '#0c2a3e', '--bn-ghost': '#aab6bf', '--bn-accent': '#133a53' });
+    if (tier === 'm') v['--hero-top'] = '16px';
+    if (tier !== 'd') Object.assign(v, { '--c4': 'repeat(2,minmax(0,1fr))', '--cv': tier === 'm' ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', '--c6': tier === 'm' ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))', '--room-h': tier === 'm' ? '300px' : '340px' });
+    this._vars = v;
+
+    const T = tier === 'm' ? { dir: 'column', imgFlex: '0 0 240px', minH: 0, pad: '22px 20px 24px', ts: 26, ds: 14, ps: 24 }
+      : tier === 'c' ? { dir: 'row', imgFlex: '0 0 46%', minH: 440, pad: '40px 66px 40px 28px', ts: 32, ds: 14, ps: 28 }
+      : { dir: 'row', imgFlex: '0 0 56%', minH: 500, pad: '52px 84px 52px 52px', ts: 44, ds: 15, ps: 34 };
+    const hot = this.HOT.map((id, i) => {
+      const on = s.hot === i, ph = this.pic(map[id]), hd = this.HERO[id];
+      return Object.assign(this.vm(map[id], cta), T, {
+        tag: '#' + (i + 1) + ' Hot Product', aria: 'Slide ' + (i + 1) + ' dari 5: ' + (hd[4] || BR[map[id].b] + ' ' + map[id].n), off: !on,
+        desc: hd[0], wm: tier === 'm' ? 36 : 52, specs: hd.slice(1, 4).map(t => ({ t })), model: hd[4] || map[id].n, shot: 'Foto ' + BR[map[id].b] + ' ' + map[id].n,
+        src: ph ? 'https://images.unsplash.com/photo-' + ph[0] + '?auto=format&fit=crop&w=1600&q=75' : '',
+        credit: ph ? (ph[1] ? 'Photo by ' + ph[1] + ' on Unsplash' : 'Photo: Unsplash') : '', creditHref: ph ? (ph[2] ? 'https://unsplash.com/@' + ph[2] : 'https://unsplash.com') : '',
+        zoom: 1, zt: 0, on: on ? 1 : 0, dy: on ? 0 : 14,
+      });
+    });
+    const autoOn = pr.autoplay ?? true, secs = Math.max(2, Number(pr.slideSeconds ?? 6) || 6);
+    const frozen = s.paused || s.hold || s.cartOpen || !!s.qv || !!s.brandOpen || s.promo;
+    const bar = { height: '100%', background: 'var(--bn-accent,#b8e102)', transformOrigin: 'left center' };
+    const progress = autoOn
+      ? React.createElement('div', { key: 'p' + s.hot, onAnimationEnd: this.nextSlide, style: Object.assign(bar, { animation: 'effProg ' + secs + 's linear forwards', animationPlayState: frozen ? 'paused' : 'running' }) })
+      : React.createElement('div', { key: 'static', style: Object.assign(bar, { width: ((s.hot + 1) * 20) + '%', transition: 'width .4s' }) });
+    const dots = this.HOT.map((id, i) => ({
+      label: 'Slide ' + (i + 1) + ' dari 5', sel: s.hot === i ? 'true' : 'false', hit: tier === 'm' ? 44 : 30,
+      w: s.hot === i ? 26 : 8, bg: s.hot === i ? '#133a53' : '#c0cad1', go: () => this.go(i),
+    }));
+
+    const ids = this.FB, rq = s.rfq || {};
+    const brands = ids.map(id => ({ id, name: BR[id], desc: this.BD[id], src: 'https://images.unsplash.com/photo-' + this.BP[id] + '?auto=format&fit=crop&w=700&q=75', count: P.filter(p => p.b === id).length, aria: 'Lihat produk ' + BR[id] }));
+    const mb = s.brandOpen && BR[s.brandOpen] ? s.brandOpen : null;
+    const mAll = mb ? P.filter(p => p.b === mb) : [];
+    const mIn = mAll.filter(p => p.stock !== 0), mCat = s.mCat || 'all';
+    const mPick = mIn.filter(p => mCat === 'all' || p.cat === mCat);
+    const mCats = ['all'].concat(mIn.map(p => p.cat).filter((c, i, a) => a.indexOf(c) === i)).map(c => ({
+      label: c === 'all' ? 'Semua' : c, sel: mCat === c ? 'true' : 'false', pick: () => this.setState({ mCat: c }),
+      bg: mCat === c ? '#133a53' : '#ffffff', fg: mCat === c ? '#ffffff' : '#133a53', line: mCat === c ? '#133a53' : '#c3ced6',
+    }));
+    const mAvail = (isPreview ? 390 : Math.min(s.w, document.documentElement.clientWidth || s.w)) - (tier === 'm' ? 24 : 48) - 48;
+    let mc = Math.max(1, Math.min(mIn.length, 4, Math.floor((mAvail + 16) / 196)));
+    if (mIn.length === 4 && mc === 3) mc = 2;
+    const mCard = Math.max(150, Math.min(236, Math.floor((mAvail - (mc - 1) * 16) / mc)));
+    const mProducts = mPick.map(p => {
+      const ph = this.pic(p);
+      return Object.assign(this.vm(p, cta), {
+        pad: tier === 'm' ? 10 : 12, tags: [p.cat, this.TAG[p.cat], p.stock === 'pre' ? 'Pre-order' : 'Garansi Resmi'].filter(Boolean).map(t => ({ t })),
+        rfqLabel: rq[p.id] ? 'Permintaan RFQ terkirim' : 'Minta Penawaran (RFQ)', rfq: () => this.setState(st => ({ rfq: Object.assign({}, st.rfq, { [p.id]: true }) })),
+        src: ph ? 'https://images.unsplash.com/photo-' + ph[0] + '?auto=format&fit=crop&w=800&q=75' : '',
+        credit: ph ? (ph[1] ? 'Photo by ' + ph[1] + ' on Unsplash' : 'Photo: Unsplash') : '', creditHref: ph ? (ph[2] ? 'https://unsplash.com/@' + ph[2] : 'https://unsplash.com') : '',
+      });
+    });
+
+    const q = s.query.trim().toLowerCase();
+    const results = q ? P.filter(p => (BR[p.b] + ' ' + p.n + ' ' + p.cat).toLowerCase().includes(q)).slice(0, 5).map(p => ({
+      brand: BR[p.b], name: p.n, price: this.rp(p.price), src: this.picUrl(p), out: p.stock === 0,
+      addLabel: p.stock === 0 ? 'Habis' : s.flash[p.id] ? 'Ditambahkan' : '+ Keranjang', addAria: 'Tambah ' + BR[p.b] + ' ' + p.n + ' ke keranjang',
+      open: (e) => { e.preventDefault(); this.openQv(p.id); },
+      add: (e) => { e.preventDefault(); if (p.stock !== 0) this.add(p.id); },
+    })) : [];
+    const showResults = s.focus && q.length > 0;
+
+    const cartIds = Object.keys(s.cart);
+    const cartCount = cartIds.reduce((n, id) => n + s.cart[id], 0);
+    const cartItems = cartIds.map(id => ({
+      name: BR[map[id].b] + ' ' + map[id].n, cat: map[id].cat, src: this.picUrl(map[id]), qty: s.cart[id], total: this.rp(map[id].price * s.cart[id]),
+      inc: () => this.qty(id, 1), dec: () => this.qty(id, -1),
+    }));
+
+    const cat = s.cat || 'all', cList = this.catList(cat);
+    const navs = this.NAV.map(n => {
+      const on = cat === n[0];
+      return { label: n[1], cur: on ? 'true' : 'false', go: (e) => this.goCat(n[0], e, true), pick: () => this.goCat(n[0]),
+        color: on ? 'var(--hdr-fg,#ffffff)' : 'var(--hdr-dim,rgba(255,255,255,.8))', fw: on ? 600 : 500, line: on ? '#b8e102' : 'transparent',
+        chipBg: on ? '#133a53' : '#ffffff', chipFg: on ? '#ffffff' : '#133a53', chipLine: on ? '#133a53' : '#c3ced6' };
+    });
+    const catItems = cList.slice(0, s.catN).map(p => this.vm(p, cta));
+    const subtotal = cartIds.reduce((n, id) => n + map[id].price * s.cart[id], 0), ok = /.+@.+\..+/.test(s.acEmail.trim());
+    let qv = null;
+    if (s.qv) {
+      const p = map[s.qv], hd = this.HERO[p.id];
+      const imgs = [(this.pic(p) || [])[0], this.BP[p.b], this.CP[p.cat], '1497366811353-6870744d04b2'].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
+      const url = (id, w) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=75';
+      const gi = Math.min(s.qvImg, imgs.length - 1);
+      qv = Object.assign(this.vm(p, cta), {
+        img: url(imgs[gi], 1000), scale: s.qvZoom ? 1.8 : 1, cursor: s.qvZoom ? 'zoom-out' : 'zoom-in', zoomAria: s.qvZoom ? 'Perkecil foto' : 'Perbesar foto',
+        toggleZoom: () => this.setState(st => ({ qvZoom: !st.qvZoom })),
+        thumbs: imgs.map((id, i) => ({ src: url(id, 200), aria: 'Foto ' + (i + 1), line: i === gi ? '#133a53' : '#e3e8ec', pick: () => this.setState({ qvImg: i, qvZoom: false }) })),
+        specs: [['Brand', BR[p.b]], ['Kategori', p.cat], ['Solusi', this.TAG[p.cat]], ['Fitur utama', hd && hd.length > 3 ? hd.slice(1, 4).join(' · ') : null], ['SKU', p.id.toUpperCase()], ['Garansi', 'Garansi resmi distributor'], ['Dokumen', 'Faktur Pajak & quotation tersedia']].filter(r => r[1]).map(r => ({ k: r[0], v: r[1] })),
+        qty: s.qvQty, inc: () => this.setState(st => ({ qvQty: Math.min(99, st.qvQty + 1) })), dec: () => this.setState(st => ({ qvQty: Math.max(1, st.qvQty - 1) })),
+        addQ: () => this.add(p.id, false, this.state.qvQty),
+        wa: this.wa('Halo Effori, saya ingin menanyakan ' + BR[p.b] + ' ' + p.n + ' (' + this.rp(p.price) + ').'),
+      });
+    }
+
+    return {
+      isPreview, searchRef: this.searchRef, catRef: this.catRef,
+      navs, catItems, catTitle: this.NAV.find(n => n[0] === cat)[2], catCount: cList.length, catMore: cList.length > s.catN,
+      showMore: () => this.setState(st => ({ catN: st.catN + 8 })),
+      waGeneral: this.wa('Halo Effori, saya ingin konsultasi pengadaan perangkat AV.'),
+      toastOn: !!s.toast, toastName: s.toast ? s.toast.name : '',
+      acctOpen: s.acct, toggleAcct: () => this.setState(st => ({ acct: !st.acct, menu: false, acErr: '' })), closeAcct: () => this.setState({ acct: false }),
+      acLogin: !s.user && s.acMode === 'login', acB2b: !s.user && s.acMode === 'b2b' && !s.acSent, acB2bDone: !s.user && s.acMode === 'b2b' && s.acSent, acUser: !!s.user, user: s.user || '',
+      acEmail: s.acEmail, acPw: s.acPw, acCo: s.acCo, acNpwp: s.acNpwp, acErr: s.acErr, hasAcErr: !!s.acErr,
+      onAcEmail: e => this.setState({ acEmail: e.target.value, acErr: '' }), onAcPw: e => this.setState({ acPw: e.target.value, acErr: '' }),
+      onAcCo: e => this.setState({ acCo: e.target.value, acErr: '' }), onAcNpwp: e => this.setState({ acNpwp: e.target.value, acErr: '' }),
+      toB2b: () => this.setState({ acMode: 'b2b', acErr: '', acSent: false }), toLogin: () => this.setState({ acMode: 'login', acErr: '' }),
+      signIn: () => this.setState(!ok ? { acErr: 'Masukkan alamat email yang valid.' } : s.acPw.length < 6 ? { acErr: 'Password minimal 6 karakter.' } : { user: s.acEmail.trim(), acPw: '', acErr: '' }),
+      sendB2b: () => this.setState(!s.acCo.trim() || !ok ? { acErr: 'Lengkapi nama perusahaan dan email PIC yang valid.' } : { acSent: true, acErr: '' }),
+      signOut: () => this.setState({ user: null, acMode: 'login' }),
+      cartShop: cartItems.length > 0 && !s.ordered, cartDone: !!s.ordered, orderNo: s.ordered ? s.ordered.no : '', orderTotal: s.ordered ? s.ordered.total : '',
+      checkout: () => this.setState({ ordered: { no: 'EFF-' + String(Date.now()).slice(-6), total: this.rp(subtotal) }, cart: {} }),
+      shipText: subtotal >= this.FREE_SHIP ? 'Pesanan ini mendapat gratis ongkir' : 'Tambah ' + this.rp(this.FREE_SHIP - subtotal) + ' lagi untuk gratis ongkir',
+      shipPct: Math.min(100, Math.round(100 * subtotal / this.FREE_SHIP)),
+      onQuery: (e) => this.setState({ query: e.target.value, focus: true }),
+      onFocus: () => this.setState({ focus: true }),
+      onBlur: () => setTimeout(() => { if (!this._dead) this.setState({ focus: false }); }, 120),
+      searchRing: s.focus ? '0 0 0 2px var(--hdr-ring, rgba(184,225,2,.7))' : 'none',
+      showResults, results, noResults: showResults && results.length === 0,
+      openCart: () => this.setState({ cartOpen: true, menu: false, acct: false, toast: null }),
+      closeCart: () => this.setState({ cartOpen: false, ordered: null }),
+      toggleMenu: () => this.setState(st => ({ menu: !st.menu })),
+      hasCart: cartCount > 0, cartCount, badgeScale: s.bump ? 1.3 : 1,
+      hot, trackX: -100 * s.hot, progress, dots, slideNo: s.hot + 1, arrowTop: tier === 'm' ? '120px' : '50%',
+      prev: () => this.go(s.hot - 1), next: this.nextSlide,
+      hold: () => { if (!this.state.hold) this.setState({ hold: true }); }, release: () => { if (this.state.hold) this.setState({ hold: false }); },
+      autoOn, playing: !s.paused, notPlaying: s.paused, playLabel: s.paused ? 'Putar slide otomatis' : 'Jeda slide otomatis',
+      togglePlay: () => this.setState(st => ({ paused: !st.paused })),
+      brands,
+      promoOpen: s.promo, closePromo: this.closePromo, shopNow: this.closePromo,
+      promoSkip: s.promoSkip, toggleSkip: e => this.setState({ promoSkip: e.target.checked }),
+      prDir: tier === 'm' ? 'column' : 'row', prMax: tier === 'm' ? 366 : 940, prArtFlex: tier === 'm' ? '0 0 auto' : '0 0 48%', prPosterR: tier === 'm' ? 0 : 52,
+      prArtGap: tier === 'm' ? 16 : 28, prArtPad: tier === 'm' ? '20px' : '20px 22px', prBig: tier === 'm' ? 84 : 132,
+      prPad: tier === 'm' ? '22px 20px 14px' : '44px 40px 32px', prTs: tier === 'm' ? 30 : 42, prHeadR: tier === 'm' ? 52 : 0,
+      brandOpen: !!mb, closeBrand: () => this.setState({ brandOpen: null }),
+      mName: mb ? BR[mb] : '', mSub: (mb ? this.BD[mb] + ' · ' : '') + mAll.length + ' produk', mAria: 'Produk ' + (mb ? BR[mb] : ''), mProducts,
+      mCats, mFoot: 'Menampilkan ' + mPick.length + ' dari ' + mIn.length + ' produk', mMore: 'Buka katalog lengkap', mMoreGo: (e) => this.goCat('all', e, true),
+      mCols: tier === 'm' ? 'repeat(2,minmax(0,1fr))' : 'repeat(' + mc + ',' + mCard + 'px)', mWidth: tier === 'm' ? '100%' : 'fit-content',
+      mGap: tier === 'm' ? 10 : 16, mPad: tier === 'm' ? 12 : 24, mSide: tier === 'm' ? 16 : 24, mBody: tier === 'm' ? '12px' : '20px 24px 22px',
+      cartOpen: s.cartOpen, cartItems, cartEmpty: cartItems.length === 0 && !s.ordered,
+      cartTotal: this.rp(cartIds.reduce((n, id) => n + map[id].price * s.cart[id], 0)),
+      qvOpen: !!qv, qv,
+      closeQv: () => this.setState({ qv: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

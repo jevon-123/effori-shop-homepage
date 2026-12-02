@@ -1,0 +1,16 @@
+# Claude design-canvas working files (index.html is the canonical copy of the source)
+.thumbnail
+Effori Shop.dc.html
+Effori Shop standalone-src.dc.html
+Effori Shop (standalone).html
+
+# Scratch / intermediate assets
+scraps/
+uploads/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
