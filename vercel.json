@@ -4,18 +4,6 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*)\.(svg|png|jpg|jpeg|webp|avif)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, immutable" }
-      ]
-    },
-    {
-      "source": "/(.*)\.js",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
-      ]
-    },
-    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
