@@ -187,7 +187,7 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 <div style="max-width:1320px;margin:0 auto;padding:var(--sec-y,64px) var(--pad,40px)">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:var(--intro-mb,26px)">
 <div>
-<div style="font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:#133a53;margin-bottom:12px">5 Brand Unggulan</div>
+<div style="font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:#133a53;margin-bottom:12px">{{ brandCount }} Brand Unggulan</div>
 <h2 style="margin:0;font:600 38px/1.12 'Plus Jakarta Sans',sans-serif;font-size:var(--h2,38px);letter-spacing:-.025em;text-wrap:balance">Pilih Berdasarkan Brand</h2>
 </div>
 <p style="margin:0;max-width:340px;font:400 14px/1.6 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty">Klik salah satu brand untuk melihat produk pilihannya.</p>
@@ -196,7 +196,8 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 <sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
 <div data-brand="{{ b.id }}" style="padding:6px;border-radius:12px;background:#ffffff;border:1px solid #e3e8ec;box-shadow:0 1px 2px rgba(10,20,30,.04);cursor:pointer;transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease" style-hover="transform:translateY(-2px);border-color:#133a53;box-shadow:0 14px 30px rgba(19,58,83,.14)">
 <div style="height:var(--bimg,112px);border-radius:7px;background:#ffffff;display:grid;place-items:center;padding:var(--blogo-pad,16px 18px)">
-<img src="{{ b.logo }}" alt="{{ b.name }}" loading="lazy" decoding="async" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div>
+<sc-if value="{{ b.hasLogo }}" hint-placeholder-val="{{ true }}"><img src="{{ b.logo }}" alt="{{ b.name }}" loading="lazy" decoding="async" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></sc-if>
+<sc-if value="{{ b.noLogo }}" hint-placeholder-val="{{ false }}"><span style="font:800 24px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;color:#0a0a0a;text-align:center">{{ b.name }}</span></sc-if></div>
 <button type="button" aria-haspopup="dialog" aria-label="{{ b.aria }}" style="display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 8px 8px;border:0;background:transparent;color:#0a0a0a;font-family:inherit;text-align:left;cursor:pointer">
 <span style="min-width:0"><span style="display:block;font:700 15px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;color:#0a0a0a;margin-bottom:5px">{{ b.name }}</span><span style="display:block;font:500 12px/1.4 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty;overflow-wrap:anywhere">{{ b.desc }}</span><span style="display:block;margin-top:6px;font:600 12px/1.3 Montserrat,sans-serif;color:#133a53">{{ b.count }} produk</span></span>
 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;color:#133a53;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17 17 7M9 7h8v8"></path></svg>
@@ -533,7 +534,7 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 <h3 style="margin:0;font:700 19px/1.2 'Plus Jakarta Sans',sans-serif">Keranjang <span style="font-weight:500;color:#5b6772">({{ cartCount }})</span></h3>
 <button type="button" onClick="{{ closeCart }}" aria-label="Tutup" style="width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#0a0a0a;cursor:pointer" style-hover="background:#f3f5f7"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
 </div>
-<sc-if value="{{ cartShop }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ shipBar }}" hint-placeholder-val="{{ true }}">
 <div style="padding:12px 22px 14px;background:#f5f7f9;border-bottom:1px solid #e9edf0">
 <div style="display:flex;align-items:center;gap:8px;font:600 12.5px/1.4 Montserrat,sans-serif;color:#133a53"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6.5h11v10H3zM14 10h4l3 3v3.5h-7z"></path><circle cx="7.5" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg>{{ shipText }}</div>
 <div style="height:4px;margin-top:8px;border-radius:2px;background:#dfe5ea;overflow:hidden"><div style="height:100%;width:{{ shipPct }}%;background:#133a53;transition:width .15s ease"></div></div>
@@ -597,6 +598,11 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 <div style="margin-top:14px;border-top:1px solid #e9edf0">
 <sc-for list="{{ qv.specs }}" as="sp" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #e9edf0;font:500 13px/1.4 Montserrat,sans-serif"><span style="flex:none;color:#5b6772">{{ sp.k }}</span><span style="text-align:right;font-weight:600;color:#0a0a0a">{{ sp.v }}</span></div></sc-for>
 </div>
+<sc-if value="{{ qv.hasDatasheet }}" hint-placeholder-val="{{ false }}">
+<a href="{{ qv.datasheetUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 14px;border:1px solid #c3ced6;border-radius:8px;color:#133a53;font:600 13px/1 Montserrat,sans-serif;transition:border-color .15s ease" style-hover="border-color:#133a53">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M14 3v5h5M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M9 13h6M9 17h4"></path></svg>
+Unduh Datasheet (PDF)</a>
+</sc-if>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:16px">
 <div style="font:700 26px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;white-space:nowrap">{{ qv.price }}</div>
 <div style="display:flex;align-items:center;gap:6px;font:500 12.5px/1.3 Montserrat,sans-serif;color:{{ qv.stockColor }}"><span style="width:7px;height:7px;flex:none;border-radius:50%;background:currentColor"></span>{{ qv.stockText }}</div>
@@ -630,14 +636,16 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;'Desktop' | 'Mobile'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;promoPopup&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;bannerTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;'Dark' | 'Light'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;headerTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;'Dark' | 'Light'&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Carousel&quot;},&quot;slideSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:6,&quot;min&quot;:3,&quot;max&quot;:12,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Carousel&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Pesan Sekarang&quot;,&quot;Quick Buy&quot;],&quot;default&quot;:&quot;Pesan Sekarang&quot;,&quot;tsType&quot;:&quot;'Pesan Sekarang' | 'Quick Buy'&quot;,&quot;section&quot;:&quot;Copy&quot;}}">
 class Component extends DCLogic {
-  BR = { logitech: 'Logitech', jabra: 'Jabra', yealink: 'Yealink', poly: 'Poly', shure: 'Shure', crestron: 'Crestron', extron: 'Extron', wyrestorm: 'WyreStorm', elmo: 'ELMO' };
-  FB = ['crestron', 'extron', 'wyrestorm', 'elmo', 'shure'];
+  BR = { logitech: 'Logitech', jabra: 'Jabra', yealink: 'Yealink', poly: 'Poly', shure: 'Shure', crestron: 'Crestron', extron: 'Extron', wyrestorm: 'WyreStorm', elmo: 'ELMO', aver: 'AVer' };
+  // Brand yang tampil di grid "Pilih Berdasarkan Brand".
+  FB = ['crestron', 'extron', 'wyrestorm', 'elmo', 'shure', 'aver'];
   BD = {
     crestron: 'AV Control & Enterprise Automation Systems',
     extron: 'Professional AV System Integration & Signal Processing',
     wyrestorm: 'AV over IP, Matrix Switchers & Pro AV Distribution',
     elmo: 'Document Cameras, Visualizers & Educational/Interactive Tech',
     shure: 'Professional Microphones, Wireless Systems & Audio Ecosystems',
+    aver: 'PTZ & USB Cameras, Video Bars & Collaboration Devices',
   };
   // Brand logo assets, as [lightSurface, darkSurface].
   // logos/      = dark/black marks, for light surfaces (current theme).
@@ -650,11 +658,18 @@ class Component extends DCLogic {
     wyrestorm: ['WyreStorm.webp', 'WyreStorm.png'],
     elmo:      ['Elmo.png',       'Elmo.png'],
     shure:     ['Shure.png',      'Shure.png'],
+    // aver: belum ada asetnya di logos/ maupun logos/dark/. Sampai file resmi
+    // ditambahkan, tile AVer jatuh ke fallback teks (lihat brandLogo + sc-if di template).
   };
   brandLogo(id) {
     const d = this.BRAND_LOGO_DARK, f = (this.BL[id] || [])[d ? 1 : 0];
     return f ? (d ? 'logos/dark/' : 'logos/') + f : '';
   }
+  // Tautan PDF datasheet resmi per id produk — opsional, produk tanpa datasheet
+  // cukup tidak didaftarkan di sini. Dirender sebagai tautan di panel Quick View.
+  // Contoh: 'rally-bar': 'https://www.logitech.com/assets/rally-bar-datasheet.pdf',
+  // Sengaja dibiarkan kosong: isi hanya dengan URL resmi yang sudah diverifikasi.
+  DS = {};
   // Sample catalogue: id, brand, model, category, price (IDR), stock (number | 'pre'), rating, reviews
   P = [
     ['rally-bar', 'logitech', 'Rally Bar', 'Video Bar', 62900000, 12, 4.9, 128],
@@ -708,7 +723,13 @@ class Component extends DCLogic {
     ['mx-p3', 'elmo', 'MX-P3', 'Visualizer', 9900000, 20, 4.8, 42],
     ['px-10e', 'elmo', 'PX-10E', 'Visualizer', 32900000, 4, 4.7, 10],
     ['elmo-board-65', 'elmo', 'Board 65', 'Interactive Board', 54900000, 'pre', 4.6, 7],
-  ].map(a => ({ id: a[0], b: a[1], n: a[2], cat: a[3], price: a[4], stock: a[5], rating: a[6], reviews: a[7] }));
+    // PLACEHOLDER — AVer. Nama model nyata, tapi harga/stok/rating masih dummy
+    // seperti sisa katalog contoh ini. Ganti dengan data distributor sebelum rilis.
+    ['aver-cam520-pro3', 'aver', 'CAM520 Pro3', 'Kamera', 18900000, 9, 4.7, 0],
+    ['aver-cam570', 'aver', 'CAM570', 'Kamera', 36500000, 4, 4.7, 0],
+    ['aver-vb342-pro', 'aver', 'VB342 Pro', 'Video Bar', 24900000, 6, 4.6, 0],
+    ['aver-fone540', 'aver', 'FONE540', 'Speakerphone', 7900000, 'pre', 4.5, 0],
+  ].map(a => ({ id: a[0], b: a[1], n: a[2], cat: a[3], price: a[4], stock: a[5], rating: a[6], reviews: a[7], ds: this.DS[a[0]] || null }));
   HOT = ['flex-uc', 'dtp-crosspoint-84', 'nhd-500-tx', 'l-12w', 'mxa920'];
   // Stand-in Unsplash photos for the hero slides: photo id, photographer, profile handle
   PH = {
@@ -874,6 +895,12 @@ class Component extends DCLogic {
     return this._m;
   }
   rp(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+  // Harga B2B berbasis penawaran, jadi storefront menampilkan "Call", bukan angka.
+  // Angka asli tetap disimpan di data untuk sorting dan ambang gratis ongkir —
+  // set PRICE_MODE ke 'idr' untuk menampilkannya kembali.
+  PRICE_MODE = 'call'; // 'call' | 'idr'
+  get callMode() { return this.PRICE_MODE === 'call'; }
+  priceLabel(n) { return this.callMode ? 'Call' : this.rp(n); }
   add(id, open, n) {
     n = n || 1;
     const p = this.map[id];
@@ -906,7 +933,8 @@ class Component extends DCLogic {
     const out = p.stock === 0, pre = p.stock === 'pre', low = !out && !pre && p.stock <= 5;
     const brand = this.BR[p.b];
     return {
-      id: p.id, brand, src: this.picUrl(p), model: p.n, name: brand + ' ' + p.n, cat: p.cat, price: this.rp(p.price),
+      id: p.id, brand, src: this.picUrl(p), model: p.n, name: brand + ' ' + p.n, cat: p.cat, price: this.priceLabel(p.price),
+      datasheetUrl: p.ds || '', hasDatasheet: !!p.ds,
       rating: p.rating.toFixed(1), reviews: p.reviews, desc: this.DESC[p.cat] || 'Perangkat Pro AV untuk integrasi sistem ruang rapat dan ruang kelas, bergaransi resmi distributor.', cta,
       out, avail: !out, added, notAdded: !added, addLabel: added ? 'Ditambahkan' : 'Add to Cart', cartLabel: added ? 'Ditambahkan' : '+ Keranjang', viewAria: 'Lihat detail ' + brand + ' ' + p.n,
       stockText: out ? 'Stok habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Sisa ' + p.stock + ' unit' : 'Stok tersedia',
@@ -968,7 +996,10 @@ class Component extends DCLogic {
     }));
 
     const ids = this.FB, rq = s.rfq || {};
-    const brands = ids.map(id => ({ id, name: BR[id], desc: this.BD[id], logo: this.brandLogo(id), count: P.filter(p => p.b === id).length, aria: 'Lihat produk ' + BR[id] }));
+    const brands = ids.map(id => {
+      const logo = this.brandLogo(id);
+      return { id, name: BR[id], desc: this.BD[id], logo, hasLogo: !!logo, noLogo: !logo, count: P.filter(p => p.b === id).length, aria: 'Lihat produk ' + BR[id] };
+    });
     const mb = s.brandOpen && BR[s.brandOpen] ? s.brandOpen : null;
     const mAll = mb ? P.filter(p => p.b === mb) : [];
     const mIn = mAll.filter(p => p.stock !== 0), mCat = s.mCat || 'all';
@@ -993,7 +1024,7 @@ class Component extends DCLogic {
 
     const q = s.query.trim().toLowerCase();
     const results = q ? P.filter(p => (BR[p.b] + ' ' + p.n + ' ' + p.cat).toLowerCase().includes(q)).slice(0, 5).map(p => ({
-      brand: BR[p.b], name: p.n, price: this.rp(p.price), src: this.picUrl(p), out: p.stock === 0,
+      brand: BR[p.b], name: p.n, price: this.priceLabel(p.price), src: this.picUrl(p), out: p.stock === 0,
       addLabel: p.stock === 0 ? 'Habis' : s.flash[p.id] ? 'Ditambahkan' : '+ Keranjang', addAria: 'Tambah ' + BR[p.b] + ' ' + p.n + ' ke keranjang',
       open: (e) => { e.preventDefault(); this.openQv(p.id); },
       add: (e) => { e.preventDefault(); if (p.stock !== 0) this.add(p.id); },
@@ -1003,7 +1034,7 @@ class Component extends DCLogic {
     const cartIds = Object.keys(s.cart);
     const cartCount = cartIds.reduce((n, id) => n + s.cart[id], 0);
     const cartItems = cartIds.map(id => ({
-      name: BR[map[id].b] + ' ' + map[id].n, cat: map[id].cat, src: this.picUrl(map[id]), qty: s.cart[id], total: this.rp(map[id].price * s.cart[id]),
+      name: BR[map[id].b] + ' ' + map[id].n, cat: map[id].cat, src: this.picUrl(map[id]), qty: s.cart[id], total: this.priceLabel(map[id].price * s.cart[id]),
       inc: () => this.qty(id, 1), dec: () => this.qty(id, -1),
     }));
 
@@ -1029,7 +1060,9 @@ class Component extends DCLogic {
         specs: [['Brand', BR[p.b]], ['Kategori', p.cat], ['Solusi', this.TAG[p.cat]], ['Fitur utama', hd && hd.length > 3 ? hd.slice(1, 4).join(' · ') : null], ['SKU', p.id.toUpperCase()], ['Garansi', 'Garansi resmi distributor'], ['Dokumen', 'Faktur Pajak & quotation tersedia']].filter(r => r[1]).map(r => ({ k: r[0], v: r[1] })),
         qty: s.qvQty, inc: () => this.setState(st => ({ qvQty: Math.min(99, st.qvQty + 1) })), dec: () => this.setState(st => ({ qvQty: Math.max(1, st.qvQty - 1) })),
         addQ: () => this.add(p.id, false, this.state.qvQty),
-        wa: this.wa('Halo Effori, saya ingin menanyakan ' + BR[p.b] + ' ' + p.n + ' (' + this.rp(p.price) + ').'),
+        wa: this.wa(this.callMode
+          ? 'Halo Effori, saya ingin meminta penawaran harga untuk ' + BR[p.b] + ' ' + p.n + '.'
+          : 'Halo Effori, saya ingin menanyakan ' + BR[p.b] + ' ' + p.n + ' (' + this.rp(p.price) + ').'),
       });
     }
 
@@ -1049,7 +1082,10 @@ class Component extends DCLogic {
       sendB2b: () => this.setState(!s.acCo.trim() || !ok ? { acErr: 'Lengkapi nama perusahaan dan email PIC yang valid.' } : { acSent: true, acErr: '' }),
       signOut: () => this.setState({ user: null, acMode: 'login' }),
       cartShop: cartItems.length > 0 && !s.ordered, cartDone: !!s.ordered, orderNo: s.ordered ? s.ordered.no : '', orderTotal: s.ordered ? s.ordered.total : '',
-      checkout: () => this.setState({ ordered: { no: 'EFF-' + String(Date.now()).slice(-6), total: this.rp(subtotal) }, cart: {} }),
+      checkout: () => this.setState({ ordered: { no: 'EFF-' + String(Date.now()).slice(-6), total: this.priceLabel(subtotal) }, cart: {} }),
+      // Progress gratis ongkir butuh angka yang terlihat; dalam mode "Call" tidak ada,
+      // jadi blok ini disembunyikan sampai alur penawaran menggantikannya.
+      shipBar: cartItems.length > 0 && !s.ordered && !this.callMode,
       shipText: subtotal >= this.FREE_SHIP ? 'Pesanan ini mendapat gratis ongkir' : 'Tambah ' + this.rp(this.FREE_SHIP - subtotal) + ' lagi untuk gratis ongkir',
       shipPct: Math.min(100, Math.round(100 * subtotal / this.FREE_SHIP)),
       onQuery: (e) => this.setState({ query: e.target.value, focus: true }),
@@ -1066,7 +1102,7 @@ class Component extends DCLogic {
       hold: () => { if (!this.state.hold) this.setState({ hold: true }); }, release: () => { if (this.state.hold) this.setState({ hold: false }); },
       autoOn, playing: !s.paused, notPlaying: s.paused, playLabel: s.paused ? 'Putar slide otomatis' : 'Jeda slide otomatis',
       togglePlay: () => this.setState(st => ({ paused: !st.paused })),
-      brands,
+      brands, brandCount: brands.length,
       promoOpen: s.promo, closePromo: this.closePromo, shopNow: this.closePromo,
       promoSkip: s.promoSkip, toggleSkip: e => this.setState({ promoSkip: e.target.checked }),
       prDir: tier === 'm' ? 'column' : 'row', prMax: tier === 'm' ? 366 : 940, prArtFlex: tier === 'm' ? '0 0 auto' : '0 0 48%', prPosterR: tier === 'm' ? 0 : 52,
@@ -1078,7 +1114,7 @@ class Component extends DCLogic {
       mCols: tier === 'm' ? 'repeat(2,minmax(0,1fr))' : 'repeat(' + mc + ',' + mCard + 'px)', mWidth: tier === 'm' ? '100%' : 'fit-content',
       mGap: tier === 'm' ? 10 : 16, mPad: tier === 'm' ? 12 : 24, mSide: tier === 'm' ? 16 : 24, mBody: tier === 'm' ? '12px' : '20px 24px 22px',
       cartOpen: s.cartOpen, cartItems, cartEmpty: cartItems.length === 0 && !s.ordered,
-      cartTotal: this.rp(cartIds.reduce((n, id) => n + map[id].price * s.cart[id], 0)),
+      cartTotal: this.priceLabel(cartIds.reduce((n, id) => n + map[id].price * s.cart[id], 0)),
       qvOpen: !!qv, qv,
       closeQv: () => this.setState({ qv: null }),
     };
