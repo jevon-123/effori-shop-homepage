@@ -15,7 +15,7 @@ Prototype homepage untuk **Effori Shop**, toko online perangkat Audio Visual & V
 | `support.js` | Runtime renderer (menarik React 18 UMD dari unpkg saat halaman dibuka). |
 | `image-slot.js` | Custom element `<image-slot>` untuk placeholder gambar. |
 | `logos/` | 54 logo partner & klien, varian light (`logos/`) dan dark (`logos/dark/`). |
-| `standalone.html` | Versi single-file self-contained (4,2 MB) — bisa dibuka offline tanpa server. |
+| `standalone.html` | ⚠️ **Snapshot 2 Des 2026 — tertinggal.** Versi single-file self-contained (4,2 MB) yang bisa dibuka offline. Belum memuat perbaikan Brand Section (Task 1); bundle ini hanya bisa dibangun ulang lewat design canvas, bukan dari repo. Untuk kondisi terbaru pakai `index.html`. |
 | `docs/homepage-desktop.png` | Screenshot full-page sebagai acuan visual. |
 | `PRESTASHOP-COMPATIBILITY.md` | **Analisa kompatibilitas ke PrestaShop + peta implementasi.** |
 
@@ -34,7 +34,8 @@ npx serve .
 
 Lalu buka `http://localhost:8000`.
 
-Kalau tidak mau menjalankan server, buka **`standalone.html`** — versi ini sudah berisi semua
+Kalau tidak mau menjalankan server, buka **`standalone.html`** — tapi ingat file itu snapshot
+2 Des dan belum memuat perbaikan terbaru. Versi ini sudah berisi semua
 aset ter-embed dan jalan dengan dobel-klik.
 
 Butuh koneksi internet untuk React (unpkg), Google Fonts, dan foto placeholder dari Unsplash.

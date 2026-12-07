@@ -195,12 +195,10 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 <div style="display:grid;grid-auto-flow:column;grid-auto-columns:var(--bcol,minmax(0,1fr));gap:var(--bgap,16px);overflow-x:var(--b-ox,visible);scrollbar-width:none;padding:var(--b-pad,0);margin:var(--b-m,0)">
 <sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
 <div data-brand="{{ b.id }}" style="padding:6px;border-radius:12px;background:#ffffff;border:1px solid #e3e8ec;box-shadow:0 1px 2px rgba(10,20,30,.04);cursor:pointer;transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease" style-hover="transform:translateY(-2px);border-color:#133a53;box-shadow:0 14px 30px rgba(19,58,83,.14)">
-<div style="position:relative;height:var(--bimg,112px);border-radius:7px;overflow:hidden;background:#ffffff;color:#5b6772">
-<div style="position:absolute;inset:0"><image-slot id="brand-{{ b.id }}" shape="rect" fit="cover" src="{{ b.src }}" credit="Photo: Unsplash" credit-href="https://unsplash.com" placeholder="Logo {{ b.name }}"></image-slot></div>
-<div style="position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;padding:12px;background:rgba(8,16,24,.58);font:700 22px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:#ffffff">{{ b.name }}</div>
-</div>
+<div style="height:var(--bimg,112px);border-radius:7px;background:#ffffff;display:grid;place-items:center;padding:var(--blogo-pad,16px 18px)">
+<img src="{{ b.logo }}" alt="{{ b.name }}" loading="lazy" decoding="async" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div>
 <button type="button" aria-haspopup="dialog" aria-label="{{ b.aria }}" style="display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 8px 8px;border:0;background:transparent;color:#0a0a0a;font-family:inherit;text-align:left;cursor:pointer">
-<span style="min-width:0"><span style="display:block;font:500 12px/1.4 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty;overflow-wrap:anywhere">{{ b.desc }}</span><span style="display:block;margin-top:6px;font:600 12px/1.3 Montserrat,sans-serif;color:#133a53">{{ b.count }} produk</span></span>
+<span style="min-width:0"><span style="display:block;font:700 15px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;color:#0a0a0a;margin-bottom:5px">{{ b.name }}</span><span style="display:block;font:500 12px/1.4 Montserrat,sans-serif;color:#4a5661;text-wrap:pretty;overflow-wrap:anywhere">{{ b.desc }}</span><span style="display:block;margin-top:6px;font:600 12px/1.3 Montserrat,sans-serif;color:#133a53">{{ b.count }} produk</span></span>
 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;color:#133a53;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17 17 7M9 7h8v8"></path></svg>
 </button>
 </div>
@@ -641,6 +639,22 @@ class Component extends DCLogic {
     elmo: 'Document Cameras, Visualizers & Educational/Interactive Tech',
     shure: 'Professional Microphones, Wireless Systems & Audio Ecosystems',
   };
+  // Brand logo assets, as [lightSurface, darkSurface].
+  // logos/      = dark/black marks, for light surfaces (current theme).
+  // logos/dark/ = white marks, for dark surfaces.
+  // Task 3 (dark glassmorphism): flip BRAND_LOGO_DARK to true — no other change needed.
+  BRAND_LOGO_DARK = false;
+  BL = {
+    crestron:  ['Crestron.png',   'Crestron.png'],
+    extron:    ['Extron.svg',     'Extron.svg'],
+    wyrestorm: ['WyreStorm.webp', 'WyreStorm.png'],
+    elmo:      ['Elmo.png',       'Elmo.png'],
+    shure:     ['Shure.png',      'Shure.png'],
+  };
+  brandLogo(id) {
+    const d = this.BRAND_LOGO_DARK, f = (this.BL[id] || [])[d ? 1 : 0];
+    return f ? (d ? 'logos/dark/' : 'logos/') + f : '';
+  }
   // Sample catalogue: id, brand, model, category, price (IDR), stock (number | 'pre'), rating, reviews
   P = [
     ['rally-bar', 'logitech', 'Rally Bar', 'Video Bar', 62900000, 12, 4.9, 128],
@@ -916,7 +930,11 @@ class Component extends DCLogic {
       '--nav-display': s.menu ? 'flex' : 'none', '--nav-dir': 'column', '--nav-align': 'flex-start', '--nav-gap': '0px', '--nav-linkpad': '15px 0 13px',
       '--burger-display': 'grid', '--search-order': '5', '--search-flex': '1 0 100%', '--icons-ml': 'auto',
       '--hero-cols': 'repeat(2,minmax(0,1fr))', '--hero-row': '196px', '--hero-gap': '10px',
-      '--bcol': '136px', '--bgap': '10px', '--b-ox': 'auto', '--b-pad': '2px 16px 6px', '--b-m': '0 -16px', '--bimg': '96px',
+      // --b-ox:auto makes this a scroll container, which clips BOTH axes (CSS computes
+      // overflow-y:visible to auto). The card's hover lift (-2px) plus box-shadow
+      // (0 14px 30px) needs ~3px above and ~27px below the card box, so the scroller
+      // carries that room as padding and pulls it back with negative margin.
+      '--bcol': '136px', '--bgap': '10px', '--b-ox': 'auto', '--b-pad': '6px 16px 32px', '--b-m': '-6px -16px -24px', '--bimg': '96px', '--blogo-pad': '12px 14px',
       '--panel-mt': '10px', '--panel-pad': '12px', '--notch': 'none', '--pmin': '136px', '--pgap': '10px', '--ppad': '10px', '--addbtn': 'none',
     });
     if (isPreview) Object.assign(v, { '--stage-bg': '#e4e9ed', '--stage-pad': '20px 0 28px', '--f-w': '410px', '--f-h': 'min(864px, calc(100vh - 78px))', '--f-m': '0 auto', '--f-b': '10px solid #0a0a0a', '--f-r': '46px', '--f-o': 'hidden', '--f-t': 'translateZ(0)', '--f-s': '0 30px 80px rgba(10,20,30,.22)', '--s-h': '100%', '--s-ox': 'hidden', '--s-oy': 'auto', '--s-sb': 'none' });
@@ -950,7 +968,7 @@ class Component extends DCLogic {
     }));
 
     const ids = this.FB, rq = s.rfq || {};
-    const brands = ids.map(id => ({ id, name: BR[id], desc: this.BD[id], src: 'https://images.unsplash.com/photo-' + this.BP[id] + '?auto=format&fit=crop&w=700&q=75', count: P.filter(p => p.b === id).length, aria: 'Lihat produk ' + BR[id] }));
+    const brands = ids.map(id => ({ id, name: BR[id], desc: this.BD[id], logo: this.brandLogo(id), count: P.filter(p => p.b === id).length, aria: 'Lihat produk ' + BR[id] }));
     const mb = s.brandOpen && BR[s.brandOpen] ? s.brandOpen : null;
     const mAll = mb ? P.filter(p => p.b === mb) : [];
     const mIn = mAll.filter(p => p.stock !== 0), mCat = s.mCat || 'all';
