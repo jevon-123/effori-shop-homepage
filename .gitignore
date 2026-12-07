@@ -15,4 +15,17 @@ desktop.ini
 .vscode/
 .idea/
 
+# Katalog produk hasil generate fetch_catalog_assets.py
+# (gambar & PDF datasheet = binary, dataset bisa dibuat ulang kapan saja)
+# Pakai /* (isi folder), bukan / (folder-nya), supaya baris !... di bawah tetap berlaku.
+dataset_products/*
+# ...kecuali sumber isian tangan: mahal dikumpulkan, sayang kalau hilang
+!dataset_products/manual_sources.csv
+!dataset_products/manual_sources.xlsx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
 .vercel
