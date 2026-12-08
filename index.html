@@ -933,7 +933,7 @@ class Component extends DCLogic {
       datasheetUrl: p.ds || '', hasDatasheet: !!p.ds,
       hasRating, rating: hasRating ? p.rating.toFixed(1) : '', reviews: hasRating ? p.reviews : '', desc: this.DESC[p.cat] || 'Perangkat Pro AV untuk integrasi sistem ruang rapat dan ruang kelas, bergaransi resmi distributor.', cta,
       out, avail: !out, added, notAdded: !added, addLabel: added ? 'Ditambahkan' : 'Add to Cart', cartLabel: added ? 'Ditambahkan' : '+ Keranjang', viewAria: 'Lihat detail ' + full,
-      stockText: out ? 'Stok habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Limited Stock' : 'Stock Available',
+      stockText: out ? 'Stok Habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Stok Terbatas (Sisa ' + p.stock + ' unit)' : 'Stok Tersedia',
       stockColor: out ? '#5b6772' : pre ? '#133a53' : low ? 'oklch(0.5 0.12 70)' : 'oklch(0.5 0.12 155)',
       add: () => this.add(p.id), order: () => this.order(p.id), view: () => this.openQv(p.id),
       shopUrl: p.shopUrl || '', hasShopUrl: !!p.shopUrl,
