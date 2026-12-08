@@ -20,6 +20,7 @@ Prototype homepage untuk **Effori Shop**, toko online perangkat Audio Visual & V
 | `PRESTASHOP-COMPATIBILITY.md` | **Analisa kompatibilitas ke PrestaShop + peta implementasi.** |
 | `fetch_prestashop_products.py` | Tarik 60 produk dari PrestaShop Webservice -> `data/products.json`. |
 | `api/products.js` | Vercel Function: proxy read-only ke PrestaShop API, key tetap di server. |
+| `products-live.js` | Mengubah `data/products.json` jadi kartu produk untuk tab **Katalog Toko**. |
 
 ## Menjalankan secara lokal
 
@@ -127,6 +128,27 @@ const { products } = await fetch('/api/products?limit=60').then((r) => r.json())
 Function ini hanya melayani `GET`, hanya meneruskan parameter yang ada di
 allowlist, dan terkunci ke resource `products` — supaya tidak bisa dipakai menulis
 atau mengintip `customers` / `orders`.
+
+### Tampil di homepage
+
+`products-live.js` membaca `data/products.json` dan menambah satu tab katalog
+baru, **Katalog Toko**, yang jadi tab aktif saat halaman dibuka. Isinya produk
+asli dari toko: nama, brand, kategori, foto, dan stok yang sebenarnya.
+
+Katalog contoh (51 produk dummy) sengaja **tidak** ditimpa. Hero carousel, modal
+brand, dan tab "Best Sellers" semuanya terkunci ke slug, copy marketing, dan
+rating dari katalog contoh itu — produk asli tidak punya padanannya, dan
+mengarangnya bukan pilihan. Jadi keduanya hidup berdampingan: tab Katalog Toko
+untuk data asli, tab lain tetap jadi preview desain.
+
+Produk asli tidak punya ulasan, jadi blok bintang disembunyikan untuk mereka
+(bukan ditulis "0.0 (0 ulasan)"). Keranjang, quick view, dan pencarian bekerja
+untuk kedua katalog.
+
+Kalau `data/products.json` belum ada, tab Katalog Toko tidak muncul dan homepage
+tetap jalan seperti biasa.
+
+![Tab Katalog Toko](docs/katalog-live.png)
 
 ### Bentuk data
 

@@ -11,6 +11,7 @@
 <title>Effori Shop — Homepage</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="./image-slot.js"></script>
+<script src="./products-live.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -593,7 +594,7 @@ input::placeholder{color:var(--hdr-ph,rgba(255,255,255,.62));opacity:1}
 <div style="font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6772;padding:0 44px 0 16px">{{ qv.cat }}</div>
 <div style="padding-left:16px">
 <h3 style="margin:10px 0 0;font:600 26px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em">{{ qv.name }}</h3>
-<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font:600 13px/1 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;fill:#133a53"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg>{{ qv.rating }}<span style="font-weight:500;color:#5b6772">({{ qv.reviews }} ulasan)</span></div>
+<sc-if value="{{ qv.hasRating }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:6px;margin-top:10px;font:600 13px/1 Montserrat,sans-serif"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;fill:#133a53"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg>{{ qv.rating }}<span style="font-weight:500;color:#5b6772">({{ qv.reviews }} ulasan)</span></div></sc-if>
 <p style="margin:14px 0 0;font:400 14px/1.6 Montserrat,sans-serif;color:#2b3640;text-wrap:pretty">{{ qv.desc }}</p>
 <div style="margin-top:14px;border-top:1px solid #e9edf0">
 <sc-for list="{{ qv.specs }}" as="sp" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #e9edf0;font:500 13px/1.4 Montserrat,sans-serif"><span style="flex:none;color:#5b6772">{{ sp.k }}</span><span style="text-align:right;font-weight:600;color:#0a0a0a">{{ sp.v }}</span></div></sc-for>
@@ -756,7 +757,8 @@ class Component extends DCLogic {
   PX = { 'mxa920': '1431540015161-0bf868a2d407', 'flex-uc': '1517502884422-41eaead166d4', 'ts-770': '1593642632559-0c6d3fc62b89', 'nhd-500-rx': '1606904825846-647eb07f5be2', 'mx-p3': '1509062522246-3755977927d7', 'px-10e': '1497366216548-37526070297c', 'am-3100-wf': '1431540015161-0bf868a2d407', 'stem-wall': '1517502884422-41eaead166d4' };
   BP = { crestron: '1545259741-2ea3ebf61fa3', extron: '1558494949-ef010cbdcc31', wyrestorm: '1551703599-6b3e8379aa8c', elmo: '1580582932707-520aed937b7b', shure: '1478737270239-2f02b77fc618' };
   pic(p) { const x = this.PX[p.id] || (!this.PH[p.id] && !this.PP[p.id] && this.CP[p.cat]); return x ? [x] : (this.PH[p.id] || this.PP[p.id]); }
-  picUrl(p) { const ph = this.pic(p); return ph ? 'https://images.unsplash.com/photo-' + ph[0] + '?auto=format&fit=crop&w=1000&q=75' : ''; }
+  // Produk live punya foto asli dari toko; katalog contoh masih Unsplash.
+  picUrl(p) { if (p.img) return p.img; const ph = this.pic(p); return ph ? 'https://images.unsplash.com/photo-' + ph[0] + '?auto=format&fit=crop&w=1000&q=75' : ''; }
   HERO = {
     'flex-uc': ['Smart Boardroom Touch Panel & Video System', 'Smart Control', 'B2B Automation', '4K Audio-Video', 'Crestron Flex UC Tabletop'],
     'dtp-crosspoint-84': ['Professional Signal Matrix Scaler', 'Seamless Switcher', 'Integrated Amplifier', 'DSP', 'Extron DTP CrossPoint 84 4K'],
@@ -768,6 +770,15 @@ class Component extends DCLogic {
     'meetingbar-a30': ['Video bar all-in-one berbasis Android untuk ruang kecil hingga menengah, siap untuk Teams dan Zoom.', 'Dual kamera', '8 mikrofon array', 'Teams & Zoom'],
     'studio-x52': ['Video bar all-in-one untuk ruang menengah dengan framing otomatis dan peredam bising.', 'Kamera 4K', 'FOV 95°', 'Ruang menengah'],
   };
+  // Tab katalog. 'live' disisipkan di depan oleh get NAVS() begitu
+  // data/products.json berhasil dibaca.
+  LIVE = [];
+  LIVE_META = null;
+  get NAVS() {
+    return this.LIVE.length
+      ? [['live', 'Katalog Toko', 'Katalog Toko']].concat(this.NAV)
+      : this.NAV;
+  }
   NAV = [['all', 'All Products', 'Semua Produk'], ['new', 'New Arrivals', 'New Arrivals'], ['best', 'Best Sellers', 'Best Sellers'], ['vc', 'Video Conference', 'Video Conference'], ['audio', 'Audio', 'Audio']];
   VC = ['Video Bar', 'Kamera', 'UC System', 'Touch Controller', 'Touch Panel', 'Display', 'Wireless Presentation'];
   AU = ['Mikrofon', 'Wireless System', 'Ecosystem', 'Audio Processor', 'Speakerphone', 'Headset', 'Amplifier', 'Matrix Processor'];
@@ -775,6 +786,7 @@ class Component extends DCLogic {
   catRef = React.createRef();
   catList(c) {
     const P = this.P;
+    if (c === 'live') return this.LIVE;
     return c === 'new' ? P.filter(p => p.reviews < 20) : c === 'best' ? P.slice().sort((a, b) => b.reviews - a.reviews).slice(0, 12)
       : c === 'vc' ? P.filter(p => this.VC.includes(p.cat)) : c === 'audio' ? P.filter(p => this.AU.includes(p.cat)) : P;
   }
@@ -836,6 +848,17 @@ class Component extends DCLogic {
     }
     this._poll = setInterval(() => { this._resize(); this.syncSlots(); this.syncMarquee(); }, 400);
     this.syncSlots();
+    // Katalog asli dari PrestaShop. Gagal baca = homepage tetap tampil
+    // dengan katalog contohnya, tanpa tab "Katalog Toko".
+    if (window.EfforiLive) {
+      window.EfforiLive.load().then(res => {
+        if (this._dead || !res.products.length) return;
+        this.LIVE = res.products;
+        this.LIVE_META = res;
+        this._m = null;                       // map harus dibangun ulang
+        this.setState({ cat: 'live', catN: 8 });
+      });
+    }
     document.addEventListener('visibilitychange', this._resize);
     this._resize();
     this._key = (e) => { if (e.key === 'Escape') { if (this.state.promo) this.closePromo(); else this.setState(st => (st.cartOpen || st.qv || st.menu || st.acct) ? { cartOpen: false, qv: null, menu: false, acct: false } : { brandOpen: null }); } };
@@ -891,9 +914,17 @@ class Component extends DCLogic {
     this._sig = sig;
   }
   get map() {
-    if (!this._m) { this._m = {}; this.P.forEach(p => { this._m[p.id] = p; }); }
+    if (!this._m) {
+      this._m = {};
+      // Produk live ikut masuk map supaya keranjang, quick view, dan
+      // pencarian bekerja untuk keduanya.
+      this.P.concat(this.LIVE).forEach(p => { this._m[p.id] = p; });
+    }
     return this._m;
   }
+  // Katalog contoh memakai slug brand (this.BR); produk live membawa nama
+  // brandnya sendiri karena jumlah brand di toko jauh lebih banyak.
+  brandName(p) { return this.BR[p.b] || p.brandName || ''; }
   rp(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
   // Harga B2B berbasis penawaran, jadi storefront menampilkan "Call", bukan angka.
   // Angka asli tetap disimpan di data untuk sorting dan ambang gratis ongkir —
@@ -904,7 +935,7 @@ class Component extends DCLogic {
   add(id, open, n) {
     n = n || 1;
     const p = this.map[id];
-    this.setState(s => ({ cart: Object.assign({}, s.cart, { [id]: (s.cart[id] || 0) + n }), flash: Object.assign({}, s.flash, { [id]: true }), bump: true, ordered: null, cartOpen: open ? true : s.cartOpen, qv: open ? null : s.qv, toast: open ? null : { name: (n > 1 ? n + ' × ' : '') + this.BR[p.b] + ' ' + p.n } }));
+    this.setState(s => ({ cart: Object.assign({}, s.cart, { [id]: (s.cart[id] || 0) + n }), flash: Object.assign({}, s.flash, { [id]: true }), bump: true, ordered: null, cartOpen: open ? true : s.cartOpen, qv: open ? null : s.qv, toast: open ? null : { name: (n > 1 ? n + ' × ' : '') + (p.live ? p.n : this.BR[p.b] + ' ' + p.n) } }));
     setTimeout(() => {
       if (this._dead) return;
       this.setState(s => { const f = Object.assign({}, s.flash); delete f[id]; return { flash: f, bump: false }; });
@@ -931,15 +962,19 @@ class Component extends DCLogic {
   vm(p, cta) {
     const added = !!this.state.flash[p.id];
     const out = p.stock === 0, pre = p.stock === 'pre', low = !out && !pre && p.stock <= 5;
-    const brand = this.BR[p.b];
+    const brand = this.brandName(p);
+    // Nama produk live sudah memuat brandnya, jadi jangan diawali lagi.
+    const full = p.live ? p.n : brand + ' ' + p.n;
+    const hasRating = typeof p.rating === 'number';
     return {
-      id: p.id, brand, src: this.picUrl(p), model: p.n, name: brand + ' ' + p.n, cat: p.cat, price: this.priceLabel(p.price),
+      id: p.id, brand, src: this.picUrl(p), model: p.n, name: full, cat: p.cat, price: this.priceLabel(p.price),
       datasheetUrl: p.ds || '', hasDatasheet: !!p.ds,
-      rating: p.rating.toFixed(1), reviews: p.reviews, desc: this.DESC[p.cat] || 'Perangkat Pro AV untuk integrasi sistem ruang rapat dan ruang kelas, bergaransi resmi distributor.', cta,
-      out, avail: !out, added, notAdded: !added, addLabel: added ? 'Ditambahkan' : 'Add to Cart', cartLabel: added ? 'Ditambahkan' : '+ Keranjang', viewAria: 'Lihat detail ' + brand + ' ' + p.n,
+      hasRating, rating: hasRating ? p.rating.toFixed(1) : '', reviews: hasRating ? p.reviews : '', desc: this.DESC[p.cat] || 'Perangkat Pro AV untuk integrasi sistem ruang rapat dan ruang kelas, bergaransi resmi distributor.', cta,
+      out, avail: !out, added, notAdded: !added, addLabel: added ? 'Ditambahkan' : 'Add to Cart', cartLabel: added ? 'Ditambahkan' : '+ Keranjang', viewAria: 'Lihat detail ' + full,
       stockText: out ? 'Stok habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Sisa ' + p.stock + ' unit' : 'Stok tersedia',
       stockColor: out ? '#5b6772' : pre ? '#133a53' : low ? 'oklch(0.5 0.12 70)' : 'oklch(0.5 0.12 155)',
       add: () => this.add(p.id), order: () => this.order(p.id), view: () => this.openQv(p.id),
+      shopUrl: p.shopUrl || '', hasShopUrl: !!p.shopUrl,
     };
   }
 
@@ -1023,9 +1058,9 @@ class Component extends DCLogic {
     });
 
     const q = s.query.trim().toLowerCase();
-    const results = q ? P.filter(p => (BR[p.b] + ' ' + p.n + ' ' + p.cat).toLowerCase().includes(q)).slice(0, 5).map(p => ({
-      brand: BR[p.b], name: p.n, price: this.priceLabel(p.price), src: this.picUrl(p), out: p.stock === 0,
-      addLabel: p.stock === 0 ? 'Habis' : s.flash[p.id] ? 'Ditambahkan' : '+ Keranjang', addAria: 'Tambah ' + BR[p.b] + ' ' + p.n + ' ke keranjang',
+    const results = q ? P.concat(this.LIVE).filter(p => (this.brandName(p) + ' ' + p.n + ' ' + p.cat).toLowerCase().includes(q)).slice(0, 5).map(p => ({
+      brand: this.brandName(p), name: p.n, price: this.priceLabel(p.price), src: this.picUrl(p), out: p.stock === 0,
+      addLabel: p.stock === 0 ? 'Habis' : s.flash[p.id] ? 'Ditambahkan' : '+ Keranjang', addAria: 'Tambah ' + this.brandName(p) + ' ' + p.n + ' ke keranjang',
       open: (e) => { e.preventDefault(); this.openQv(p.id); },
       add: (e) => { e.preventDefault(); if (p.stock !== 0) this.add(p.id); },
     })) : [];
@@ -1034,12 +1069,12 @@ class Component extends DCLogic {
     const cartIds = Object.keys(s.cart);
     const cartCount = cartIds.reduce((n, id) => n + s.cart[id], 0);
     const cartItems = cartIds.map(id => ({
-      name: BR[map[id].b] + ' ' + map[id].n, cat: map[id].cat, src: this.picUrl(map[id]), qty: s.cart[id], total: this.priceLabel(map[id].price * s.cart[id]),
+      name: (map[id].live ? '' : this.brandName(map[id]) + ' ') + map[id].n, cat: map[id].cat, src: this.picUrl(map[id]), qty: s.cart[id], total: this.priceLabel(map[id].price * s.cart[id]),
       inc: () => this.qty(id, 1), dec: () => this.qty(id, -1),
     }));
 
     const cat = s.cat || 'all', cList = this.catList(cat);
-    const navs = this.NAV.map(n => {
+    const navs = this.NAVS.map(n => {
       const on = cat === n[0];
       return { label: n[1], cur: on ? 'true' : 'false', go: (e) => this.goCat(n[0], e, true), pick: () => this.goCat(n[0]),
         color: on ? 'var(--hdr-fg,#ffffff)' : 'var(--hdr-dim,rgba(255,255,255,.8))', fw: on ? 600 : 500, line: on ? '#b8e102' : 'transparent',
@@ -1050,25 +1085,27 @@ class Component extends DCLogic {
     let qv = null;
     if (s.qv) {
       const p = map[s.qv], hd = this.HERO[p.id];
-      const imgs = [(this.pic(p) || [])[0], this.BP[p.b], this.CP[p.cat], '1497366811353-6870744d04b2'].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
-      const url = (id, w) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=75';
+      // Produk live: satu foto asli dari toko. Katalog contoh: stok Unsplash.
+      const imgs = p.img ? [p.img]
+        : [(this.pic(p) || [])[0], this.BP[p.b], this.CP[p.cat], '1497366811353-6870744d04b2'].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
+      const url = (id, w) => p.img ? id : 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=75';
       const gi = Math.min(s.qvImg, imgs.length - 1);
       qv = Object.assign(this.vm(p, cta), {
         img: url(imgs[gi], 1000), scale: s.qvZoom ? 1.8 : 1, cursor: s.qvZoom ? 'zoom-out' : 'zoom-in', zoomAria: s.qvZoom ? 'Perkecil foto' : 'Perbesar foto',
         toggleZoom: () => this.setState(st => ({ qvZoom: !st.qvZoom })),
         thumbs: imgs.map((id, i) => ({ src: url(id, 200), aria: 'Foto ' + (i + 1), line: i === gi ? '#133a53' : '#e3e8ec', pick: () => this.setState({ qvImg: i, qvZoom: false }) })),
-        specs: [['Brand', BR[p.b]], ['Kategori', p.cat], ['Solusi', this.TAG[p.cat]], ['Fitur utama', hd && hd.length > 3 ? hd.slice(1, 4).join(' · ') : null], ['SKU', p.id.toUpperCase()], ['Garansi', 'Garansi resmi distributor'], ['Dokumen', 'Faktur Pajak & quotation tersedia']].filter(r => r[1]).map(r => ({ k: r[0], v: r[1] })),
+        specs: [['Brand', this.brandName(p)], ['Kategori', p.cat], ['Solusi', this.TAG[p.cat]], ['Fitur utama', hd && hd.length > 3 ? hd.slice(1, 4).join(' · ') : null], ['SKU', p.sku || p.id.toUpperCase()], ['Stok', p.live ? p.stock + ' unit' : null], ['Garansi', 'Garansi resmi distributor'], ['Dokumen', 'Faktur Pajak & quotation tersedia']].filter(r => r[1]).map(r => ({ k: r[0], v: r[1] })),
         qty: s.qvQty, inc: () => this.setState(st => ({ qvQty: Math.min(99, st.qvQty + 1) })), dec: () => this.setState(st => ({ qvQty: Math.max(1, st.qvQty - 1) })),
         addQ: () => this.add(p.id, false, this.state.qvQty),
         wa: this.wa(this.callMode
-          ? 'Halo Effori, saya ingin meminta penawaran harga untuk ' + BR[p.b] + ' ' + p.n + '.'
-          : 'Halo Effori, saya ingin menanyakan ' + BR[p.b] + ' ' + p.n + ' (' + this.rp(p.price) + ').'),
+          ? 'Halo Effori, saya ingin meminta penawaran harga untuk ' + this.vm(p, cta).name + '.'
+          : 'Halo Effori, saya ingin menanyakan ' + this.vm(p, cta).name + ' (' + this.rp(p.price) + ').'),
       });
     }
 
     return {
       isPreview, searchRef: this.searchRef, catRef: this.catRef,
-      navs, catItems, catTitle: this.NAV.find(n => n[0] === cat)[2], catCount: cList.length, catMore: cList.length > s.catN,
+      navs, catItems, catTitle: (this.NAVS.find(n => n[0] === cat) || this.NAV[0])[2], catCount: cList.length, catMore: cList.length > s.catN,
       showMore: () => this.setState(st => ({ catN: st.catN + 8 })),
       waGeneral: this.wa('Halo Effori, saya ingin konsultasi pengadaan perangkat AV.'),
       toastOn: !!s.toast, toastName: s.toast ? s.toast.name : '',

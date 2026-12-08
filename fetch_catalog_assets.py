@@ -684,6 +684,12 @@ def read_catalog(excel_path: str) -> list[dict]:
             "brand": brand,
             "category": detect_category(name_full),
             "reference": reference,
+            # SKU internal: PrestaShop mencocokkan baris impor lewat kolom
+            # Reference. Kalau dibiarkan kosong, SEMUA baris tanpa part number
+            # dianggap produk yang sama dan saling menimpa -- itu yang membuat
+            # 18 baris menyusut jadi 1 produk di impor pertama. Jangan petakan
+            # kolom `reference` ke Reference; petakan `sku`.
+            "sku": reference or f"EFF-{i:03d}",
             "stock_status": stock_status(qty),
             "stock_qty": qty,
             "price": "Call",
@@ -709,7 +715,8 @@ EXPORT_FIELDS = [
     "product_name_full",   # nama asli dari Excel (referensi, bukan untuk impor)
     "brand",
     "category",            # NAMA TEKS - jangan petakan kolom angka ke Category
-    "reference",
+    "reference",          # part number principal; boleh kosong
+    "sku",                # PETAKAN INI ke kolom Reference PrestaShop
     "stock_status",
     "stock_qty",
     "price",

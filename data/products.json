@@ -1,0 +1,1464 @@
+{
+  "generated_at": "2026-12-08T13:14:04+0700",
+  "source": "https://shop.effori.co.id/api/products",
+  "count": 62,
+  "products": [
+    {
+      "id": 1,
+      "name": "Hummingbird printed t-shirt",
+      "link_rewrite": "hummingbird-printed-t-shirt",
+      "reference": "demo_1",
+      "active": true,
+      "category_default": "Men",
+      "categories": [
+        "Clothes",
+        "Men"
+      ],
+      "price": "23.90",
+      "price_raw": "23.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Regular fit, round neckline, short sleeves. Made of extra long staple pima cotton. </p>\r\n<p></p>",
+      "product_url": "https://shop.effori.co.id/1-hummingbird-printed-t-shirt.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/1.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/1-home_default/hummingbird-printed-t-shirt.jpg",
+      "image_ids": [
+        "1",
+        "2"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 2,
+      "name": "Hummingbird printed sweater",
+      "link_rewrite": "brown-bear-printed-sweater",
+      "reference": "demo_3",
+      "active": true,
+      "category_default": "Women",
+      "categories": [
+        "Clothes",
+        "Women"
+      ],
+      "price": "35.90",
+      "price_raw": "35.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Regular fit, round neckline, long sleeves. 100% cotton, brushed inner side for extra comfort. </p>",
+      "product_url": "https://shop.effori.co.id/2-brown-bear-printed-sweater.html",
+      "image_url": "https://shop.effori.co.id/img/p/2/1/21.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/21-home_default/brown-bear-printed-sweater.jpg",
+      "image_ids": [
+        "21"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 3,
+      "name": "The best is yet to come' Framed poster",
+      "link_rewrite": "the-best-is-yet-to-come-framed-poster",
+      "reference": "demo_6",
+      "active": true,
+      "category_default": "Art",
+      "categories": [
+        "Art"
+      ],
+      "price": "29.00",
+      "price_raw": "29.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Printed on rigid matt paper and smooth surface.</p>",
+      "product_url": "https://shop.effori.co.id/3-the-best-is-yet-to-come-framed-poster.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/3.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/3-home_default/the-best-is-yet-to-come-framed-poster.jpg",
+      "image_ids": [
+        "3"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 4,
+      "name": "The adventure begins Framed poster",
+      "link_rewrite": "the-adventure-begins-framed-poster",
+      "reference": "demo_5",
+      "active": true,
+      "category_default": "Art",
+      "categories": [
+        "Art"
+      ],
+      "price": "29.00",
+      "price_raw": "29.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Printed on rigid matt finish and smooth surface.</p>",
+      "product_url": "https://shop.effori.co.id/4-the-adventure-begins-framed-poster.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/4.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/4-home_default/the-adventure-begins-framed-poster.jpg",
+      "image_ids": [
+        "4"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 5,
+      "name": "Today is a good day Framed poster",
+      "link_rewrite": "today-is-a-good-day-framed-poster",
+      "reference": "demo_7",
+      "active": true,
+      "category_default": "Art",
+      "categories": [
+        "Art"
+      ],
+      "price": "29.00",
+      "price_raw": "29.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Printed on rigid paper with matt finish and smooth surface.</p>",
+      "product_url": "https://shop.effori.co.id/5-today-is-a-good-day-framed-poster.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/5.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/5-home_default/today-is-a-good-day-framed-poster.jpg",
+      "image_ids": [
+        "5"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 6,
+      "name": "Mug The best is yet to come",
+      "link_rewrite": "mug-the-best-is-yet-to-come",
+      "reference": "demo_11",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "11.90",
+      "price_raw": "11.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>White Ceramic Mug, 325ml.</p>",
+      "product_url": "https://shop.effori.co.id/6-mug-the-best-is-yet-to-come.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/6.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/6-home_default/mug-the-best-is-yet-to-come.jpg",
+      "image_ids": [
+        "6"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 7,
+      "name": "Mug The adventure begins",
+      "link_rewrite": "mug-the-adventure-begins",
+      "reference": "demo_12",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "11.90",
+      "price_raw": "11.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>White Ceramic Mug. 325ml</p>",
+      "product_url": "https://shop.effori.co.id/7-mug-the-adventure-begins.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/7.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/7-home_default/mug-the-adventure-begins.jpg",
+      "image_ids": [
+        "7"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 8,
+      "name": "Mug Today is a good day",
+      "link_rewrite": "mug-today-is-a-good-day",
+      "reference": "demo_13",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "11.90",
+      "price_raw": "11.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>White Ceramic Mug. 325ml</p>",
+      "product_url": "https://shop.effori.co.id/8-mug-today-is-a-good-day.html",
+      "image_url": "https://shop.effori.co.id/img/p/8/8.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/8-home_default/mug-today-is-a-good-day.jpg",
+      "image_ids": [
+        "8"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 9,
+      "name": "Mountain fox cushion",
+      "link_rewrite": "mountain-fox-cushion",
+      "reference": "demo_15",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "18.90",
+      "price_raw": "18.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Cushion with removable cover and invisible zip on the back. 32x32cm</p>",
+      "product_url": "https://shop.effori.co.id/9-mountain-fox-cushion.html",
+      "image_url": "https://shop.effori.co.id/img/p/9/9.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/9-home_default/mountain-fox-cushion.jpg",
+      "image_ids": [
+        "9",
+        "10"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 10,
+      "name": "Brown bear cushion",
+      "link_rewrite": "brown-bear-cushion",
+      "reference": "demo_16",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "18.90",
+      "price_raw": "18.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Cushion with removable cover and invisible zip on the back. 32x32cm</p>",
+      "product_url": "https://shop.effori.co.id/10-brown-bear-cushion.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/1/11.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/11-home_default/brown-bear-cushion.jpg",
+      "image_ids": [
+        "11",
+        "12"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 11,
+      "name": "Hummingbird cushion",
+      "link_rewrite": "hummingbird-cushion",
+      "reference": "demo_17",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "18.90",
+      "price_raw": "18.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Cushion with removable cover and invisible zip on the back. 32x32cm</p>",
+      "product_url": "https://shop.effori.co.id/11-hummingbird-cushion.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/3/13.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/13-home_default/hummingbird-cushion.jpg",
+      "image_ids": [
+        "13",
+        "14"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 12,
+      "name": "Mountain fox - Vector graphics",
+      "link_rewrite": "mountain-fox-vector-graphics",
+      "reference": "demo_18",
+      "active": true,
+      "category_default": "Art",
+      "categories": [
+        "Art"
+      ],
+      "price": "9.00",
+      "price_raw": "9.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Vector graphic, format: svg. Download for personal, private and non-commercial use.</p>",
+      "product_url": "https://shop.effori.co.id/12-mountain-fox-vector-graphics.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/5/15.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/15-home_default/mountain-fox-vector-graphics.jpg",
+      "image_ids": [
+        "15"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 13,
+      "name": "Brown bear - Vector graphics",
+      "link_rewrite": "brown-bear-vector-graphics",
+      "reference": "demo_19",
+      "active": true,
+      "category_default": "Art",
+      "categories": [
+        "Art"
+      ],
+      "price": "9.00",
+      "price_raw": "9.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Vector graphic, format: svg. Download for personal, private and non-commercial use.</p>",
+      "product_url": "https://shop.effori.co.id/13-brown-bear-vector-graphics.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/6/16.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/16-home_default/brown-bear-vector-graphics.jpg",
+      "image_ids": [
+        "16"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 14,
+      "name": "Hummingbird - Vector graphics",
+      "link_rewrite": "hummingbird-vector-graphics",
+      "reference": "demo_20",
+      "active": true,
+      "category_default": "Art",
+      "categories": [
+        "Art"
+      ],
+      "price": "9.00",
+      "price_raw": "9.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Vector graphic, format: svg. Download for personal, private and non-commercial use.</p>",
+      "product_url": "https://shop.effori.co.id/14-hummingbird-vector-graphics.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/7/17.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/17-home_default/hummingbird-vector-graphics.jpg",
+      "image_ids": [
+        "17"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 15,
+      "name": "Pack Mug + Framed poster",
+      "link_rewrite": "pack-mug-framed-poster",
+      "reference": "demo_21",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories",
+        "Art"
+      ],
+      "price": "35.00",
+      "price_raw": "35.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>Mug The Adventure Begins + Framed poster Today is a good day 40x60cm </p>",
+      "product_url": "https://shop.effori.co.id/15-pack-mug-framed-poster.html",
+      "image_url": "https://shop.effori.co.id/img/p/2/3/23.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/23-home_default/pack-mug-framed-poster.jpg",
+      "image_ids": [
+        "23"
+      ],
+      "manufacturer_id": null
+    },
+    {
+      "id": 16,
+      "name": "Mountain fox notebook",
+      "link_rewrite": "mountain-fox-notebook",
+      "reference": "demo_8",
+      "active": true,
+      "category_default": "Stationery",
+      "categories": [
+        "Accessories",
+        "Stationery"
+      ],
+      "price": "12.90",
+      "price_raw": "12.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>120 sheets notebook with hard cover made of recycled cardboard. 16x22cm</p>",
+      "product_url": "https://shop.effori.co.id/16-mountain-fox-notebook.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/8/18.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/18-home_default/mountain-fox-notebook.jpg",
+      "image_ids": [
+        "18"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 17,
+      "name": "Brown bear notebook",
+      "link_rewrite": "brown-bear-notebook",
+      "reference": "demo_9",
+      "active": true,
+      "category_default": "Stationery",
+      "categories": [
+        "Accessories",
+        "Stationery"
+      ],
+      "price": "12.90",
+      "price_raw": "12.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>120 sheets notebook with hard cover made of recycled cardboard. 16x22cm</p>",
+      "product_url": "https://shop.effori.co.id/17-brown-bear-notebook.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/9/19.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/19-home_default/brown-bear-notebook.jpg",
+      "image_ids": [
+        "19"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 18,
+      "name": "Hummingbird notebook",
+      "link_rewrite": "hummingbird-notebook",
+      "reference": "demo_10",
+      "active": true,
+      "category_default": "Stationery",
+      "categories": [
+        "Accessories",
+        "Stationery"
+      ],
+      "price": "12.90",
+      "price_raw": "12.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>120 sheets notebook with hard cover made of recycled cardboard. 16x22cm</p>",
+      "product_url": "https://shop.effori.co.id/18-hummingbird-notebook.html",
+      "image_url": "https://shop.effori.co.id/img/p/2/0/20.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/20-home_default/hummingbird-notebook.jpg",
+      "image_ids": [
+        "20"
+      ],
+      "manufacturer_id": "2"
+    },
+    {
+      "id": 19,
+      "name": "Customizable mug",
+      "link_rewrite": "customizable-mug",
+      "reference": "demo_14",
+      "active": true,
+      "category_default": "Home Accessories",
+      "categories": [
+        "Accessories",
+        "Home Accessories"
+      ],
+      "price": "13.90",
+      "price_raw": "13.900000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "<p>White Ceramic Mug. 325ml</p>",
+      "product_url": "https://shop.effori.co.id/19-customizable-mug.html",
+      "image_url": "https://shop.effori.co.id/img/p/2/2/22.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/22-home_default/customizable-mug.jpg",
+      "image_ids": [
+        "22"
+      ],
+      "manufacturer_id": "1"
+    },
+    {
+      "id": 20,
+      "name": "Yealink RoomCast Wireless Presentation System (RoomCast)",
+      "link_rewrite": "yealink-roomcast-wireless-presentation-system-roomcast",
+      "reference": "",
+      "active": true,
+      "category_default": "Presentasi Nirkabel",
+      "categories": [
+        "Presentasi Nirkabel"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/20-yealink-roomcast-wireless-presentation-system-roomcast.html",
+      "image_url": "https://shop.effori.co.id/img/p/2/4/24.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/24-home_default/yealink-roomcast-wireless-presentation-system-roomcast.jpg",
+      "image_ids": [
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "34",
+        "43",
+        "44",
+        "49",
+        "50",
+        "66",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "80",
+        "81"
+      ],
+      "manufacturer_id": "33"
+    },
+    {
+      "id": 21,
+      "name": "Apple USB-C Charge Cable (2m) (MLL82ZM/A)",
+      "link_rewrite": "apple-usb-c-charge-cable-2m-mll82zm-a",
+      "reference": "MLL82ZM/A",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/21-apple-usb-c-charge-cable-2m-mll82zm-a.html",
+      "image_url": "https://shop.effori.co.id/img/p/2/9/29.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/29-home_default/apple-usb-c-charge-cable-2m-mll82zm-a.jpg",
+      "image_ids": [
+        "29"
+      ],
+      "manufacturer_id": "4"
+    },
+    {
+      "id": 22,
+      "name": "Apple M2 Pro Mac Mini 16Gb/512Gb SSD (A2816)",
+      "link_rewrite": "apple-m2-pro-mac-mini-16gb-512gb-ssd-a2816",
+      "reference": "A2816",
+      "active": true,
+      "category_default": "Komputer & Aksesori",
+      "categories": [
+        "Komputer & Aksesori"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/22-apple-m2-pro-mac-mini-16gb-512gb-ssd-a2816.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/0/30.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/30-home_default/apple-m2-pro-mac-mini-16gb-512gb-ssd-a2816.jpg",
+      "image_ids": [
+        "30"
+      ],
+      "manufacturer_id": "4"
+    },
+    {
+      "id": 23,
+      "name": "Apple Mac Mini/8C CPU/10C GPU/16GB/512GB/1GbE/CAF (A2686)",
+      "link_rewrite": "apple-mac-mini-8c-cpu-10c-gpu-16gb-512gb-1gbe-caf-a2686",
+      "reference": "A2686",
+      "active": true,
+      "category_default": "Komputer & Aksesori",
+      "categories": [
+        "Komputer & Aksesori"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/23-apple-mac-mini-8c-cpu-10c-gpu-16gb-512gb-1gbe-caf-a2686.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/1/31.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/31-home_default/apple-mac-mini-8c-cpu-10c-gpu-16gb-512gb-1gbe-caf-a2686.jpg",
+      "image_ids": [
+        "31"
+      ],
+      "manufacturer_id": "4"
+    },
+    {
+      "id": 24,
+      "name": "Aten 4-Port 4K HDMI Splitter (VS184A-AT-G)",
+      "link_rewrite": "aten-4-port-4k-hdmi-splitter-vs184a-at-g",
+      "reference": "VS184A-AT-G",
+      "active": true,
+      "category_default": "Switcher & Extender",
+      "categories": [
+        "Switcher & Extender"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/24-aten-4-port-4k-hdmi-splitter-vs184a-at-g.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/2/32.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/32-home_default/aten-4-port-4k-hdmi-splitter-vs184a-at-g.jpg",
+      "image_ids": [
+        "32"
+      ],
+      "manufacturer_id": "5"
+    },
+    {
+      "id": 25,
+      "name": "Aten USB VGA KVM Extender with Audio, RS-232 and Deskew (300m) (CE770-AT-G)",
+      "link_rewrite": "aten-usb-vga-kvm-extender-with-audio-rs-232-and-deskew-300m-ce770-at-g",
+      "reference": "CE770-AT-G",
+      "active": true,
+      "category_default": "Switcher & Extender",
+      "categories": [
+        "Switcher & Extender"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/25-aten-usb-vga-kvm-extender-with-audio-rs-232-and-deskew-300m-ce770-at-g.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/3/33.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/33-home_default/aten-usb-vga-kvm-extender-with-audio-rs-232-and-deskew-300m-ce770-at-g.jpg",
+      "image_ids": [
+        "33"
+      ],
+      "manufacturer_id": "5"
+    },
+    {
+      "id": 26,
+      "name": "Belyst HDMI 1.4 Cable (5M) (BLCH-5)",
+      "link_rewrite": "belyst-hdmi-1-4-cable-5m-blch-5",
+      "reference": "BLCH-5",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/26-belyst-hdmi-1-4-cable-5m-blch-5.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/5/35.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/35-home_default/belyst-hdmi-1-4-cable-5m-blch-5.jpg",
+      "image_ids": [
+        "35"
+      ],
+      "manufacturer_id": "7"
+    },
+    {
+      "id": 27,
+      "name": "Bluestream 10Gb USB 3.2 Gen 2 Switch (SW12USB)",
+      "link_rewrite": "bluestream-10gb-usb-3-2-gen-2-switch-sw12usb",
+      "reference": "SW12USB",
+      "active": true,
+      "category_default": "Switcher & Extender",
+      "categories": [
+        "Switcher & Extender"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/27-bluestream-10gb-usb-3-2-gen-2-switch-sw12usb.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/6/36.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/36-home_default/bluestream-10gb-usb-3-2-gen-2-switch-sw12usb.jpg",
+      "image_ids": [
+        "36"
+      ],
+      "manufacturer_id": "8"
+    },
+    {
+      "id": 28,
+      "name": "B-Tech Universal Flat Screen Wall Mount with Tilt (BT8432)",
+      "link_rewrite": "b-tech-universal-flat-screen-wall-mount-with-tilt-bt8432",
+      "reference": "BT8432",
+      "active": true,
+      "category_default": "Mounting & Bracket",
+      "categories": [
+        "Mounting & Bracket"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/28-b-tech-universal-flat-screen-wall-mount-with-tilt-bt8432.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/7/37.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/37-home_default/b-tech-universal-flat-screen-wall-mount-with-tilt-bt8432.jpg",
+      "image_ids": [
+        "37"
+      ],
+      "manufacturer_id": "9"
+    },
+    {
+      "id": 29,
+      "name": "Clockaudio Wireless Bodypack Microphone (CW7001)",
+      "link_rewrite": "clockaudio-wireless-bodypack-microphone-cw7001",
+      "reference": "CW7001",
+      "active": true,
+      "category_default": "Mikrofon",
+      "categories": [
+        "Mikrofon"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/29-clockaudio-wireless-bodypack-microphone-cw7001.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/8/38.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/38-home_default/clockaudio-wireless-bodypack-microphone-cw7001.jpg",
+      "image_ids": [
+        "38"
+      ],
+      "manufacturer_id": "10"
+    },
+    {
+      "id": 30,
+      "name": "Crestron 10.1 in. Wireless Touch Screen (TST-1080)",
+      "link_rewrite": "crestron-10-1-in-wireless-touch-screen-tst-1080",
+      "reference": "TST-1080",
+      "active": true,
+      "category_default": "Touch Panel & Kontrol",
+      "categories": [
+        "Touch Panel & Kontrol"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/30-crestron-10-1-in-wireless-touch-screen-tst-1080.html",
+      "image_url": "https://shop.effori.co.id/img/p/3/9/39.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/39-home_default/crestron-10-1-in-wireless-touch-screen-tst-1080.jpg",
+      "image_ids": [
+        "39"
+      ],
+      "manufacturer_id": "11"
+    },
+    {
+      "id": 31,
+      "name": "Crestron DM Lite – HDMI® over CATx Receiver, Surface Mount (HD-RX-101-C-E)",
+      "link_rewrite": "crestron-dm-lite-hdmi-over-catx-receiver-surface-mount-hd-rx-101-c-e",
+      "reference": "HD-RX-101-C-E",
+      "active": true,
+      "category_default": "Switcher & Extender",
+      "categories": [
+        "Switcher & Extender"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/31-crestron-dm-lite-hdmi-over-catx-receiver-surface-mount-hd-rx-101-c-e.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/0/40.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/40-home_default/crestron-dm-lite-hdmi-over-catx-receiver-surface-mount-hd-rx-101-c-e.jpg",
+      "image_ids": [
+        "40"
+      ],
+      "manufacturer_id": "11"
+    },
+    {
+      "id": 32,
+      "name": "Crestron DM Lite® Transmitter for HDMI® Signal Extension over CATx Cable (HD-TX-101-C-E)",
+      "link_rewrite": "crestron-dm-lite-transmitter-for-hdmi-signal-extension-over-catx-cable-hd-tx-101-c-e",
+      "reference": "HD-TX-101-C-E",
+      "active": true,
+      "category_default": "Switcher & Extender",
+      "categories": [
+        "Switcher & Extender"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/32-crestron-dm-lite-transmitter-for-hdmi-signal-extension-over-catx-cable-hd-tx-101-c-e.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/1/41.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/41-home_default/crestron-dm-lite-transmitter-for-hdmi-signal-extension-over-catx-cable-hd-tx-101-c-e.jpg",
+      "image_ids": [
+        "41"
+      ],
+      "manufacturer_id": "11"
+    },
+    {
+      "id": 33,
+      "name": "Crestron Wired Ethernet Module with 2 COM Ports (CEN-IO-COM-102)",
+      "link_rewrite": "crestron-wired-ethernet-module-with-2-com-ports-cen-io-com-102",
+      "reference": "CEN-IO-COM-102",
+      "active": true,
+      "category_default": "Jaringan & Switch",
+      "categories": [
+        "Jaringan & Switch"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/33-crestron-wired-ethernet-module-with-2-com-ports-cen-io-com-102.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/2/42.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/42-home_default/crestron-wired-ethernet-module-with-2-com-ports-cen-io-com-102.jpg",
+      "image_ids": [
+        "42"
+      ],
+      "manufacturer_id": "11"
+    },
+    {
+      "id": 34,
+      "name": "Elmo Visual Presenter (OX-1)",
+      "link_rewrite": "elmo-visual-presenter-ox-1",
+      "reference": "OX-1",
+      "active": true,
+      "category_default": "Visual Presenter",
+      "categories": [
+        "Visual Presenter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/34-elmo-visual-presenter-ox-1.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/5/45.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/45-home_default/elmo-visual-presenter-ox-1.jpg",
+      "image_ids": [
+        "45"
+      ],
+      "manufacturer_id": "13"
+    },
+    {
+      "id": 35,
+      "name": "Extron LockIt Cable Adapter Tether (101-021-10)",
+      "link_rewrite": "extron-lockit-cable-adapter-tether-101-021-10",
+      "reference": "101-021-10",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/35-extron-lockit-cable-adapter-tether-101-021-10.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/6/46.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/46-home_default/extron-lockit-cable-adapter-tether-101-021-10.jpg",
+      "image_ids": [
+        "46"
+      ],
+      "manufacturer_id": "14"
+    },
+    {
+      "id": 36,
+      "name": "Extron USBC/6 - USB-C Cable, 6' (1.8 m) (26-715-06)",
+      "link_rewrite": "extron-usbc-6-usb-c-cable-6-1-8-m-26-715-06",
+      "reference": "26-715-06",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/36-extron-usbc-6-usb-c-cable-6-1-8-m-26-715-06.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/7/47.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/47-home_default/extron-usbc-6-usb-c-cable-6-1-8-m-26-715-06.jpg",
+      "image_ids": [
+        "47"
+      ],
+      "manufacturer_id": "14"
+    },
+    {
+      "id": 37,
+      "name": "Extron USBC Pro 8K/12 USB-C 8K Video Cable-12' (3.6 m) (26-748-12)",
+      "link_rewrite": "extron-usbc-pro-8k-12-usb-c-8k-video-cable-12-3-6-m-26-748-12",
+      "reference": "26-748-12",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/37-extron-usbc-pro-8k-12-usb-c-8k-video-cable-12-3-6-m-26-748-12.html",
+      "image_url": "https://shop.effori.co.id/img/p/4/8/48.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/48-home_default/extron-usbc-pro-8k-12-usb-c-8k-video-cable-12-3-6-m-26-748-12.jpg",
+      "image_ids": [
+        "48"
+      ],
+      "manufacturer_id": "14"
+    },
+    {
+      "id": 38,
+      "name": "Jabra PanaCast 50 EMEA, Black (8200-231)",
+      "link_rewrite": "jabra-panacast-50-emea-black-8200-231",
+      "reference": "8200-231",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/38-jabra-panacast-50-emea-black-8200-231.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/1/51.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/51-home_default/jabra-panacast-50-emea-black-8200-231.jpg",
+      "image_ids": [
+        "51"
+      ],
+      "manufacturer_id": "17"
+    },
+    {
+      "id": 39,
+      "name": "Jabra PanaCast 50, Table Stand Black (14207-70)",
+      "link_rewrite": "jabra-panacast-50-table-stand-black-14207-70",
+      "reference": "14207-70",
+      "active": true,
+      "category_default": "Mounting & Bracket",
+      "categories": [
+        "Mounting & Bracket"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/39-jabra-panacast-50-table-stand-black-14207-70.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/2/52.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/52-home_default/jabra-panacast-50-table-stand-black-14207-70.jpg",
+      "image_ids": [
+        "52"
+      ],
+      "manufacturer_id": "17"
+    },
+    {
+      "id": 40,
+      "name": "Jabra Panacast 50 Screen Mount (14207-72)",
+      "link_rewrite": "jabra-panacast-50-screen-mount-14207-72",
+      "reference": "14207-72",
+      "active": true,
+      "category_default": "Mounting & Bracket",
+      "categories": [
+        "Mounting & Bracket"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/40-jabra-panacast-50-screen-mount-14207-72.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/3/53.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/53-home_default/jabra-panacast-50-screen-mount-14207-72.jpg",
+      "image_ids": [
+        "53"
+      ],
+      "manufacturer_id": "17"
+    },
+    {
+      "id": 41,
+      "name": "Jabra Remote, PanaCast 50 Black (8220-209)",
+      "link_rewrite": "jabra-remote-panacast-50-black-8220-209",
+      "reference": "8220-209",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/41-jabra-remote-panacast-50-black-8220-209.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/4/54.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/54-home_default/jabra-remote-panacast-50-black-8220-209.jpg",
+      "image_ids": [
+        "54"
+      ],
+      "manufacturer_id": "17"
+    },
+    {
+      "id": 42,
+      "name": "Kramer DisplayPort (M) to HDMI (M) Cable 0.90m (C-DPM/HM-3)",
+      "link_rewrite": "kramer-displayport-m-to-hdmi-m-cable-0-90m-c-dpm-hm-3",
+      "reference": "C-DPM/HM-3",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/42-kramer-displayport-m-to-hdmi-m-cable-0-90m-c-dpm-hm-3.html",
+      "image_url": null,
+      "image_url_friendly": null,
+      "image_ids": [],
+      "manufacturer_id": "18"
+    },
+    {
+      "id": 43,
+      "name": "Kramer High Speed HDMITM Cable with Ethernet 7.60m (C-HM/HM/PRO-25)",
+      "link_rewrite": "kramer-high-speed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-pro-25",
+      "reference": "C-HM/HM/PRO-25",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/43-kramer-high-speed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-pro-25.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/5/55.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/55-home_default/kramer-high-speed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-pro-25.jpg",
+      "image_ids": [
+        "55"
+      ],
+      "manufacturer_id": "18"
+    },
+    {
+      "id": 44,
+      "name": "Kramer High–Speed HDMITM Cable with Ethernet 4.60m (C-HM/HM/ETH-15)",
+      "link_rewrite": "kramer-highspeed-hdmitm-cable-with-ethernet-4-60m-c-hm-hm-eth-15",
+      "reference": "C-HM/HM/ETH-15",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/44-kramer-highspeed-hdmitm-cable-with-ethernet-4-60m-c-hm-hm-eth-15.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/6/56.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/56-home_default/kramer-highspeed-hdmitm-cable-with-ethernet-4-60m-c-hm-hm-eth-15.jpg",
+      "image_ids": [
+        "56"
+      ],
+      "manufacturer_id": "18"
+    },
+    {
+      "id": 45,
+      "name": "Kramer High–Speed HDMITM Cable with Ethernet 7.60m (C-HM/HM/ETH-25)",
+      "link_rewrite": "kramer-highspeed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-eth-25",
+      "reference": "C-HM/HM/ETH-25",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/45-kramer-highspeed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-eth-25.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/7/57.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/57-home_default/kramer-highspeed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-eth-25.jpg",
+      "image_ids": [
+        "57"
+      ],
+      "manufacturer_id": "18"
+    },
+    {
+      "id": 46,
+      "name": "Kramer Included adapters: USB type–C (M) to HDMI (F), DisplayPort (M) to HDMI (F), Mini DisplayPort (M) to HDMI (F) (AD-RING-6)",
+      "link_rewrite": "kramer-included-adapters-usb-typec-m-to-hdmi-f-displayport-m-to-hdmi-f-mini-displayport-m-to-hdmi-f-ad-ring-6",
+      "reference": "AD-RING-6",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/46-kramer-included-adapters-usb-typec-m-to-hdmi-f-displayport-m-to-hdmi-f-mini-displayport-m-to-hdmi-f-ad-ring-6.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/8/58.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/58-home_default/kramer-included-adapters-usb-typec-m-to-hdmi-f-displayport-m-to-hdmi-f-mini-displayport-m-to-hdmi-f-ad-ring-6.jpg",
+      "image_ids": [
+        "58"
+      ],
+      "manufacturer_id": "18"
+    },
+    {
+      "id": 47,
+      "name": "LG Monitor Signage 43 Inch (43SM5KE-B)",
+      "link_rewrite": "lg-monitor-signage-43-inch-43sm5ke-b",
+      "reference": "43SM5KE-B",
+      "active": true,
+      "category_default": "Monitor & Signage",
+      "categories": [
+        "Monitor & Signage"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/47-lg-monitor-signage-43-inch-43sm5ke-b.html",
+      "image_url": "https://shop.effori.co.id/img/p/5/9/59.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/59-home_default/lg-monitor-signage-43-inch-43sm5ke-b.jpg",
+      "image_ids": [
+        "59"
+      ],
+      "manufacturer_id": "19"
+    },
+    {
+      "id": 48,
+      "name": "Lindy 0.5m USB 2.0 Type C to B Cable, Anthra Line (36940)",
+      "link_rewrite": "lindy-0-5m-usb-2-0-type-c-to-b-cable-anthra-line-36940",
+      "reference": "36940",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/48-lindy-0-5m-usb-2-0-type-c-to-b-cable-anthra-line-36940.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/0/60.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/60-home_default/lindy-0-5m-usb-2-0-type-c-to-b-cable-anthra-line-36940.jpg",
+      "image_ids": [
+        "60"
+      ],
+      "manufacturer_id": "20"
+    },
+    {
+      "id": 49,
+      "name": "Lindy Cat.6 HDMI 18G & IR Extender with POE and Loop out 70m (38169_b)",
+      "link_rewrite": "lindy-cat-6-hdmi-18g-ir-extender-with-poe-and-loop-out-70m-38169-b",
+      "reference": "38169_b",
+      "active": true,
+      "category_default": "Switcher & Extender",
+      "categories": [
+        "Switcher & Extender"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/49-lindy-cat-6-hdmi-18g-ir-extender-with-poe-and-loop-out-70m-38169-b.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/1/61.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/61-home_default/lindy-cat-6-hdmi-18g-ir-extender-with-poe-and-loop-out-70m-38169-b.jpg",
+      "image_ids": [
+        "61"
+      ],
+      "manufacturer_id": "20"
+    },
+    {
+      "id": 50,
+      "name": "Lindy DST-Mix Duo, USB-C Laptop/MacBook Mini Docking Station with Dual Display (4K) & 100W (43360)",
+      "link_rewrite": "lindy-dst-mix-duo-usb-c-laptop-macbook-mini-docking-station-with-dual-display-4k-100w-43360",
+      "reference": "43360",
+      "active": true,
+      "category_default": "Docking & Hub",
+      "categories": [
+        "Docking & Hub"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/50-lindy-dst-mix-duo-usb-c-laptop-macbook-mini-docking-station-with-dual-display-4k-100w-43360.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/2/62.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/62-home_default/lindy-dst-mix-duo-usb-c-laptop-macbook-mini-docking-station-with-dual-display-4k-100w-43360.jpg",
+      "image_ids": [
+        "62"
+      ],
+      "manufacturer_id": "20"
+    },
+    {
+      "id": 51,
+      "name": "Lindy DisplayPort 1.2/M to HDMI A/F 4K/60 Adapter, Active (41068)",
+      "link_rewrite": "lindy-displayport-1-2-m-to-hdmi-a-f-4k-60-adapter-active-41068",
+      "reference": "41068",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/51-lindy-displayport-1-2-m-to-hdmi-a-f-4k-60-adapter-active-41068.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/3/63.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/63-home_default/lindy-displayport-1-2-m-to-hdmi-a-f-4k-60-adapter-active-41068.jpg",
+      "image_ids": [
+        "63"
+      ],
+      "manufacturer_id": "20"
+    },
+    {
+      "id": 52,
+      "name": "Lindy 3m USB 3.2 Type A to B Cable,5Gbps,Anthra Line (36743)",
+      "link_rewrite": "lindy-3m-usb-3-2-type-a-to-b-cable-5gbps-anthra-line-36743",
+      "reference": "36743",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/52-lindy-3m-usb-3-2-type-a-to-b-cable-5gbps-anthra-line-36743.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/4/64.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/64-home_default/lindy-3m-usb-3-2-type-a-to-b-cable-5gbps-anthra-line-36743.jpg",
+      "image_ids": [
+        "64"
+      ],
+      "manufacturer_id": "20"
+    },
+    {
+      "id": 53,
+      "name": "Lindy USB 2.0 Active Extension 5m (Slim) (42817)",
+      "link_rewrite": "lindy-usb-2-0-active-extension-5m-slim-42817",
+      "reference": "42817",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/53-lindy-usb-2-0-active-extension-5m-slim-42817.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/5/65.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/65-home_default/lindy-usb-2-0-active-extension-5m-slim-42817.jpg",
+      "image_ids": [
+        "65"
+      ],
+      "manufacturer_id": "20"
+    },
+    {
+      "id": 54,
+      "name": "Liberty DigitalLinx Universal HDMI Adapter Ring Kit (DL-AR2765)",
+      "link_rewrite": "liberty-digitallinx-universal-hdmi-adapter-ring-kit-dl-ar2765",
+      "reference": "DL-AR2765",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/54-liberty-digitallinx-universal-hdmi-adapter-ring-kit-dl-ar2765.html",
+      "image_url": "https://shop.effori.co.id/img/p/6/7/67.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/67-home_default/liberty-digitallinx-universal-hdmi-adapter-ring-kit-dl-ar2765.jpg",
+      "image_ids": [
+        "67"
+      ],
+      "manufacturer_id": "22"
+    },
+    {
+      "id": 55,
+      "name": "Poly Studio USB VESA Mount (875R9AA)",
+      "link_rewrite": "poly-studio-usb-vesa-mount-875r9aa",
+      "reference": "875R9AA",
+      "active": true,
+      "category_default": "Mounting & Bracket",
+      "categories": [
+        "Mounting & Bracket"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/55-poly-studio-usb-vesa-mount-875r9aa.html",
+      "image_url": null,
+      "image_url_friendly": null,
+      "image_ids": [],
+      "manufacturer_id": "27"
+    },
+    {
+      "id": 56,
+      "name": "Poly USB Cable for E70 Camera, 40m (2457-30757-040)",
+      "link_rewrite": "poly-usb-cable-for-e70-camera-40m-2457-30757-040",
+      "reference": "2457-30757-040",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/56-poly-usb-cable-for-e70-camera-40m-2457-30757-040.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/3/73.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/73-home_default/poly-usb-cable-for-e70-camera-40m-2457-30757-040.jpg",
+      "image_ids": [
+        "73"
+      ],
+      "manufacturer_id": "27"
+    },
+    {
+      "id": 57,
+      "name": "Poly Vesa mounting kit for Poly Studio P15 and Studio R30 (2215-69381-001)",
+      "link_rewrite": "poly-vesa-mounting-kit-for-poly-studio-p15-and-studio-r30-2215-69381-001",
+      "reference": "2215-69381-001",
+      "active": true,
+      "category_default": "Mounting & Bracket",
+      "categories": [
+        "Mounting & Bracket"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/57-poly-vesa-mounting-kit-for-poly-studio-p15-and-studio-r30-2215-69381-001.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/4/74.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/74-home_default/poly-vesa-mounting-kit-for-poly-studio-p15-and-studio-r30-2215-69381-001.jpg",
+      "image_ids": [
+        "74"
+      ],
+      "manufacturer_id": "27"
+    },
+    {
+      "id": 58,
+      "name": "Samsung Monitor 55\" UHD, 350nits, 16/7 (QB55R)",
+      "link_rewrite": "samsung-monitor-55-uhd-350nits-16-7-qb55r",
+      "reference": "QB55R",
+      "active": true,
+      "category_default": "Monitor & Signage",
+      "categories": [
+        "Monitor & Signage"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/58-samsung-monitor-55-uhd-350nits-16-7-qb55r.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/5/75.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/75-home_default/samsung-monitor-55-uhd-350nits-16-7-qb55r.jpg",
+      "image_ids": [
+        "75"
+      ],
+      "manufacturer_id": "28"
+    },
+    {
+      "id": 59,
+      "name": "Samsung UHD Signage Player Box (SBB-SS08NL1/XD)",
+      "link_rewrite": "samsung-uhd-signage-player-box-sbb-ss08nl1-xd",
+      "reference": "SBB-SS08NL1/XD",
+      "active": true,
+      "category_default": "Monitor & Signage",
+      "categories": [
+        "Monitor & Signage"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/59-samsung-uhd-signage-player-box-sbb-ss08nl1-xd.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/6/76.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/76-home_default/samsung-uhd-signage-player-box-sbb-ss08nl1-xd.jpg",
+      "image_ids": [
+        "76"
+      ],
+      "manufacturer_id": "28"
+    },
+    {
+      "id": 60,
+      "name": "Shure Wireless Combo System with PG58 Handheld and CVL Lavalier (BLX1288/P31)",
+      "link_rewrite": "shure-wireless-combo-system-with-pg58-handheld-and-cvl-lavalier-blx1288-p31",
+      "reference": "BLX1288/P31",
+      "active": true,
+      "category_default": "Mikrofon",
+      "categories": [
+        "Mikrofon"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/60-shure-wireless-combo-system-with-pg58-handheld-and-cvl-lavalier-blx1288-p31.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/7/77.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/77-home_default/shure-wireless-combo-system-with-pg58-handheld-and-cvl-lavalier-blx1288-p31.jpg",
+      "image_ids": [
+        "77"
+      ],
+      "manufacturer_id": "29"
+    },
+    {
+      "id": 61,
+      "name": "Sonance Invisible Series Speakers (IS6)",
+      "link_rewrite": "sonance-invisible-series-speakers-is6",
+      "reference": "IS6",
+      "active": true,
+      "category_default": "Speaker & Audio",
+      "categories": [
+        "Speaker & Audio"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/61-sonance-invisible-series-speakers-is6.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/8/78.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/78-home_default/sonance-invisible-series-speakers-is6.jpg",
+      "image_ids": [
+        "78"
+      ],
+      "manufacturer_id": "30"
+    },
+    {
+      "id": 62,
+      "name": "TP-Link 5-Port Gigabit Desktop Switch with 4-Port PoE+ (TL-SG1005P)",
+      "link_rewrite": "tp-link-5-port-gigabit-desktop-switch-with-4-port-poe-tl-sg1005p",
+      "reference": "TL-SG1005P",
+      "active": true,
+      "category_default": "Jaringan & Switch",
+      "categories": [
+        "Jaringan & Switch"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/62-tp-link-5-port-gigabit-desktop-switch-with-4-port-poe-tl-sg1005p.html",
+      "image_url": "https://shop.effori.co.id/img/p/7/9/79.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/79-home_default/tp-link-5-port-gigabit-desktop-switch-with-4-port-poe-tl-sg1005p.jpg",
+      "image_ids": [
+        "79"
+      ],
+      "manufacturer_id": "31"
+    }
+  ]
+}
