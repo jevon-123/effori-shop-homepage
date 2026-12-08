@@ -923,7 +923,7 @@ class Component extends DCLogic {
   }
   vm(p, cta) {
     const added = !!this.state.flash[p.id];
-    const out = p.stock === 0, pre = p.stock === 'pre', low = !out && !pre && p.stock <= 5;
+    const out = p.stock === 0, pre = p.stock === 'pre', low = !out && !pre && p.stock <= 10;
     const brand = this.brandName(p);
     // Nama produk live sudah memuat brandnya, jadi jangan diawali lagi.
     const full = p.live ? p.n : brand + ' ' + p.n;
@@ -933,7 +933,7 @@ class Component extends DCLogic {
       datasheetUrl: p.ds || '', hasDatasheet: !!p.ds,
       hasRating, rating: hasRating ? p.rating.toFixed(1) : '', reviews: hasRating ? p.reviews : '', desc: this.DESC[p.cat] || 'Perangkat Pro AV untuk integrasi sistem ruang rapat dan ruang kelas, bergaransi resmi distributor.', cta,
       out, avail: !out, added, notAdded: !added, addLabel: added ? 'Ditambahkan' : 'Add to Cart', cartLabel: added ? 'Ditambahkan' : '+ Keranjang', viewAria: 'Lihat detail ' + full,
-      stockText: out ? 'Stok habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Sisa ' + p.stock + ' unit' : 'Stok tersedia',
+      stockText: out ? 'Stok habis' : pre ? 'Pre-order · 2–3 minggu' : low ? 'Limited Stock' : 'Stock Available',
       stockColor: out ? '#5b6772' : pre ? '#133a53' : low ? 'oklch(0.5 0.12 70)' : 'oklch(0.5 0.12 155)',
       add: () => this.add(p.id), order: () => this.order(p.id), view: () => this.openQv(p.id),
       shopUrl: p.shopUrl || '', hasShopUrl: !!p.shopUrl,

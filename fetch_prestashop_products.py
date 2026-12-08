@@ -124,6 +124,8 @@ def img_friendly_url(shop_url: str, id_image: str | int,
 
 
 def stock_status(qty: int) -> str:
+    if qty == 0:
+        return "Out of Stock"
     return "Stock Available" if qty > STOCK_THRESHOLD else "Limited Stock"
 
 
