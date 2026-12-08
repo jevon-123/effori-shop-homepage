@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T13:14:04+0700",
+  "generated_at": "2026-12-08T14:32:08+0700",
   "source": "https://shop.effori.co.id/api/products",
-  "count": 62,
+  "count": 79,
   "products": [
     {
       "id": 1,
@@ -459,46 +459,6 @@
       "manufacturer_id": "1"
     },
     {
-      "id": 20,
-      "name": "Yealink RoomCast Wireless Presentation System (RoomCast)",
-      "link_rewrite": "yealink-roomcast-wireless-presentation-system-roomcast",
-      "reference": "",
-      "active": true,
-      "category_default": "Presentasi Nirkabel",
-      "categories": [
-        "Presentasi Nirkabel"
-      ],
-      "price": "Call",
-      "price_raw": "0.000000",
-      "stock_qty": 0,
-      "stock_status": "Limited Stock",
-      "description_short": "",
-      "product_url": "https://shop.effori.co.id/20-yealink-roomcast-wireless-presentation-system-roomcast.html",
-      "image_url": "https://shop.effori.co.id/img/p/2/4/24.jpg",
-      "image_url_friendly": "https://shop.effori.co.id/24-home_default/yealink-roomcast-wireless-presentation-system-roomcast.jpg",
-      "image_ids": [
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "34",
-        "43",
-        "44",
-        "49",
-        "50",
-        "66",
-        "68",
-        "69",
-        "70",
-        "71",
-        "72",
-        "80",
-        "81"
-      ],
-      "manufacturer_id": "33"
-    },
-    {
       "id": 21,
       "name": "Apple USB-C Charge Cable (2m) (MLL82ZM/A)",
       "link_rewrite": "apple-usb-c-charge-cable-2m-mll82zm-a",
@@ -517,7 +477,9 @@
       "image_url": "https://shop.effori.co.id/img/p/2/9/29.jpg",
       "image_url_friendly": "https://shop.effori.co.id/29-home_default/apple-usb-c-charge-cable-2m-mll82zm-a.jpg",
       "image_ids": [
-        "29"
+        "29",
+        "87",
+        "145"
       ],
       "manufacturer_id": "4"
     },
@@ -540,7 +502,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/0/30.jpg",
       "image_url_friendly": "https://shop.effori.co.id/30-home_default/apple-m2-pro-mac-mini-16gb-512gb-ssd-a2816.jpg",
       "image_ids": [
-        "30"
+        "30",
+        "88",
+        "146"
       ],
       "manufacturer_id": "4"
     },
@@ -563,7 +527,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/1/31.jpg",
       "image_url_friendly": "https://shop.effori.co.id/31-home_default/apple-mac-mini-8c-cpu-10c-gpu-16gb-512gb-1gbe-caf-a2686.jpg",
       "image_ids": [
-        "31"
+        "31",
+        "89",
+        "147"
       ],
       "manufacturer_id": "4"
     },
@@ -586,7 +552,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/2/32.jpg",
       "image_url_friendly": "https://shop.effori.co.id/32-home_default/aten-4-port-4k-hdmi-splitter-vs184a-at-g.jpg",
       "image_ids": [
-        "32"
+        "32",
+        "90",
+        "148"
       ],
       "manufacturer_id": "5"
     },
@@ -609,7 +577,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/3/33.jpg",
       "image_url_friendly": "https://shop.effori.co.id/33-home_default/aten-usb-vga-kvm-extender-with-audio-rs-232-and-deskew-300m-ce770-at-g.jpg",
       "image_ids": [
-        "33"
+        "33",
+        "91",
+        "149"
       ],
       "manufacturer_id": "5"
     },
@@ -632,7 +602,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/5/35.jpg",
       "image_url_friendly": "https://shop.effori.co.id/35-home_default/belyst-hdmi-1-4-cable-5m-blch-5.jpg",
       "image_ids": [
-        "35"
+        "35",
+        "93",
+        "151"
       ],
       "manufacturer_id": "7"
     },
@@ -655,7 +627,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/6/36.jpg",
       "image_url_friendly": "https://shop.effori.co.id/36-home_default/bluestream-10gb-usb-3-2-gen-2-switch-sw12usb.jpg",
       "image_ids": [
-        "36"
+        "36",
+        "94",
+        "152"
       ],
       "manufacturer_id": "8"
     },
@@ -678,7 +652,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/7/37.jpg",
       "image_url_friendly": "https://shop.effori.co.id/37-home_default/b-tech-universal-flat-screen-wall-mount-with-tilt-bt8432.jpg",
       "image_ids": [
-        "37"
+        "37",
+        "95",
+        "153"
       ],
       "manufacturer_id": "9"
     },
@@ -701,7 +677,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/8/38.jpg",
       "image_url_friendly": "https://shop.effori.co.id/38-home_default/clockaudio-wireless-bodypack-microphone-cw7001.jpg",
       "image_ids": [
-        "38"
+        "38",
+        "96",
+        "154"
       ],
       "manufacturer_id": "10"
     },
@@ -724,7 +702,9 @@
       "image_url": "https://shop.effori.co.id/img/p/3/9/39.jpg",
       "image_url_friendly": "https://shop.effori.co.id/39-home_default/crestron-10-1-in-wireless-touch-screen-tst-1080.jpg",
       "image_ids": [
-        "39"
+        "39",
+        "97",
+        "155"
       ],
       "manufacturer_id": "11"
     },
@@ -747,7 +727,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/0/40.jpg",
       "image_url_friendly": "https://shop.effori.co.id/40-home_default/crestron-dm-lite-hdmi-over-catx-receiver-surface-mount-hd-rx-101-c-e.jpg",
       "image_ids": [
-        "40"
+        "40",
+        "98",
+        "156"
       ],
       "manufacturer_id": "11"
     },
@@ -770,7 +752,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/1/41.jpg",
       "image_url_friendly": "https://shop.effori.co.id/41-home_default/crestron-dm-lite-transmitter-for-hdmi-signal-extension-over-catx-cable-hd-tx-101-c-e.jpg",
       "image_ids": [
-        "41"
+        "41",
+        "99",
+        "157"
       ],
       "manufacturer_id": "11"
     },
@@ -793,7 +777,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/2/42.jpg",
       "image_url_friendly": "https://shop.effori.co.id/42-home_default/crestron-wired-ethernet-module-with-2-com-ports-cen-io-com-102.jpg",
       "image_ids": [
-        "42"
+        "42",
+        "100",
+        "158"
       ],
       "manufacturer_id": "11"
     },
@@ -816,7 +802,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/5/45.jpg",
       "image_url_friendly": "https://shop.effori.co.id/45-home_default/elmo-visual-presenter-ox-1.jpg",
       "image_ids": [
-        "45"
+        "45",
+        "103",
+        "161"
       ],
       "manufacturer_id": "13"
     },
@@ -839,7 +827,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/6/46.jpg",
       "image_url_friendly": "https://shop.effori.co.id/46-home_default/extron-lockit-cable-adapter-tether-101-021-10.jpg",
       "image_ids": [
-        "46"
+        "46",
+        "104",
+        "162"
       ],
       "manufacturer_id": "14"
     },
@@ -862,7 +852,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/7/47.jpg",
       "image_url_friendly": "https://shop.effori.co.id/47-home_default/extron-usbc-6-usb-c-cable-6-1-8-m-26-715-06.jpg",
       "image_ids": [
-        "47"
+        "47",
+        "105",
+        "163"
       ],
       "manufacturer_id": "14"
     },
@@ -885,7 +877,9 @@
       "image_url": "https://shop.effori.co.id/img/p/4/8/48.jpg",
       "image_url_friendly": "https://shop.effori.co.id/48-home_default/extron-usbc-pro-8k-12-usb-c-8k-video-cable-12-3-6-m-26-748-12.jpg",
       "image_ids": [
-        "48"
+        "48",
+        "106",
+        "164"
       ],
       "manufacturer_id": "14"
     },
@@ -908,7 +902,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/1/51.jpg",
       "image_url_friendly": "https://shop.effori.co.id/51-home_default/jabra-panacast-50-emea-black-8200-231.jpg",
       "image_ids": [
-        "51"
+        "51",
+        "109",
+        "167"
       ],
       "manufacturer_id": "17"
     },
@@ -931,7 +927,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/2/52.jpg",
       "image_url_friendly": "https://shop.effori.co.id/52-home_default/jabra-panacast-50-table-stand-black-14207-70.jpg",
       "image_ids": [
-        "52"
+        "52",
+        "110",
+        "168"
       ],
       "manufacturer_id": "17"
     },
@@ -954,7 +952,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/3/53.jpg",
       "image_url_friendly": "https://shop.effori.co.id/53-home_default/jabra-panacast-50-screen-mount-14207-72.jpg",
       "image_ids": [
-        "53"
+        "53",
+        "111",
+        "169"
       ],
       "manufacturer_id": "17"
     },
@@ -977,7 +977,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/4/54.jpg",
       "image_url_friendly": "https://shop.effori.co.id/54-home_default/jabra-remote-panacast-50-black-8220-209.jpg",
       "image_ids": [
-        "54"
+        "54",
+        "112",
+        "170"
       ],
       "manufacturer_id": "17"
     },
@@ -1021,7 +1023,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/5/55.jpg",
       "image_url_friendly": "https://shop.effori.co.id/55-home_default/kramer-high-speed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-pro-25.jpg",
       "image_ids": [
-        "55"
+        "55",
+        "113",
+        "171"
       ],
       "manufacturer_id": "18"
     },
@@ -1044,7 +1048,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/6/56.jpg",
       "image_url_friendly": "https://shop.effori.co.id/56-home_default/kramer-highspeed-hdmitm-cable-with-ethernet-4-60m-c-hm-hm-eth-15.jpg",
       "image_ids": [
-        "56"
+        "56",
+        "114",
+        "172"
       ],
       "manufacturer_id": "18"
     },
@@ -1067,7 +1073,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/7/57.jpg",
       "image_url_friendly": "https://shop.effori.co.id/57-home_default/kramer-highspeed-hdmitm-cable-with-ethernet-7-60m-c-hm-hm-eth-25.jpg",
       "image_ids": [
-        "57"
+        "57",
+        "115",
+        "173"
       ],
       "manufacturer_id": "18"
     },
@@ -1090,7 +1098,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/8/58.jpg",
       "image_url_friendly": "https://shop.effori.co.id/58-home_default/kramer-included-adapters-usb-typec-m-to-hdmi-f-displayport-m-to-hdmi-f-mini-displayport-m-to-hdmi-f-ad-ring-6.jpg",
       "image_ids": [
-        "58"
+        "58",
+        "116",
+        "174"
       ],
       "manufacturer_id": "18"
     },
@@ -1113,7 +1123,9 @@
       "image_url": "https://shop.effori.co.id/img/p/5/9/59.jpg",
       "image_url_friendly": "https://shop.effori.co.id/59-home_default/lg-monitor-signage-43-inch-43sm5ke-b.jpg",
       "image_ids": [
-        "59"
+        "59",
+        "117",
+        "175"
       ],
       "manufacturer_id": "19"
     },
@@ -1136,7 +1148,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/0/60.jpg",
       "image_url_friendly": "https://shop.effori.co.id/60-home_default/lindy-0-5m-usb-2-0-type-c-to-b-cable-anthra-line-36940.jpg",
       "image_ids": [
-        "60"
+        "60",
+        "118",
+        "176"
       ],
       "manufacturer_id": "20"
     },
@@ -1159,7 +1173,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/1/61.jpg",
       "image_url_friendly": "https://shop.effori.co.id/61-home_default/lindy-cat-6-hdmi-18g-ir-extender-with-poe-and-loop-out-70m-38169-b.jpg",
       "image_ids": [
-        "61"
+        "61",
+        "119",
+        "177"
       ],
       "manufacturer_id": "20"
     },
@@ -1182,7 +1198,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/2/62.jpg",
       "image_url_friendly": "https://shop.effori.co.id/62-home_default/lindy-dst-mix-duo-usb-c-laptop-macbook-mini-docking-station-with-dual-display-4k-100w-43360.jpg",
       "image_ids": [
-        "62"
+        "62",
+        "120",
+        "178"
       ],
       "manufacturer_id": "20"
     },
@@ -1205,7 +1223,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/3/63.jpg",
       "image_url_friendly": "https://shop.effori.co.id/63-home_default/lindy-displayport-1-2-m-to-hdmi-a-f-4k-60-adapter-active-41068.jpg",
       "image_ids": [
-        "63"
+        "63",
+        "121",
+        "179"
       ],
       "manufacturer_id": "20"
     },
@@ -1228,7 +1248,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/4/64.jpg",
       "image_url_friendly": "https://shop.effori.co.id/64-home_default/lindy-3m-usb-3-2-type-a-to-b-cable-5gbps-anthra-line-36743.jpg",
       "image_ids": [
-        "64"
+        "64",
+        "122",
+        "180"
       ],
       "manufacturer_id": "20"
     },
@@ -1251,7 +1273,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/5/65.jpg",
       "image_url_friendly": "https://shop.effori.co.id/65-home_default/lindy-usb-2-0-active-extension-5m-slim-42817.jpg",
       "image_ids": [
-        "65"
+        "65",
+        "123",
+        "181"
       ],
       "manufacturer_id": "20"
     },
@@ -1274,7 +1298,9 @@
       "image_url": "https://shop.effori.co.id/img/p/6/7/67.jpg",
       "image_url_friendly": "https://shop.effori.co.id/67-home_default/liberty-digitallinx-universal-hdmi-adapter-ring-kit-dl-ar2765.jpg",
       "image_ids": [
-        "67"
+        "67",
+        "125",
+        "183"
       ],
       "manufacturer_id": "22"
     },
@@ -1318,7 +1344,9 @@
       "image_url": "https://shop.effori.co.id/img/p/7/3/73.jpg",
       "image_url_friendly": "https://shop.effori.co.id/73-home_default/poly-usb-cable-for-e70-camera-40m-2457-30757-040.jpg",
       "image_ids": [
-        "73"
+        "73",
+        "131",
+        "189"
       ],
       "manufacturer_id": "27"
     },
@@ -1341,7 +1369,9 @@
       "image_url": "https://shop.effori.co.id/img/p/7/4/74.jpg",
       "image_url_friendly": "https://shop.effori.co.id/74-home_default/poly-vesa-mounting-kit-for-poly-studio-p15-and-studio-r30-2215-69381-001.jpg",
       "image_ids": [
-        "74"
+        "74",
+        "132",
+        "190"
       ],
       "manufacturer_id": "27"
     },
@@ -1364,7 +1394,9 @@
       "image_url": "https://shop.effori.co.id/img/p/7/5/75.jpg",
       "image_url_friendly": "https://shop.effori.co.id/75-home_default/samsung-monitor-55-uhd-350nits-16-7-qb55r.jpg",
       "image_ids": [
-        "75"
+        "75",
+        "133",
+        "191"
       ],
       "manufacturer_id": "28"
     },
@@ -1387,7 +1419,9 @@
       "image_url": "https://shop.effori.co.id/img/p/7/6/76.jpg",
       "image_url_friendly": "https://shop.effori.co.id/76-home_default/samsung-uhd-signage-player-box-sbb-ss08nl1-xd.jpg",
       "image_ids": [
-        "76"
+        "76",
+        "134",
+        "192"
       ],
       "manufacturer_id": "28"
     },
@@ -1410,7 +1444,9 @@
       "image_url": "https://shop.effori.co.id/img/p/7/7/77.jpg",
       "image_url_friendly": "https://shop.effori.co.id/77-home_default/shure-wireless-combo-system-with-pg58-handheld-and-cvl-lavalier-blx1288-p31.jpg",
       "image_ids": [
-        "77"
+        "77",
+        "135",
+        "193"
       ],
       "manufacturer_id": "29"
     },
@@ -1433,7 +1469,9 @@
       "image_url": "https://shop.effori.co.id/img/p/7/8/78.jpg",
       "image_url_friendly": "https://shop.effori.co.id/78-home_default/sonance-invisible-series-speakers-is6.jpg",
       "image_ids": [
-        "78"
+        "78",
+        "136",
+        "194"
       ],
       "manufacturer_id": "30"
     },
@@ -1456,9 +1494,443 @@
       "image_url": "https://shop.effori.co.id/img/p/7/9/79.jpg",
       "image_url_friendly": "https://shop.effori.co.id/79-home_default/tp-link-5-port-gigabit-desktop-switch-with-4-port-poe-tl-sg1005p.jpg",
       "image_ids": [
-        "79"
+        "79",
+        "137",
+        "195"
       ],
       "manufacturer_id": "31"
+    },
+    {
+      "id": 63,
+      "name": "AVer 342+",
+      "link_rewrite": "aver-342",
+      "reference": "EFF-001",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/63-aver-342.html",
+      "image_url": "https://shop.effori.co.id/img/p/8/2/82.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/82-home_default/aver-342.jpg",
+      "image_ids": [
+        "82",
+        "140"
+      ],
+      "manufacturer_id": "3"
+    },
+    {
+      "id": 64,
+      "name": "AVer Cam520 Pro Conference",
+      "link_rewrite": "aver-cam520-pro-conference",
+      "reference": "EFF-002",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/64-aver-cam520-pro-conference.html",
+      "image_url": "https://shop.effori.co.id/img/p/8/3/83.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/83-home_default/aver-cam520-pro-conference.jpg",
+      "image_ids": [
+        "83",
+        "141"
+      ],
+      "manufacturer_id": "3"
+    },
+    {
+      "id": 65,
+      "name": "AVer VC520 Pro",
+      "link_rewrite": "aver-vc520-pro",
+      "reference": "EFF-003",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/65-aver-vc520-pro.html",
+      "image_url": "https://shop.effori.co.id/img/p/8/4/84.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/84-home_default/aver-vc520-pro.jpg",
+      "image_ids": [
+        "84",
+        "142"
+      ],
+      "manufacturer_id": "3"
+    },
+    {
+      "id": 66,
+      "name": "AVer Information Cam520 12X USB PTZ Plug N",
+      "link_rewrite": "aver-information-cam520-12x-usb-ptz-plug-n",
+      "reference": "EFF-004",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/66-aver-information-cam520-12x-usb-ptz-plug-n.html",
+      "image_url": "https://shop.effori.co.id/img/p/8/5/85.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/85-home_default/aver-information-cam520-12x-usb-ptz-plug-n.jpg",
+      "image_ids": [
+        "85",
+        "143"
+      ],
+      "manufacturer_id": "3"
+    },
+    {
+      "id": 67,
+      "name": "AVer 340+",
+      "link_rewrite": "aver-340",
+      "reference": "EFF-005",
+      "active": true,
+      "category_default": "Kamera Konferensi",
+      "categories": [
+        "Kamera Konferensi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/67-aver-340.html",
+      "image_url": "https://shop.effori.co.id/img/p/8/6/86.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/86-home_default/aver-340.jpg",
+      "image_ids": [
+        "86",
+        "144"
+      ],
+      "manufacturer_id": "3"
+    },
+    {
+      "id": 68,
+      "name": "APC Kabel Power Cord C13 To AC CEE/& Schuko 1.5m (APC Kabel Power Cord C13)",
+      "link_rewrite": "apc-kabel-power-cord-c13-to-ac-cee-schuko-1-5m-apc-kabel-power-cord-c13",
+      "reference": "EFF-011",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/68-apc-kabel-power-cord-c13-to-ac-cee-schuko-1-5m-apc-kabel-power-cord-c13.html",
+      "image_url": "https://shop.effori.co.id/img/p/9/2/92.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/92-home_default/apc-kabel-power-cord-c13-to-ac-cee-schuko-1-5m-apc-kabel-power-cord-c13.jpg",
+      "image_ids": [
+        "92",
+        "150"
+      ],
+      "manufacturer_id": "6"
+    },
+    {
+      "id": 69,
+      "name": "Docking Station 8 Ports USB C Hub Stand Grey",
+      "link_rewrite": "docking-station-8-ports-usb-c-hub-stand-grey",
+      "reference": "EFF-020",
+      "active": true,
+      "category_default": "Docking & Hub",
+      "categories": [
+        "Docking & Hub"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/69-docking-station-8-ports-usb-c-hub-stand-grey.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/0/1/101.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/101-home_default/docking-station-8-ports-usb-c-hub-stand-grey.jpg",
+      "image_ids": [
+        "101",
+        "159"
+      ],
+      "manufacturer_id": "12"
+    },
+    {
+      "id": 70,
+      "name": "Elmo MX-P2",
+      "link_rewrite": "elmo-mx-p2",
+      "reference": "EFF-021",
+      "active": true,
+      "category_default": "Visual Presenter",
+      "categories": [
+        "Visual Presenter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/70-elmo-mx-p2.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/0/2/102.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/102-home_default/elmo-mx-p2.jpg",
+      "image_ids": [
+        "102",
+        "160"
+      ],
+      "manufacturer_id": "13"
+    },
+    {
+      "id": 71,
+      "name": "Heckler H601 Zoom Rooms Console for iPad 10.2-inch - Black Grey",
+      "link_rewrite": "heckler-h601-zoom-rooms-console-for-ipad-10-2-inch-black-grey",
+      "reference": "EFF-026",
+      "active": true,
+      "category_default": "Touch Panel & Kontrol",
+      "categories": [
+        "Touch Panel & Kontrol"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/71-heckler-h601-zoom-rooms-console-for-ipad-10-2-inch-black-grey.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/0/7/107.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/107-home_default/heckler-h601-zoom-rooms-console-for-ipad-10-2-inch-black-grey.jpg",
+      "image_ids": [
+        "107",
+        "165"
+      ],
+      "manufacturer_id": "15"
+    },
+    {
+      "id": 72,
+      "name": "JK Screen Motorized S1 119\" 16:9",
+      "link_rewrite": "jk-screen-motorized-s1-119-16-9",
+      "reference": "EFF-027",
+      "active": true,
+      "category_default": "Layar Proyeksi",
+      "categories": [
+        "Layar Proyeksi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/72-jk-screen-motorized-s1-119-16-9.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/0/8/108.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/108-home_default/jk-screen-motorized-s1-119-16-9.jpg",
+      "image_ids": [
+        "108",
+        "166"
+      ],
+      "manufacturer_id": "16"
+    },
+    {
+      "id": 73,
+      "name": "Logitech 25M Strong Cable USB 3.1 Cable",
+      "link_rewrite": "logitech-25m-strong-cable-usb-3-1-cable",
+      "reference": "EFF-044",
+      "active": true,
+      "category_default": "Kabel & Adapter",
+      "categories": [
+        "Kabel & Adapter"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/73-logitech-25m-strong-cable-usb-3-1-cable.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/2/4/124.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/124-home_default/logitech-25m-strong-cable-usb-3-1-cable.jpg",
+      "image_ids": [
+        "124",
+        "182"
+      ],
+      "manufacturer_id": "21"
+    },
+    {
+      "id": 74,
+      "name": "NB - Dell Latitude 5430 - Battery Set",
+      "link_rewrite": "nb-dell-latitude-5430-battery-set",
+      "reference": "EFF-046",
+      "active": true,
+      "category_default": "Komputer & Aksesori",
+      "categories": [
+        "Komputer & Aksesori"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/74-nb-dell-latitude-5430-battery-set.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/2/6/126.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/126-home_default/nb-dell-latitude-5430-battery-set.jpg",
+      "image_ids": [
+        "126",
+        "184"
+      ],
+      "manufacturer_id": "23"
+    },
+    {
+      "id": 75,
+      "name": "NB - HP Elitebook 840 G5 - Battery Set",
+      "link_rewrite": "nb-hp-elitebook-840-g5-battery-set",
+      "reference": "EFF-047",
+      "active": true,
+      "category_default": "Komputer & Aksesori",
+      "categories": [
+        "Komputer & Aksesori"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/75-nb-hp-elitebook-840-g5-battery-set.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/2/7/127.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/127-home_default/nb-hp-elitebook-840-g5-battery-set.jpg",
+      "image_ids": [
+        "127",
+        "185"
+      ],
+      "manufacturer_id": "24"
+    },
+    {
+      "id": 76,
+      "name": "NB - HP Elitebook 840 G6 - Battery Set",
+      "link_rewrite": "nb-hp-elitebook-840-g6-battery-set",
+      "reference": "EFF-048",
+      "active": true,
+      "category_default": "Komputer & Aksesori",
+      "categories": [
+        "Komputer & Aksesori"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/76-nb-hp-elitebook-840-g6-battery-set.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/2/8/128.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/128-home_default/nb-hp-elitebook-840-g6-battery-set.jpg",
+      "image_ids": [
+        "128",
+        "186"
+      ],
+      "manufacturer_id": "24"
+    },
+    {
+      "id": 77,
+      "name": "Neat Pad - Controller / scheduling display. Includes 1 year warranty (NEATPAD-SE)",
+      "link_rewrite": "neat-pad-controller-scheduling-display-includes-1-year-warranty-neatpad-se",
+      "reference": "EFF-049",
+      "active": true,
+      "category_default": "Touch Panel & Kontrol",
+      "categories": [
+        "Touch Panel & Kontrol"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/77-neat-pad-controller-scheduling-display-includes-1-year-warranty-neatpad-se.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/2/9/129.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/129-home_default/neat-pad-controller-scheduling-display-includes-1-year-warranty-neatpad-se.jpg",
+      "image_ids": [
+        "129",
+        "187"
+      ],
+      "manufacturer_id": "25"
+    },
+    {
+      "id": 78,
+      "name": "Pixelscreen Screen Projector Manual 120 inch",
+      "link_rewrite": "pixelscreen-screen-projector-manual-120-inch",
+      "reference": "EFF-050",
+      "active": true,
+      "category_default": "Layar Proyeksi",
+      "categories": [
+        "Layar Proyeksi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/78-pixelscreen-screen-projector-manual-120-inch.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/3/0/130.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/130-home_default/pixelscreen-screen-projector-manual-120-inch.jpg",
+      "image_ids": [
+        "130",
+        "188"
+      ],
+      "manufacturer_id": "26"
+    },
+    {
+      "id": 79,
+      "name": "World Screen Motorized Screen World 106 inch ratio 16:9",
+      "link_rewrite": "world-screen-motorized-screen-world-106-inch-ratio-16-9",
+      "reference": "EFF-059",
+      "active": true,
+      "category_default": "Layar Proyeksi",
+      "categories": [
+        "Layar Proyeksi"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/79-world-screen-motorized-screen-world-106-inch-ratio-16-9.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/3/8/138.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/138-home_default/world-screen-motorized-screen-world-106-inch-ratio-16-9.jpg",
+      "image_ids": [
+        "138",
+        "196"
+      ],
+      "manufacturer_id": "32"
+    },
+    {
+      "id": 80,
+      "name": "Yealink RoomCast Wireless Presentation System (RoomCast)",
+      "link_rewrite": "yealink-roomcast-wireless-presentation-system-roomcast",
+      "reference": "EFF-060",
+      "active": true,
+      "category_default": "Presentasi Nirkabel",
+      "categories": [
+        "Presentasi Nirkabel"
+      ],
+      "price": "Call",
+      "price_raw": "0.000000",
+      "stock_qty": 0,
+      "stock_status": "Limited Stock",
+      "description_short": "",
+      "product_url": "https://shop.effori.co.id/80-yealink-roomcast-wireless-presentation-system-roomcast.html",
+      "image_url": "https://shop.effori.co.id/img/p/1/3/9/139.jpg",
+      "image_url_friendly": "https://shop.effori.co.id/139-home_default/yealink-roomcast-wireless-presentation-system-roomcast.jpg",
+      "image_ids": [
+        "139",
+        "197"
+      ],
+      "manufacturer_id": "33"
     }
   ]
 }
