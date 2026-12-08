@@ -111,6 +111,66 @@ BRAND_PATTERNS: list[tuple[str, list[str]]] = [
 ]
 UNKNOWN_BRAND = "Lain-lain"
 
+# Kategori produk untuk PrestaShop: NAMA TEKS, bukan ID angka.
+# PrestaShop menolak ID 1 dan 2 (Root / Home), jadi kolom category wajib
+# berisi nama kategori. Urutan penting - aturan pertama yang cocok menang,
+# jadi penanda perangkat yang kuat (Transmitter, Receiver, DM Lite) harus
+# diperiksa SEBELUM kata umum seperti "Cable" atau "Extension".
+CATEGORY_RULES: list[tuple[str, str]] = [
+    # 1. penanda perangkat spesifik - menang atas kata generik
+    ("Switcher & Extender",
+     r"DM Lite|Transmitter|Receiver|Splitter|Switcher|Matrix|Scaler|"
+     r"CrossPoint|NetworkHD|Encoder|\bKVM\b|Extender"),
+    ("Presentasi Nirkabel", r"RoomCast|Wireless Presentation|Presentation System"),
+    ("Layar Proyeksi",
+     r"Motorized Screen|Screen Projector|Projector Manual|Pixelscreen|"
+     r"JK Screen|World Screen|Screen Motorized"),
+    ("Visual Presenter", r"Visual Presenter|Document Camera|MX-P|OX-1"),
+    # 2. aksesori fisik
+    ("Docking & Hub", r"Docking|\bHub\b"),
+    ("Kabel & Adapter", r"\bCable\b|\bKabel\b|\bCord\b|\bAdapter|Extension|Tether|USBC"),
+    ("Jaringan & Switch", r"Gigabit|Desktop Switch|TL-SG|Ethernet Module"),
+    ("Switcher & Extender", r"\bSwitch\b"),
+    ("Mounting & Bracket",
+     r"\bMount\b|Mounting|Bracket|VESA|Ring Kit|Table Stand|Wall Mount|\bStand\b"),
+    # 3. perangkat utama
+    ("Video Bar", r"Video Bar|MeetUp|Rally Bar"),
+    ("Kamera Konferensi", r"\bCam\d|\bVC\d|PanaCast|\bPTZ\b|Camera|Kamera|Cam520|VB342|\b34\d\+"),
+    ("Touch Panel & Kontrol",
+     r"Touch Screen|Touch Panel|Console|Controller|Neat Pad|TST-|scheduling display"),
+    ("Mikrofon", r"Microphone|Mikrofon|Bodypack|Handheld|Lavalier|PG58|\bCVL\b|MXA"),
+    ("Speaker & Audio", r"Speaker|Loudspeaker|Soundbar|Invisible Series|Amplifier"),
+    ("Monitor & Signage", r"\bMonitor\b|Signage|\bDisplay\b|Player Box"),
+    ("Komputer & Aksesori", r"Mac Mini|Battery Set|\bNB\s*-"),
+]
+DEFAULT_CATEGORY = "Perangkat Audio Visual"
+
+# Catatan kerja internal - tidak pernah diekspor ke CSV/JSON katalog.
+INTERNAL_FIELDS = {"search_query", "asset_note"}
+
+
+def detect_category(item_name: str) -> str:
+    """Kategori teks untuk PrestaShop. Tidak pernah mengembalikan ID angka."""
+    for category, pattern in CATEGORY_RULES:
+        if re.search(pattern, item_name, re.IGNORECASE):
+            return category
+    return DEFAULT_CATEGORY
+
+
+def to_public_url(local_path: str | None, base_url: str = "") -> str | None:
+    """
+    Ubah path lokal Windows (dataset_products\\AVer\\001-x.png) menjadi URL
+    yang bisa diunduh PrestaShop. Backslash -> slash; diberi awalan base_url
+    kalau diisi. Tanpa base_url hasilnya path relatif, yang HANYA berguna
+    bila folder dataset_products benar-benar disajikan di web root.
+    """
+    if not local_path:
+        return None
+    rel = str(local_path).replace("\\", "/").lstrip("./")
+    if not base_url:
+        return rel
+    return f"{base_url.rstrip('/')}/{rel}"
+
 # Domain resmi per brand -- dipakai untuk memberi skor hasil search API,
 # supaya aset "resmi" diprioritaskan di atas marketplace / blog.
 OFFICIAL_DOMAINS: dict[str, list[str]] = {
@@ -503,6 +563,11 @@ def rescan_existing_assets(records: list[dict], out_dir: Path) -> int:
             rec["datasheet_url"] = rec.get("datasheet_url") or old.get("datasheet_url")
             restored += 1
 
+        # kolom dari skrip lain (lembar informasi) ikut dipulihkan ke record
+        if old.get("info_sheet_path") and not rec.get("info_sheet_path"):
+            if Path(old["info_sheet_path"]).exists():
+                rec["info_sheet_path"] = old["info_sheet_path"]
+
         # URL yang pernah ditemukan tetap dicatat walau unduhannya gagal,
         # supaya jejak pencariannya tidak hilang antar-run.
         if not rec.get("image_url"):
@@ -557,6 +622,7 @@ def read_catalog(excel_path: str) -> list[dict]:
             "id": i,
             "product_name": name,
             "brand": brand,
+            "category": detect_category(name),
             "reference": reference,
             "stock_status": stock_status(qty),
             "stock_qty": qty,
@@ -580,13 +646,16 @@ EXPORT_FIELDS = [
     "id",
     "product_name",
     "brand",
+    "category",            # NAMA TEKS - jangan petakan kolom angka ke Category
     "reference",
     "stock_status",
     "stock_qty",
     "price",
-    "image_url",
+    "image_url",           # URL sumber asli (sering hotlink-protected)
+    "image_public_url",    # URL siap diunduh PrestaShop saat impor
     "local_image_path",
     "datasheet_url",
+    "datasheet_public_url",
     "local_datasheet_path",
 ]
 
@@ -603,7 +672,8 @@ def export_dataset(records: list[dict], out_dir: Path) -> tuple[Path, Path]:
         try:
             for old_rec in json.load(json_path.open(encoding="utf-8")):
                 leftovers = {k: v for k, v in old_rec.items()
-                             if k not in EXPORT_FIELDS and v is not None}
+                             if k not in EXPORT_FIELDS
+                             and k not in INTERNAL_FIELDS and v is not None}
                 if leftovers:
                     extra[int(old_rec["id"])] = leftovers
         except Exception:
@@ -613,6 +683,13 @@ def export_dataset(records: list[dict], out_dir: Path) -> tuple[Path, Path]:
     for vals in extra.values():
         for k in vals:
             if k not in extra_cols:
+                extra_cols.append(k)
+    # kolom tambahan yang baru dihitung di run ini (mis. info_sheet_public_url).
+    # INTERNAL_FIELDS sengaja tidak ikut: itu catatan kerja, bukan data katalog.
+    for rec in records:
+        for k, v in rec.items():
+            if (k not in EXPORT_FIELDS and k not in extra_cols
+                    and k not in INTERNAL_FIELDS and v is not None):
                 extra_cols.append(k)
     if extra_cols:
         print(f"[i] Kolom tambahan dipertahankan: {', '.join(extra_cols)}")
@@ -663,6 +740,11 @@ def main() -> int:
     ap.add_argument("--skip-assets", action="store_true",
                     help="hanya bangun CSV/JSON, tanpa download aset")
     ap.add_argument("--only", default=None, help="proses satu brand saja (mis. AVer)")
+    ap.add_argument("--public-base-url", default=os.environ.get("EFFORI_PUBLIC_BASE_URL", ""),
+                    help="awalan URL publik tempat folder dataset_products disajikan, "
+                         "mis. https://toko.effori.co.id -- dipakai mengisi "
+                         "image_public_url/datasheet_public_url agar PrestaShop "
+                         "bisa mengunduh aset saat impor")
     ap.add_argument("--report", action="store_true",
                     help="cetak ringkasan aset yang masih kosong lalu keluar")
     args = ap.parse_args()
@@ -757,6 +839,21 @@ def main() -> int:
             rec["asset_note"] = "; ".join(notes)
             if img_url or pdf_url:
                 time.sleep(POLITE_DELAY)   # sopan: hanya menjeda saat benar-benar request
+
+    # Susun URL publik dari path lokal. Backslash Windows diubah ke slash,
+    # dan diberi awalan --public-base-url kalau ada.
+    base = args.public_base_url
+    for rec in records:
+        rec["image_public_url"] = to_public_url(rec.get("local_image_path"), base)
+        rec["datasheet_public_url"] = to_public_url(rec.get("local_datasheet_path"), base)
+        if rec.get("info_sheet_path"):
+            rec["info_sheet_public_url"] = to_public_url(rec["info_sheet_path"], base)
+    if base:
+        print(f"[i] URL publik memakai awalan: {base}")
+    else:
+        print("[!] --public-base-url kosong: kolom *_public_url berisi path RELATIF.")
+        print("[!] PrestaShop hanya bisa mengunduh gambar dari URL absolut yang")
+        print("[!] benar-benar dapat diakses publik.")
 
     csv_path, json_path = export_dataset(records, out_dir)
     report_path = export_asset_report(records, out_dir)
