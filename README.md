@@ -18,6 +18,8 @@ Prototype homepage untuk **Effori Shop**, toko online perangkat Audio Visual & V
 | `standalone.html` | ⚠️ **Snapshot 2 Des 2026 — tertinggal.** Versi single-file self-contained (4,2 MB) yang bisa dibuka offline. Belum memuat perbaikan Brand Section (Task 1); bundle ini hanya bisa dibangun ulang lewat design canvas, bukan dari repo. Untuk kondisi terbaru pakai `index.html`. |
 | `docs/homepage-desktop.png` | Screenshot full-page sebagai acuan visual. |
 | `PRESTASHOP-COMPATIBILITY.md` | **Analisa kompatibilitas ke PrestaShop + peta implementasi.** |
+| `fetch_prestashop_products.py` | Tarik 60 produk dari PrestaShop Webservice -> `data/products.json`. |
+| `api/products.js` | Vercel Function: proxy read-only ke PrestaShop API, key tetap di server. |
 
 ## Menjalankan secara lokal
 
@@ -63,6 +65,92 @@ perkiraan beban kerja, ada di **[`PRESTASHOP-COMPATIBILITY.md`](PRESTASHOP-COMPA
 
 Catatan: **PrestaShop tidak bisa di-host di Vercel** (butuh PHP + MySQL). Deploy Vercel pada
 repo ini murni untuk preview desain.
+
+## Mengambil data produk dari PrestaShop
+
+Katalog sudah terisi 60 produk di `shop.effori.co.id`. Dua cara menariknya, pilih
+sesuai kebutuhan:
+
+| | `fetch_prestashop_products.py` | `api/products.js` |
+|---|---|---|
+| Jenis | Snapshot build-time | Proxy live (Vercel Function) |
+| Hasil | `data/products.json` + `.csv` | `GET /api/products` |
+| Butuh runtime | Tidak — halaman tetap statis | Ya — serverless function |
+| Kesegaran data | Sesaat skrip dijalankan | Maks. 5 menit (cache CDN) |
+
+Untuk homepage statis ini, **snapshot yang dianjurkan**: tidak ada cold start, tidak
+ada kuota function, dan halaman tetap bisa dibuka walau toko sedang maintenance.
+
+### API key
+
+Key PrestaShop setara akses baca/tulis seluruh toko, jadi **tidak boleh masuk ke
+JavaScript frontend** — di sana siapa pun bisa membacanya dari view-source. Selain
+itu `shop.effori.co.id/api` tidak mengirim header `Access-Control-Allow-Origin`,
+jadi fetch lintas-origin dari browser akan diblokir CORS. Dua alasan ini yang
+membuat pengambilan data harus lewat skrip atau serverless function, bukan browser.
+
+Buat key di **Advanced Parameters → Webservice → Add new key**, beri izin **GET
+saja** untuk `products`, `categories`, `stock_availables`, dan `images`.
+
+```bash
+cp .env.example .env     # .env sudah di-gitignore
+# PowerShell
+$env:PRESTASHOP_API_KEY = "KEY_ANDA"
+# bash
+export PRESTASHOP_API_KEY="KEY_ANDA"
+```
+
+### Snapshot build-time
+
+```bash
+pip install requests
+python fetch_prestashop_products.py --report
+```
+
+Lalu baca dari halaman tanpa autentikasi apa pun:
+
+```js
+const { products } = await fetch('./data/products.json').then((r) => r.json());
+```
+
+### Proxy live di Vercel
+
+```bash
+vercel env add PRESTASHOP_API_KEY      # Production + Preview
+vercel env add PRESTASHOP_SHOP_URL     # opsional
+```
+
+```js
+const { products } = await fetch('/api/products?limit=60').then((r) => r.json());
+```
+
+Function ini hanya melayani `GET`, hanya meneruskan parameter yang ada di
+allowlist, dan terkunci ke resource `products` — supaya tidak bisa dipakai menulis
+atau mengintip `customers` / `orders`.
+
+### Bentuk data
+
+Keduanya mengeluarkan field yang sama persis, sudah dinormalkan dari bentuk asli
+PrestaShop (field multi-bahasa seperti `name` datang sebagai `[{id, value}]`, bukan
+string):
+
+```json
+{
+  "id": 20,
+  "name": "Docking Station 8 Ports USB C Hub Stand Grey",
+  "link_rewrite": "docking-station-8-ports-usb-c-hub-stand-grey",
+  "reference": "DOCK-8IN1",
+  "price": "Call",
+  "stock_qty": 3,
+  "stock_status": "Limited Stock",
+  "product_url": "https://shop.effori.co.id/20-docking-station-....html",
+  "image_url": "https://shop.effori.co.id/img/p/1/2/3/4/1234.jpg"
+}
+```
+
+Dua hal yang disengaja: `price` jadi `"Call"` kalau harga di toko `0` (di katalog ini
+`0` berarti harga belum dipasang, bukan gratis), dan `stock_status` memakai ambang
+yang sama dengan `fetch_catalog_assets.py` (> 10 = `Stock Available`).
 
 ## Aset pihak ketiga
 
