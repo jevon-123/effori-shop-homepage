@@ -412,8 +412,11 @@ def main() -> int:
         specs = extract_specs(rec["product_name"], rec.get("reference") or "")
         brand_dir = out_dir / safe_dirname(rec["brand"])
         brand_dir.mkdir(parents=True, exist_ok=True)
+        # Pakai nama ASLI dari Excel, bukan nama tampil yang sudah dipendekkan:
+        # nama file aset harus stabil, kalau berubah file lama jadi yatim.
+        slug_src = rec.get("product_name_full") or rec["product_name"]
         slug = re.sub(r"[^a-z0-9]+", "-",
-                      rec["product_name"].lower()).strip("-")[:70].strip("-")
+                      slug_src.lower()).strip("-")[:70].strip("-")
         out_path = brand_dir / f"{rec['id']:03d}-{slug}-info.pdf"
 
         n_spec = len([s for s in specs if s[0] != "Part number principal"])
@@ -436,9 +439,17 @@ def main() -> int:
     for rec in records:
         rec.setdefault("info_sheet_path", None)
 
-    fields = ["id", "product_name", "brand", "reference", "stock_status", "stock_qty",
-              "price", "image_url", "local_image_path", "datasheet_url",
-              "local_datasheet_path", "info_sheet_path"]
+    fields = ["id", "product_name", "link_rewrite", "product_name_full", "brand",
+              "category", "reference", "stock_status", "stock_qty", "price",
+              "image_url", "image_public_url", "local_image_path",
+              "datasheet_url", "datasheet_public_url", "local_datasheet_path",
+              "info_sheet_path"]
+    # Kolom lain yang sudah ada di dataset ikut dipertahankan -- pernah kejadian
+    # daftar kolom tetap di sini menghapus kolom hasil skrip fetch.
+    for rec in records:
+        for k in rec:
+            if k not in fields:
+                fields.append(k)
     payload = [{k: r.get(k) for k in fields} for r in records]
 
     with json_path.open("w", encoding="utf-8") as fh:

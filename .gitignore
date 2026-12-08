@@ -22,6 +22,8 @@ dataset_products/*
 # ...kecuali sumber isian tangan: mahal dikumpulkan, sayang kalau hilang
 !dataset_products/manual_sources.csv
 !dataset_products/manual_sources.xlsx
+# daftar tinjauan: berisi kolom status/catatan yang diisi tangan
+!dataset_products/datasheet_review.csv
 
 # Arsip unggahan ke cPanel (ratusan MB, di atas batas 100 MB GitHub)
 dataset_products.zip

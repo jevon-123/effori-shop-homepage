@@ -148,6 +148,60 @@ DEFAULT_CATEGORY = "Perangkat Audio Visual"
 # Catatan kerja internal - tidak pernah diekspor ke CSV/JSON katalog.
 INTERNAL_FIELDS = {"search_query", "asset_note"}
 
+# --------------------------------------------------------------------------
+# BATAS PANJANG NAMA / SLUG
+# --------------------------------------------------------------------------
+# PrestaShop menolak produk kalau link_rewrite > 128 karakter. Kita pakai 120
+# supaya masih ada ruang untuk suffix anti-duplikat.
+NAME_LIMIT = 128
+LINK_REWRITE_LIMIT = 120
+
+# Nama hasil copy-paste marketplace yang kelewat panjang. Kuncinya nama ASLI
+# dari Excel (bukan id), supaya tetap cocok walau urutan baris berubah.
+NAME_OVERRIDES: dict[str, str] = {
+    "Docking Station 8 Ports USB C Hub Alumunium Adjustable HD 4K USB3.0 "
+    "Multifunction 8 in 1 USB C HUB Laptop Docking Station Stand, color: "
+    "8 in 1 docking stand (HD, USBx2, USB C, PD,TF,SD) Grey":
+        "Docking Station 8 Ports USB C Hub Stand Grey",
+}
+
+
+def clean_name(name: str, cap: int = NAME_LIMIT) -> str:
+    """
+    Rapikan nama produk TANPA mengubah makna: buang ekor "color: ..." dan
+    suffix "_12" gaya marketplace, lalu potong di batas kata kalau masih
+    lebih panjang dari cap.
+
+    Catatan: sengaja TIDAK melakukan dedup frasa. Percobaan dedup merusak arti
+    (mis. "DisplayPort to HDMI, Mini DisplayPort to HDMI" jadi "DisplayPort
+    Mini") -- untuk katalog AV beda itu penting.
+    """
+    s = re.sub(r",?\s*color\s*:\s*.*$", "", name, flags=re.IGNORECASE)
+    s = re.sub(r"_\d+$", "", s)
+    s = normalize_spaces(s).strip(" ,-")
+    if len(s) <= cap:
+        return s
+    cut = s[:cap]
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.strip(" ,-") or name[:cap]
+
+
+def make_link_rewrite(name: str, used: set[str], cap: int = LINK_REWRITE_LIMIT) -> str:
+    """Slug URL <= cap karakter, dijamin unik di seluruh katalog."""
+    base = slugify(name, maxlen=cap)
+    if len(base) >= cap and "-" in base:
+        base = base[: base.rfind("-")]
+    base = base.strip("-").lower() or "item"
+    slug = base
+    n = 2
+    while slug in used:
+        suffix = f"-{n}"
+        slug = base[: cap - len(suffix)].strip("-") + suffix
+        n += 1
+    used.add(slug)
+    return slug
+
 
 def detect_category(item_name: str) -> str:
     """Kategori teks untuk PrestaShop. Tidak pernah mengembalikan ID angka."""
@@ -548,7 +602,7 @@ def rescan_existing_assets(records: list[dict], out_dir: Path) -> int:
     restored = 0
     for rec in records:
         brand_dir = out_dir / safe_dirname(rec["brand"])
-        stem = f"{rec['id']:03d}-{slugify(rec['product_name'])}"
+        stem = f"{rec['id']:03d}-{slugify(rec.get('product_name_full') or rec['product_name'])}"
         old = prev.get(rec["id"], {})
 
         img = find_local_asset(brand_dir, stem, "image")
@@ -604,25 +658,31 @@ def read_catalog(excel_path: str) -> list[dict]:
         print(f"[i] {dropped} baris total/ringkasan dibuang (bukan produk).")
 
     records: list[dict] = []
+    used_slugs: set[str] = set()
     for i, (_, row) in enumerate(df.iterrows(), start=1):
-        name = row[COL_NAME]
+        name_full = row[COL_NAME]
+        # Nama tampil dipendekkan; nama asli tetap disimpan karena dipakai
+        # untuk membentuk nama file aset (kalau berubah, file jadi yatim).
+        name = NAME_OVERRIDES.get(name_full) or clean_name(name_full)
         try:
             qty = int(float(row[COL_STOCK]))
         except (TypeError, ValueError):
             qty = 0
-        brand = detect_brand(name)
-        reference = extract_reference(name)
+        brand = detect_brand(name_full)
+        reference = extract_reference(name_full)
 
         # query pencarian: brand + part number kalau ada, kalau tidak nama bersih
-        base = re.sub(r"\s*\([^()]*\)\s*", " ", name)          # buang keterangan kurung
+        base = re.sub(r"\s*\([^()]*\)\s*", " ", name_full)     # buang keterangan kurung
         base = normalize_spaces(base)
         query = f"{brand} {reference}".strip() if reference else base
 
         records.append({
             "id": i,
             "product_name": name,
+            "product_name_full": name_full,
+            "link_rewrite": make_link_rewrite(name, used_slugs),
             "brand": brand,
-            "category": detect_category(name),
+            "category": detect_category(name_full),
             "reference": reference,
             "stock_status": stock_status(qty),
             "stock_qty": qty,
@@ -644,7 +704,9 @@ def read_catalog(excel_path: str) -> list[dict]:
 # (id / reference / path lokal) yang memudahkan mapping saat import.
 EXPORT_FIELDS = [
     "id",
-    "product_name",
+    "product_name",        # sudah dipendekkan: <= NAME_LIMIT karakter
+    "link_rewrite",        # slug URL <= LINK_REWRITE_LIMIT karakter
+    "product_name_full",   # nama asli dari Excel (referensi, bukan untuk impor)
     "brand",
     "category",            # NAMA TEKS - jangan petakan kolom angka ke Category
     "reference",
@@ -811,7 +873,7 @@ def main() -> int:
                 continue
             brand_dir = out_dir / safe_dirname(rec["brand"])
             brand_dir.mkdir(parents=True, exist_ok=True)
-            stem = f"{rec['id']:03d}-{slugify(rec['product_name'])}"
+            stem = f"{rec['id']:03d}-{slugify(rec.get('product_name_full') or rec['product_name'])}"
 
             print(f"[{n}/{total}] [{rec['brand']}] {rec['product_name'][:62]}")
 
